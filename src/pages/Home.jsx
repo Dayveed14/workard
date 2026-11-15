@@ -263,7 +263,7 @@ export default function Home() {
             <div className="section__head">
               <p className="eyebrow">Features</p>
               <h2>Everything you need to run operations</h2>
-              <p>Built for Nigerian businesses — from a 5-person shop to a company with branches across the country.</p>
+              <p>Built for all businesses — from a 5-person shop to a company with branches across multiple Locations.</p>
             </div>
             <div className="features">
               {features.map(({ icon: Icon, color, title, text, points, soon }) => (
