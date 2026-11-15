@@ -195,6 +195,15 @@
   color: var(--danger);
 }
 
+.review__delete-btn {
+  color: var(--danger);
+}
+
+.review__delete {
+  display: grid;
+  gap: 12px;
+}
+
 /* ===== Side ===== */
 .review__overall {
   display: grid;

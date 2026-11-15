@@ -69,3 +69,17 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* Archived customers: toggle in the toolbar + a note above the list */
+.customers__archived-toggle.is-on {
+  border-color: var(--navy);
+  background: var(--surface);
+}
+
+.customers__archived-note {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #fffbeb;
+  color: #92400e;
+}

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { AlertCircle, ArrowLeft, FilePlus2, Mail, MapPin, MessageSquarePlus, Pencil, Phone, User } from 'lucide-react';
+import { AlertCircle, Archive, ArchiveRestore, ArrowLeft, FilePlus2, Mail, MapPin, MessageSquarePlus, Pencil, Phone, Trash2, User } from 'lucide-react';
 import Badge from '../../../components/Badge.jsx';
+import Modal from '../../../components/Modal.jsx';
 import Tabs from '../../../components/Tabs.jsx';
 import Field from '../../../components/Field.jsx';
 import EmptyState from '../../../components/EmptyState.jsx';
@@ -231,6 +232,70 @@ function CustomerTasks({ customerId }) {
   );
 }
 
+// Delete (no invoices) or archive (has invoices — money records keep their customer)
+function RemoveCustomerModal({ customer, onClose, onArchived }) {
+  const navigate = useNavigate();
+  const toast = useToast();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const canDelete = customer.can_delete;
+
+  const run = async (action) => {
+    setBusy(true);
+    setError('');
+    try {
+      if (action === 'delete') {
+        await api(`/api/customers/${customer.id}`, { method: 'DELETE' });
+        toast.success(`${customer.name} deleted`);
+        navigate('/customers');
+      } else {
+        onArchived(await api(`/api/customers/${customer.id}/archive`, { method: 'POST' }));
+        toast.success(`${customer.name} archived`);
+        onClose();
+      }
+    } catch (err) {
+      setError(err.message);
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Modal
+      title={canDelete ? `Delete ${customer.name}?` : `Archive ${customer.name}?`}
+      size="sm"
+      onClose={onClose}
+      footer={
+        <>
+          <button type="button" className="btn btn--ghost" onClick={onClose}>Keep it</button>
+          {canDelete && (
+            <button type="button" className="btn btn--outline" disabled={busy} onClick={() => run('archive')}><Archive size={16} /> Archive instead</button>
+          )}
+          <button type="button" className={`btn ${canDelete ? 'btn--danger' : 'btn--primary'}`} disabled={busy} onClick={() => run(canDelete ? 'delete' : 'archive')}>
+            {canDelete ? <><Trash2 size={16} /> Delete</> : <><Archive size={16} /> Archive</>}
+          </button>
+        </>
+      }
+    >
+      <div className="cprofile__remove">
+        {canDelete ? (
+          <>
+            <p>This removes the customer for good, with their notes, calls and stage history. Tasks linked to them stay, without the link.</p>
+            <p className="muted">Not sure? Archive hides them from the list and keeps everything — you can restore them any time.</p>
+          </>
+        ) : (
+          <>
+            <p>
+              {customer.name} has {customer.invoice_count} invoice{customer.invoice_count === 1 ? '' : 's'}, so they can’t be deleted — your finance records need them.
+            </p>
+            <p className="muted">Archiving hides them from the customer list, pickers and counts. Their history stays, and you can restore them any time.</p>
+          </>
+        )}
+        {error && <p className="field__error">{error}</p>}
+      </div>
+    </Modal>
+  );
+}
+
 export default function CustomerProfile() {
   const { id } = useParams();
   const { can, subscription } = useAuth();
@@ -238,8 +303,23 @@ export default function CustomerProfile() {
   const [tab, setTab] = useState('activity');
   const [editing, setEditing] = useState(false);
   const [emailing, setEmailing] = useState(false);
+  const [removing, setRemoving] = useState(false);
   const [emailsKey, setEmailsKey] = useState(0); // refresh the Emails tab after sending
   const hasMail = subscription?.features.includes('mail');
+  const toast = useToast();
+  const [restoring, setRestoring] = useState(false);
+
+  const restore = async () => {
+    setRestoring(true);
+    try {
+      setData(await api(`/api/customers/${id}/restore`, { method: 'POST' }));
+      toast.success('Customer restored');
+    } catch (err) {
+      toast.error(err.message);
+    } finally {
+      setRestoring(false);
+    }
+  };
 
   if (loading) return <div className="page-loader"><span className="page-loader__spinner" /></div>;
   if (error) return <EmptyState title="Customer not available" text={error} action={<Link to="/customers" className="btn btn--outline">Back to customers</Link>} />;
@@ -254,6 +334,15 @@ export default function CustomerProfile() {
   return (
     <>
       <Link to="/customers" className="link-btn cprofile__back"><ArrowLeft size={16} /> Customers</Link>
+      {c.archived_at && (
+        <div className="cprofile__archived">
+          <Archive size={16} />
+          <span>Archived on {formatDate(c.archived_at)} — hidden from the customer list.</span>
+          {can('customers.manage') && (
+            <button type="button" className="btn btn--outline btn--sm" disabled={restoring} onClick={restore}><ArchiveRestore size={16} /> Restore</button>
+          )}
+        </div>
+      )}
       <section className="card cprofile__header">
         <div className="cprofile__who">
           <div className="cprofile__title">
@@ -301,6 +390,11 @@ export default function CustomerProfile() {
           {can('invoices.manage') && (
             <Link to={`/invoices/new?customerId=${c.id}`} className="btn btn--primary btn--sm"><FilePlus2 size={16} /> New invoice</Link>
           )}
+          {can('customers.manage') && !c.archived_at && (
+            <button type="button" className="btn btn--ghost btn--sm cprofile__remove-btn" onClick={() => setRemoving(true)}>
+              {c.can_delete ? <><Trash2 size={16} /> Delete</> : <><Archive size={16} /> Archive</>}
+            </button>
+          )}
         </div>
       </section>
 
@@ -316,6 +410,7 @@ export default function CustomerProfile() {
       )}
 
       {editing && <CustomerModal customer={c} onClose={() => setEditing(false)} onSaved={reload} />}
+      {removing && <RemoveCustomerModal customer={c} onClose={() => setRemoving(false)} onArchived={setData} />}
       {emailing && (
         <ComposeModal
           title={`Email ${c.name}`}

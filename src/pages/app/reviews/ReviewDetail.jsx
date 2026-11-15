@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { AlertCircle, ArrowLeft, Ban, CheckCircle2, FastForward, Save, Send } from 'lucide-react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { AlertCircle, ArrowLeft, Ban, CheckCircle2, FastForward, Save, Send, Trash2 } from 'lucide-react';
 import Badge from '../../../components/Badge.jsx';
+import Modal from '../../../components/Modal.jsx';
 import EmptyState from '../../../components/EmptyState.jsx';
 import { api } from '../../../api/client.js';
 import { useApi } from '../../../hooks/useApi.js';
@@ -88,6 +89,62 @@ function Facts({ facts }) {
   );
 }
 
+// Delete a review (e.g. its KPIs were wrong). Once someone has filled it in, a reason is
+// required — it goes in the activity log and the employee is told.
+function DeleteReviewModal({ review, onClose }) {
+  const navigate = useNavigate();
+  const toast = useToast();
+  const [reason, setReason] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const needsReason = review.deleteNeedsReason;
+
+  const remove = async () => {
+    setBusy(true);
+    setError('');
+    try {
+      await api(`/api/reviews/${review.id}`, { method: 'DELETE', body: { reason } });
+      toast.success('Review deleted');
+      navigate('/reviews?tab=team');
+    } catch (err) {
+      setError(err.errors?.reason || err.message);
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Modal
+      title="Delete this review?"
+      size="sm"
+      onClose={onClose}
+      footer={
+        <>
+          <button type="button" className="btn btn--ghost" onClick={onClose}>Keep it</button>
+          <button type="button" className="btn btn--danger" disabled={busy || (needsReason && reason.trim().length < 5)} onClick={remove}>
+            <Trash2 size={16} /> Delete review
+          </button>
+        </>
+      }
+    >
+      <div className="review__delete">
+        <p>
+          {review.first_name}’s {periodLabel(review.period)} review and all its ratings will be removed for good. You can then start a new one for the same period.
+        </p>
+        {needsReason && (
+          <>
+            <p className="muted">It has already been filled in, so {review.first_name} will be told it was removed, with your reason.</p>
+            <label className="field">
+              <span className="field__label">Why is it being deleted?</span>
+              <textarea className="field__input" rows={3} maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="e.g. The sales KPI weighting was wrong this month" autoFocus />
+            </label>
+          </>
+        )}
+        {error && <p className="field__error">{error}</p>}
+      </div>
+    </Modal>
+  );
+}
+
 export default function ReviewDetail() {
   const { id } = useParams();
   const toast = useToast();
@@ -96,6 +153,7 @@ export default function ReviewDetail() {
   const [text, setText] = useState({ selfSummary: '', managerSummary: '', goals: '', comment: '' });
   const [busy, setBusy] = useState(false);
   const [formError, setFormError] = useState('');
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     if (!review) return;
@@ -272,6 +330,11 @@ export default function ReviewDetail() {
                   <Ban size={16} /> Cancel review
                 </button>
               )}
+              {review.canDelete && (
+                <button type="button" className={`btn btn--ghost review__delete-btn${review.canCancel ? '' : ' review__cancel'}`} disabled={busy} onClick={() => setDeleting(true)}>
+                  <Trash2 size={16} /> Delete
+                </button>
+              )}
             </div>
           </section>
         </div>
@@ -290,6 +353,7 @@ export default function ReviewDetail() {
           </section>
         </aside>
       </div>
+      {deleting && <DeleteReviewModal review={review} onClose={() => setDeleting(false)} />}
     </div>
   );
 }

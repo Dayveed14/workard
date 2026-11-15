@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Contact, Plus, Search } from 'lucide-react';
+import { Archive, Contact, Plus, Search } from 'lucide-react';
 import PageHeader from '../../../components/PageHeader.jsx';
 import Tabs from '../../../components/Tabs.jsx';
 import Badge from '../../../components/Badge.jsx';
@@ -40,7 +40,7 @@ function StageChips({ counts, active, onChange }) {
 function CustomerList() {
   const navigate = useNavigate();
   const { can } = useAuth();
-  const [filters, setFilters] = useState({ search: '', stage: '', page: 1 });
+  const [filters, setFilters] = useState({ search: '', stage: '', archived: '', page: 1 });
   const [searchText, setSearchText] = useState('');
   const [adding, setAdding] = useState(false);
   const { data, loading, error } = useApi(`/api/customers${toQuery(filters)}`);
@@ -59,6 +59,16 @@ function CustomerList() {
           aria-label="Search customers"
         />
         <button type="submit" className="btn btn--outline" aria-label="Search"><Search size={18} /></button>
+        {(data?.archivedCount > 0 || filters.archived) && (
+          <button
+            type="button"
+            className={`btn btn--outline customers__archived-toggle${filters.archived ? ' is-on' : ''}`}
+            aria-pressed={Boolean(filters.archived)}
+            onClick={() => setFilters((f) => ({ ...f, archived: f.archived ? '' : 'true', stage: '', page: 1 }))}
+          >
+            <Archive size={18} /> Archived ({data?.archivedCount ?? 0})
+          </button>
+        )}
         {can('customers.manage') && (
           <button type="button" className="btn btn--primary" onClick={() => setAdding(true)}>
             <Plus size={18} /> Add customer
@@ -66,13 +76,24 @@ function CustomerList() {
         )}
       </form>
 
-      <StageChips counts={data?.stageCounts} active={filters.stage} onChange={(stage) => setFilter('stage', stage)} />
+      {filters.archived ? (
+        <p className="customers__archived-note">
+          Showing <strong>archived</strong> customers — open one to restore it.{' '}
+          <button type="button" className="link-btn" onClick={() => setFilter('archived', '')}>Back to active customers</button>
+        </p>
+      ) : (
+        <StageChips counts={data?.stageCounts} active={filters.stage} onChange={(stage) => setFilter('stage', stage)} />
+      )}
 
       <div className="card">
         {loading && <div className="page-loader"><span className="page-loader__spinner" /></div>}
         {error && <p className="card__body">{error}</p>}
         {data?.customers.length === 0 && (
-          <EmptyState icon={Contact} title="No customers yet" text="Add leads, prospects and customers to track every conversation and invoice." />
+          filters.archived
+            ? <EmptyState icon={Archive} title="No archived customers" text="Customers you archive show here." />
+            : data.archivedCount > 0 && !filters.search && !filters.stage
+              ? <EmptyState icon={Contact} title="No active customers" text={`${data.archivedCount} archived — click “Archived” to see them.`} />
+              : <EmptyState icon={Contact} title="No customers yet" text="Add leads, prospects and customers to track every conversation and invoice." />
         )}
         {data?.customers.length > 0 && (
           <>
