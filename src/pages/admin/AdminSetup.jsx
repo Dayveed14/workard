@@ -8,7 +8,7 @@ import Field from '../../components/Field.jsx';
 import { api } from '../../api/client.js';
 import { useApi } from '../../hooks/useApi.js';
 
-// /admin/setup/:token — a new super admin chooses their password (link from the email)
+// /admin/setup/:token   a new super admin chooses their password (link from the email)
 export default function AdminSetup() {
   const { token } = useParams();
   const { data, error } = useApi(`/api/admin/auth/setup/${token}`);

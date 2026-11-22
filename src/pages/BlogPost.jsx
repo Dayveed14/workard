@@ -13,7 +13,7 @@ import NotFound from './NotFound.jsx';
 import '../components/RichTextEditor.css';
 import './Blog.css';
 
-// /blog/:slug — one post. The HTML was cleaned on the server (only simple formatting and pictures).
+// /blog/:slug   one post. The HTML was cleaned on the server (only simple formatting and pictures).
 export default function BlogPost() {
   const { slug } = useParams();
   const [data, setData] = useState(() => getPreloaded(`post:${slug}`) || null);

@@ -17,7 +17,7 @@ const toLocalInput = (v) => {
 
 const EMPTY = { title: '', slug: '', bodyHtml: '', excerpt: '', coverUrl: '', category: '', seoTitle: '', seoDescription: '', status: 'draft', publishedAt: '' };
 
-// /admin/blog/new and /admin/blog/:id — write and publish a post
+// /admin/blog/new and /admin/blog/:id   write and publish a post
 export default function AdminBlogEditor() {
   const { id } = useParams();
   const isNew = !id;
@@ -60,7 +60,7 @@ export default function AdminBlogEditor() {
       const body = { ...post, status, publishedAt: post.publishedAt ? new Date(post.publishedAt).toISOString() : null };
       const result = isNew ? await api('/api/admin/blog', { method: 'POST', body }) : await api(`/api/admin/blog/${id}`, { method: 'PATCH', body });
       setErrors({});
-      toast.success(status === 'draft' ? 'Draft saved' : result.live ? 'Published — it’s on the website' : 'Scheduled');
+      toast.success(status === 'draft' ? 'Draft saved' : result.live ? 'Published   it’s on the website' : 'Scheduled');
       if (isNew) navigate(`/admin/blog/${result.id}`, { replace: true });
       else {
         setSaved(result);

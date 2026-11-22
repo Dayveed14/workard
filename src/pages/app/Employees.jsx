@@ -118,9 +118,9 @@ export default function Employees() {
                           </span>
                         </div>
                       </td>
-                      <td>{e.staff_id || <span className="muted">—</span>}</td>
-                      <td>{e.department_name || <span className="muted">—</span>}</td>
-                      <td>{e.branch_name || <span className="muted">—</span>}</td>
+                      <td>{e.staff_id || <span className="muted"> </span>}</td>
+                      <td>{e.department_name || <span className="muted"> </span>}</td>
+                      <td>{e.branch_name || <span className="muted"> </span>}</td>
                       <td>
                         {e.role_name ? (
                           e.role_name

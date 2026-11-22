@@ -42,7 +42,7 @@ function SendModal({ invoice, onClose, onSent, onMyEmail }) {
       }
       if (channel === 'link') {
         await navigator.clipboard?.writeText(res.publicUrl).catch(() => {});
-        toast.success('Link copied — paste it anywhere');
+        toast.success('Link copied   paste it anywhere');
       } else toast.success(res.message);
       onSent();
       onClose();
@@ -64,7 +64,7 @@ function SendModal({ invoice, onClose, onSent, onMyEmail }) {
             <Send size={20} />
             <span>
               <strong>Send from my email</strong>
-              <small>From your Gmail or Outlook — edit it first, and it’s saved on this invoice</small>
+              <small>From your Gmail or Outlook   edit it first, and it’s saved on this invoice</small>
             </span>
           </button>
         )}
@@ -246,7 +246,7 @@ export default function InvoiceDetail() {
                     <span>
                       <strong>{formatMoney(p.amount_kobo)}</strong>
                       <small>{formatDate(p.paid_on)} · {PAYMENT_METHODS[p.method]}{p.reference ? ` · ${p.reference}` : ''}</small>
-                      <small>Recorded by {p.recorded_by_name || '—'}</small>
+                      <small>Recorded by {p.recorded_by_name || ' '}</small>
                     </span>
                     {can('invoices.payments') && (
                       <button

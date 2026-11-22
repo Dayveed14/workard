@@ -11,7 +11,7 @@ import { setSeoOverride } from './seo/seo.config.js';
 import { postSeo } from './seo/blogSeo.js';
 
 // Used only at build time by scripts/prerender.js.
-// data = what the page shows straight away (prices, blog posts) — see data/preload.js
+// data = what the page shows straight away (prices, blog posts)   see data/preload.js
 export function render(url, data = {}) {
   setPreloaded(data);
   const slug = url.startsWith('/blog/') ? url.slice(6) : null;

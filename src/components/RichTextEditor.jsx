@@ -15,7 +15,7 @@ const TOOLS = [
   { cmd: 'formatBlock', arg: 'BLOCKQUOTE', icon: Quote, label: 'Quote' },
 ];
 
-// onImage (optional, e.g. the blog): async (file) => url — adds an "insert picture" button
+// onImage (optional, e.g. the blog): async (file) => url   adds an "insert picture" button
 export default function RichTextEditor({ value, onChange, placeholder = 'Start writing…', onImage }) {
   const box = useRef(null);
   const picker = useRef(null);

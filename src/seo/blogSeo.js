@@ -1,9 +1,9 @@
 import { SITE_NAME, SITE_URL } from './seo.config.js';
 
-// Page tags for one blog post (Google, WhatsApp / social previews) — used by the
+// Page tags for one blog post (Google, WhatsApp / social previews)   used by the
 // post page in the browser and by the prerender script at build time.
 export function postSeo(post) {
-  const title = `${post.seoTitle || post.title} — ${SITE_NAME}`;
+  const title = `${post.seoTitle || post.title}   ${SITE_NAME}`;
   const description = post.seoDescription || post.excerpt || '';
   return {
     title,

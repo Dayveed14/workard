@@ -7,7 +7,7 @@ import OtpStep from '../../components/OtpStep.jsx';
 import Field from '../../components/Field.jsx';
 import { useAdmin } from './AdminAuth.jsx';
 
-// /admin/login — Workard super admins only: password, then a code by email
+// /admin/login   Workard super admins only: password, then a code by email
 export default function AdminLogin() {
   const { status, startLogin, verify } = useAdmin();
   const navigate = useNavigate();

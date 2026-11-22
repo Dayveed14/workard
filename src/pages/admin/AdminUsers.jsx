@@ -8,7 +8,7 @@ import { useApi } from '../../hooks/useApi.js';
 import { useToast } from '../../context/ToastContext.jsx';
 import { formatDate, timeAgo } from '../../utils/format.js';
 
-// /admin/users — anyone with a Workard log-in
+// /admin/users   anyone with a Workard log-in
 export default function AdminUsers() {
   const toast = useToast();
   const [search, setSearch] = useState('');
@@ -52,7 +52,7 @@ export default function AdminUsers() {
                       <span className="adm-sub">{u.email}{u.phone && ` · ${u.phone}`}{!u.email_verified && ' · email not verified'}</span>
                     </td>
                     <td>
-                      {u.memberships.length === 0 ? <span className="muted">—</span> : u.memberships.map((m) => (
+                      {u.memberships.length === 0 ? <span className="muted"> </span> : u.memberships.map((m) => (
                         <span key={m.orgId} className="adm-sub"><Link to={`/admin/companies/${m.orgId}`}>{m.orgName}</Link> · {m.role}{m.status !== 'active' && ' (removed)'}</span>
                       ))}
                     </td>

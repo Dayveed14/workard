@@ -72,7 +72,7 @@ export default function App() {
       <Route path="/privacy" element={<Privacy />} />
       <Route path="/blog" element={<Blog />} />
       <Route path="/blog/:slug" element={<BlogPost />} />
-      {/* Workard super admins — its own log-in and its own code bundle */}
+      {/* Workard super admins   its own log-in and its own code bundle */}
       <Route path="/admin/*" element={<Suspense fallback={<div className="page-loader"><span className="page-loader__spinner" /></div>}><AdminApp /></Suspense>} />
       <Route path="/invite/:token" element={<AcceptInvite />} />
       <Route path="/i/:token" element={<PublicInvoice />} />
@@ -83,7 +83,7 @@ export default function App() {
       </Route>
       <Route path="/register" element={<Navigate to="/signup" replace />} />
 
-      {/* Logged in — inside the sidebar layout */}
+      {/* Logged in   inside the sidebar layout */}
       <Route element={<ProtectedRoute />}>
         <Route element={<AppLayout />}>
           <Route path="/dashboard" element={<Dashboard />} />
@@ -139,7 +139,7 @@ export default function App() {
           <Route path="/mail/thread/:threadId" element={<RequireFeature feature="mail"><MailThread /></RequireFeature>} />
           <Route path="/mail/sent/:id" element={<RequireFeature feature="mail"><SentEmail /></RequireFeature>} />
 
-          {/* Phase 3B — everyone has their own tasks & reviews; access is checked by the API */}
+          {/* Phase 3B   everyone has their own tasks & reviews; access is checked by the API */}
           <Route path="/tasks" element={<RequireFeature feature="tasks"><Tasks /></RequireFeature>} />
           <Route path="/tasks/:id" element={<RequireFeature feature="tasks"><TaskDetail /></RequireFeature>} />
           <Route path="/projects" element={<RequireFeature feature="tasks"><Projects /></RequireFeature>} />

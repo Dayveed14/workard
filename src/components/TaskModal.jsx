@@ -17,7 +17,7 @@ export default function TaskModal({ task, customerId, projectId, defaultAssignee
   const { data: people } = useApi('/api/tasks/assignees');
   const { data: projects } = useApi('/api/projects?status=active');
   const isEdit = Boolean(task);
-  // Everyone on the task — the first is the lead
+  // Everyone on the task   the first is the lead
   const [assigneeIds, setAssigneeIds] = useState(
     task?.assignees?.length ? task.assignees.map((a) => a.id) : [defaultAssigneeId || employee?.id].filter(Boolean)
   );
@@ -83,7 +83,7 @@ export default function TaskModal({ task, customerId, projectId, defaultAssignee
           label="Who’s on it"
           name="assignedEmployeeId"
           error={errors.assignedEmployeeId || errors.assigneeIds}
-          hint={people && others.length === 0 ? 'No one else to choose yet' : 'Pick one or more people. The first is the lead — click a name to make them lead.'}
+          hint={people && others.length === 0 ? 'No one else to choose yet' : 'Pick one or more people. The first is the lead   click a name to make them lead.'}
         >
           {people ? <PeoplePicker people={people} value={assigneeIds} onChange={setAssigneeIds} meId={employee?.id} /> : <div className="field__input">Loading…</div>}
         </Field>

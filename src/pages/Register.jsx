@@ -81,7 +81,7 @@ export default function Register() {
     }
   };
 
-  // Verified → straight into the app (free, or on the free trial — they pay later from Billing)
+  // Verified → straight into the app (free, or on the free trial   they pay later from Billing)
   const onVerify = async (code) => {
     await verifyOtp(challenge.challengeToken, code);
     navigate('/dashboard', { replace: true });
@@ -89,7 +89,7 @@ export default function Register() {
 
   if (challenge) {
     return (
-      <AuthLayout title="Verify your email" subtitle="One last step — confirm this email belongs to you.">
+      <AuthLayout title="Verify your email" subtitle="One last step   confirm this email belongs to you.">
         <OtpStep challenge={challenge} onSubmit={onVerify} submitLabel="Verify & continue" />
       </AuthLayout>
     );
@@ -112,7 +112,7 @@ export default function Register() {
       title="Create your account"
       subtitle={
         billing.enabled
-          ? `Try any plan free for ${billing.trialDays} days — no card needed. Pay monthly or yearly when you’re ready.`
+          ? `Try any plan free for ${billing.trialDays} days   no card needed. Pay monthly or yearly when you’re ready.`
           : 'Set up your organisation in a minute. Workard is free during early access.'
       }
       footer={
@@ -130,7 +130,7 @@ export default function Register() {
 
         {billing.enabled && (
         <fieldset className="plan-pick">
-          <legend className="field__label">Plan — {billing.trialDays} days free, then monthly or yearly</legend>
+          <legend className="field__label">Plan   {billing.trialDays} days free, then monthly or yearly</legend>
           {PLANS.map((p) => (
             <label key={p.id} className={`plan-pick__option ${form.plan === p.id ? 'is-on' : ''}`}>
               <input type="radio" name="plan" value={p.id} checked={form.plan === p.id} onChange={onChange} />

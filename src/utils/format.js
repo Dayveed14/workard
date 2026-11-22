@@ -4,21 +4,21 @@ const toDate = (value) => (value ? new Date(String(value).replace(' ', 'T')) : n
 
 export function formatDate(value) {
   const d = toDate(value);
-  return d ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+  return d ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ' ';
 }
 
 export function formatTime(value) {
   const d = toDate(value);
-  return d ? d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '—';
+  return d ? d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : ' ';
 }
 
 export function formatDateTime(value) {
   const d = toDate(value);
-  return d ? `${formatDate(value)}, ${formatTime(value)}` : '—';
+  return d ? `${formatDate(value)}, ${formatTime(value)}` : ' ';
 }
 
 export function formatHours(minutes) {
-  if (minutes === null || minutes === undefined) return '—';
+  if (minutes === null || minutes === undefined) return ' ';
   const h = Math.floor(minutes / 60);
   const m = minutes % 60;
   return `${h}h ${String(m).padStart(2, '0')}m`;
@@ -143,7 +143,7 @@ export const ACTIVITY_TYPES = {
 // ---------- Payroll (Phase 3) ----------
 export const PAYROLL_STATUS_LABELS = {
   draft: 'Draft',
-  approved: 'Approved — ready to pay',
+  approved: 'Approved   ready to pay',
   processing: 'Paying…',
   paid: 'Paid',
   cancelled: 'Cancelled',
@@ -238,7 +238,7 @@ export const EXPLANATION_LABELS = {
 };
 
 // ---------- Brand colours ----------
-// Black or white text — whichever reads better on this background colour
+// Black or white text   whichever reads better on this background colour
 export function textOn(hex) {
   const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex || '');
   if (!m) return '#ffffff';

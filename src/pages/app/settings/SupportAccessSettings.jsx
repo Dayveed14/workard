@@ -7,7 +7,7 @@ import { useToast } from '../../../context/ToastContext.jsx';
 import { formatDateTime } from '../../../utils/format.js';
 
 // Owner only: let Workard support look around this account (read-only) for a few hours.
-// Without this, Workard can see your plan and how many people use it — never your records.
+// Without this, Workard can see your plan and how many people use it   never your records.
 export default function SupportAccessSettings() {
   const toast = useToast();
   const { data, setData, loading } = useApi('/api/support-access');
@@ -37,7 +37,7 @@ export default function SupportAccessSettings() {
         <h2><LifeBuoy size={20} /> Workard support access</h2>
         <p className="muted">
           Workard can’t see your employees, payroll, customers or invoices. If you need help with something, you can let our support team look around
-          — <strong>read-only</strong> (they can’t change anything) and only for the time you choose. Every visit shows in your activity log and bell.
+            <strong>read-only</strong> (they can’t change anything) and only for the time you choose. Every visit shows in your activity log and bell.
         </p>
 
         {active ? (

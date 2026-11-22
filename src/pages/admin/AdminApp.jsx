@@ -17,7 +17,7 @@ import AdminAdmins from './AdminAdmins.jsx';
 import AdminLog from './AdminLog.jsx';
 import NotFound from '../NotFound.jsx';
 
-// Everything under /admin — loaded only when someone opens it (its own code bundle)
+// Everything under /admin   loaded only when someone opens it (its own code bundle)
 export default function AdminApp() {
   return (
     <AdminAuthProvider>

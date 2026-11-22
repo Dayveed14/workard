@@ -21,7 +21,7 @@ export default function EmailFrame({ html, text }) {
     <div className="email-frame">
       {hasRemoteImages && !showImages && (
         <button type="button" className="link-btn email-frame__images" onClick={() => setShowImages(true)}>
-          <ImageOff size={14} /> Pictures are hidden — show them
+          <ImageOff size={14} /> Pictures are hidden   show them
         </button>
       )}
       <iframe

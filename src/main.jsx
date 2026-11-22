@@ -21,7 +21,7 @@ const app = (
 const root = document.getElementById('root');
 
 // Pages prerendered at build time (/, /login, /signup) are "hydrated" (React takes over the
-// existing HTML). Only do that if the HTML was built for THIS url — some hosts serve the home
+// existing HTML). Only do that if the HTML was built for THIS url   some hosts serve the home
 // page's HTML for every path, and hydrating the wrong markup causes errors.
 const prerenderedFor = root.dataset.prerendered;
 const path = window.location.pathname.replace(/\/$/, '') || '/';

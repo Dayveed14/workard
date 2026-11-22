@@ -10,7 +10,7 @@ import '../../../components/mail/Mail.css';
 
 const KIND = { to: 'To', cc: 'Cc', bcc: 'Bcc' };
 
-// /mail/sent/:id — one email sent from Workard. Only the sender and the Workard users it went to can open it;
+// /mail/sent/:id   one email sent from Workard. Only the sender and the Workard users it went to can open it;
 // a bcc'd person sees only their own bcc line (the server decides).
 export default function SentEmail() {
   const { id } = useParams();

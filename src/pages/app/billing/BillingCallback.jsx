@@ -58,7 +58,7 @@ export default function BillingCallback() {
           <h1>Waiting for Paystack</h1>
           <p className="muted">
             {state.final
-              ? 'It’s taking longer than usual (bank transfers can take a few minutes). We’ll activate your plan as soon as Paystack confirms — you can refresh this page.'
+              ? 'It’s taking longer than usual (bank transfers can take a few minutes). We’ll activate your plan as soon as Paystack confirms   you can refresh this page.'
               : 'Your bank is still confirming the payment…'}
           </p>
         </>
@@ -66,7 +66,7 @@ export default function BillingCallback() {
       {state.phase === 'paid' && (
         <>
           <CheckCircle2 size={48} className="billing-callback__ok" />
-          <h1>Payment received — you’re all set</h1>
+          <h1>Payment received   you’re all set</h1>
           <p className="muted">Your plan is active for the next year. Taking you to your dashboard…</p>
           <Link to="/dashboard" className="btn btn--primary">Go to dashboard</Link>
         </>

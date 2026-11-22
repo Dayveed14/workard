@@ -22,7 +22,7 @@ const STEPS = [
 // 1–5 buttons. Read-only when onChange is not given.
 function RatingPicker({ value, onChange, label }) {
   if (!onChange) {
-    return value ? <span className="rating rating--static" title={RATING_WORDS[value]}>{value}</span> : <span className="muted">—</span>;
+    return value ? <span className="rating rating--static" title={RATING_WORDS[value]}>{value}</span> : <span className="muted"> </span>;
   }
   return (
     <div className="rating" role="radiogroup" aria-label={label}>
@@ -60,12 +60,12 @@ function Facts({ facts }) {
     ['Not clocked in', facts.absentDays, facts.absentDays > 0 ? 'warn' : ''],
     ['Late arrivals', facts.late, facts.late > 0 ? 'warn' : ''],
     ['Flagged clock-ins', facts.flagged, facts.flagged > 0 ? 'warn' : ''],
-    ['Average day', facts.avgMinutesWorked ? formatHours(facts.avgMinutesWorked) : '—'],
+    ['Average day', facts.avgMinutesWorked ? formatHours(facts.avgMinutesWorked) : ' '],
   ];
   const taskRows = [
     ['Tasks due', t.assigned],
     ['Done', t.done],
-    ['Done on time', t.assigned ? `${t.onTime} (${Math.round((t.onTime / t.assigned) * 100)}%)` : '—'],
+    ['Done on time', t.assigned ? `${t.onTime} (${Math.round((t.onTime / t.assigned) * 100)}%)` : ' '],
     ['Still open', t.stillOpen, t.stillOpen > 0 ? 'warn' : ''],
   ];
   const list = (items) => (
@@ -90,7 +90,7 @@ function Facts({ facts }) {
 }
 
 // Delete a review (e.g. its KPIs were wrong). Once someone has filled it in, a reason is
-// required — it goes in the activity log and the employee is told.
+// required   it goes in the activity log and the employee is told.
 function DeleteReviewModal({ review, onClose }) {
   const navigate = useNavigate();
   const toast = useToast();
@@ -196,7 +196,7 @@ export default function ReviewDetail() {
       'manager',
       'PUT',
       { scores: rows.map((r) => ({ id: r.id, rating: r.manager_rating, comment: r.comment })), summary: text.managerSummary, goals: text.goals, submit },
-      submit ? 'Review submitted — the employee has been emailed' : 'Draft saved'
+      submit ? 'Review submitted   the employee has been emailed' : 'Draft saved'
     );
   };
 
@@ -277,7 +277,7 @@ export default function ReviewDetail() {
               {mode === 'self' ? (
                 <textarea name="selfSummary" rows={4} className="field__input" value={text.selfSummary} onChange={onText} placeholder="What went well, what was hard, what help you need" />
               ) : (
-                <p className="review__para">{review.self_summary || <span className="muted">—</span>}</p>
+                <p className="review__para">{review.self_summary || <span className="muted"> </span>}</p>
               )}
             </div>
             <div>
@@ -285,7 +285,7 @@ export default function ReviewDetail() {
               {mode === 'manager' ? (
                 <textarea name="managerSummary" rows={4} className="field__input" value={text.managerSummary} onChange={onText} placeholder="Strengths, what to improve, examples" />
               ) : (
-                <p className="review__para">{review.manager_summary || <span className="muted">—</span>}</p>
+                <p className="review__para">{review.manager_summary || <span className="muted"> </span>}</p>
               )}
             </div>
             <div>
@@ -293,7 +293,7 @@ export default function ReviewDetail() {
               {mode === 'manager' ? (
                 <textarea name="goals" rows={3} className="field__input" value={text.goals} onChange={onText} placeholder="e.g. Open 3 new accounts; no late arrivals" />
               ) : (
-                <p className="review__para">{review.goals || <span className="muted">—</span>}</p>
+                <p className="review__para">{review.goals || <span className="muted"> </span>}</p>
               )}
             </div>
             {(mode === 'acknowledge' || review.employee_comment) && (
@@ -321,8 +321,8 @@ export default function ReviewDetail() {
                 </>
               )}
               {mode === 'acknowledge' && (
-                <button type="button" className="btn btn--success" disabled={busy} onClick={() => call('acknowledge', 'POST', { comment: text.comment }, 'Thanks — review confirmed')}>
-                  <CheckCircle2 size={16} /> I’ve read it — confirm
+                <button type="button" className="btn btn--success" disabled={busy} onClick={() => call('acknowledge', 'POST', { comment: text.comment }, 'Thanks   review confirmed')}>
+                  <CheckCircle2 size={16} /> I’ve read it   confirm
                 </button>
               )}
               {review.canCancel && (
@@ -342,7 +342,7 @@ export default function ReviewDetail() {
         <aside className="review__side">
           <section className="card card__body review__overall">
             <span className="muted">Overall score</span>
-            <strong>{score ? score.toFixed(2) : '—'}</strong>
+            <strong>{score ? score.toFixed(2) : ' '}</strong>
             <span>{score ? scoreLabel(score) : review.isEmployee && !['acknowledgement', 'completed'].includes(review.status) ? 'Shown when your manager submits' : 'Not rated yet'}</span>
             {review.selfScore && <small className="muted">Self-assessment: {Number(review.selfScore).toFixed(2)}</small>}
             {review.reviewer_name && <small className="muted">Reviewed by {review.reviewer_name}</small>}

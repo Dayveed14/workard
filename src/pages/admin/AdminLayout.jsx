@@ -20,7 +20,7 @@ import { useAdmin } from './AdminAuth.jsx';
 import '../../components/AppLayout.css';
 import './Admin.css';
 
-// The Workard super admin area — running Workard itself, not a company.
+// The Workard super admin area   running Workard itself, not a company.
 // Same look as the company app, with an "Admin" badge so nobody mixes them up.
 const NAV = [
   { to: '/admin', label: 'Overview', icon: LayoutDashboard, end: true },

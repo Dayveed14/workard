@@ -35,11 +35,11 @@ function SendFeedbackModal({ onSent, onClose }) {
     }
   };
 
-  // Anonymous: show the private link once — it's the only way back to the replies
+  // Anonymous: show the private link once   it's the only way back to the replies
   if (privateLink) {
     return (
       <Modal title="Sent anonymously" size="sm" onClose={onClose} footer={<button type="button" className="btn btn--primary" onClick={onClose}>Done</button>}>
-        <p>Your name isn’t attached to it — not even Workard knows it was you. To read replies and answer them, keep this private link:</p>
+        <p>Your name isn’t attached to it   not even Workard knows it was you. To read replies and answer them, keep this private link:</p>
         <div className="fb__link">
           <input className="field__input" readOnly value={privateLink} onFocus={(e) => e.target.select()} />
           <button type="button" className="btn btn--outline btn--sm" onClick={() => navigator.clipboard?.writeText(privateLink)}><Copy size={15} /> Copy</button>
@@ -175,7 +175,7 @@ export function MyFeedback() {
           <span className="req-ask__icon req-ask__icon--fb"><MessagesSquare size={22} /></span>
           <span>
             <strong>Send feedback, a complaint or a suggestion</strong>
-            <small>About your job or the company — anonymously if you prefer</small>
+            <small>About your job or the company   anonymously if you prefer</small>
           </span>
         </button>
       </div>
@@ -221,7 +221,7 @@ export function FeedbackInbox() {
   );
 }
 
-// /feedback/:token — the anonymous sender's private link
+// /feedback/:token   the anonymous sender's private link
 export function PrivateFeedback() {
   const { token } = useParams();
   useEffect(() => window.scrollTo(0, 0), []);

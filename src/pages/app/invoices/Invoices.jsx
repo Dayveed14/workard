@@ -37,7 +37,7 @@ export default function Invoices() {
     <>
       <PageHeader
         title="Invoices"
-        subtitle="Create, send and get paid — and see who still owes you."
+        subtitle="Create, send and get paid   and see who still owes you."
         actions={
           can('invoices.manage') && (
             <Link to="/invoices/new" className="btn btn--primary"><Plus size={18} /> New invoice</Link>
@@ -90,7 +90,7 @@ export default function Invoices() {
                       <td className="muted">{formatDate(i.issue_date)}</td>
                       <td className={i.display_status === 'overdue' ? 'invoices__late' : 'muted'}>{formatDate(i.due_date)}</td>
                       <td>{formatMoney(i.total_kobo)}</td>
-                      <td>{['sent', 'partially_paid'].includes(i.status) ? <strong>{formatMoney(i.balance_kobo)}</strong> : <span className="muted">—</span>}</td>
+                      <td>{['sent', 'partially_paid'].includes(i.status) ? <strong>{formatMoney(i.balance_kobo)}</strong> : <span className="muted"> </span>}</td>
                       <td><Badge status={i.display_status} /></td>
                     </tr>
                   ))}

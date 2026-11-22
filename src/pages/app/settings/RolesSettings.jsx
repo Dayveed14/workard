@@ -78,7 +78,7 @@ function RoleModal({ role, catalog, onClose, onSaved }) {
 
         <p className="muted">
           Everyone can always clock in, request leave and see their own profile. “Applies to” controls whose records
-          the role can see — e.g. <strong>Team</strong> = only the teams they supervise.
+          the role can see   e.g. <strong>Team</strong> = only the teams they supervise.
         </p>
 
         <table className="perm-table">

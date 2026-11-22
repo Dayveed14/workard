@@ -14,7 +14,7 @@ import './Announcements.css';
 
 const groupValue = (g) => `${g.type}:${g.id ?? ''}`;
 
-// "Share something with your team…" — expands into the full form
+// "Share something with your team…"   expands into the full form
 function Composer({ groups, onPosted }) {
   const toast = useToast();
   const [open, setOpen] = useState(false);
@@ -267,7 +267,7 @@ export default function Announcements() {
 
   return (
     <div className="ann">
-      <PageHeader title="Announcements" subtitle="News for your company and teams. Comment to ask questions — everyone in the group sees the answer." />
+      <PageHeader title="Announcements" subtitle="News for your company and teams. Comment to ask questions   everyone in the group sees the answer." />
       {groups?.length > 0 && <Composer groups={groups} onPosted={reload} />}
       {loading && <div className="page-loader"><span className="page-loader__spinner" /></div>}
       {data?.posts.length === 0 && (

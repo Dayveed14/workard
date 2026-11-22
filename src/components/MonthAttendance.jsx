@@ -91,7 +91,7 @@ export default function MonthAttendance({ basePath }) {
                           <MessageSquare size={14} /> {r.review_status === 'pending' ? 'Explain' : 'Add reason'}
                         </button>
                       )}
-                      {!r.flag_reason && !r.explanation_response && !r.review_note && !canExplain(r) && <span className="muted">—</span>}
+                      {!r.flag_reason && !r.explanation_response && !r.review_note && !canExplain(r) && <span className="muted"> </span>}
                     </td>
                   </tr>
                 ))}

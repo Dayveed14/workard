@@ -52,7 +52,7 @@ function StandupPanel({ meetingId, date, onClose }) {
   );
 }
 
-// /meetings/:id/room?date=YYYY-MM-DD — the video room (LiveKit)
+// /meetings/:id/room?date=YYYY-MM-DD   the video room (LiveKit)
 export default function MeetingRoom() {
   const { id } = useParams();
   const [params] = useSearchParams();

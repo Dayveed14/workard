@@ -14,7 +14,7 @@ import { EXIT_TYPES, StatusBadge, timeLeft } from './offboardingBits.jsx';
 import '../onboarding/Onboarding.css';
 import './Offboarding.css';
 
-// /offboarding — HR: people leaving, the offboarding checklists, and the notice period.
+// /offboarding   HR: people leaving, the offboarding checklists, and the notice period.
 // People are added here when they resign (Requests → Resignation) or when HR exits
 // someone from their profile (Exit → "with a checklist").
 function NoticeSetting() {
@@ -67,7 +67,7 @@ function People({ status }) {
               <td>
                 <span className="person">
                   <Avatar name={`${o.first_name} ${o.last_name}`} src={o.photo_url} size={34} />
-                  <span><strong>{o.first_name} {o.last_name}</strong><span>{o.job_title || o.department_name || '—'}</span></span>
+                  <span><strong>{o.first_name} {o.last_name}</strong><span>{o.job_title || o.department_name || ' '}</span></span>
                 </span>
               </td>
               <td>{EXIT_TYPES[o.exit_type]}{o.by_employee ? <span className="adm-sub muted"> · they resigned</span> : ''}</td>

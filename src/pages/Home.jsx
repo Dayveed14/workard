@@ -48,7 +48,7 @@ const features = [
     icon: Users,
     color: 'blue',
     title: 'Employee & HR management',
-    text: 'One home for every employee: profiles, job details, documents, leave and employment history — organised by branch, department and team.',
+    text: 'One home for every employee: profiles, job details, documents, leave and employment history   organised by branch, department and team.',
     points: ['Staff profiles & documents', 'Leave requests & approvals', 'Monthly performance reviews'],
   },
   {
@@ -62,7 +62,7 @@ const features = [
     icon: ShieldCheck,
     color: 'blue',
     title: 'Roles & access',
-    text: 'Owner, HR, finance, operations, supervisors and staff each see only what they need — down to their own team or branch.',
+    text: 'Owner, HR, finance, operations, supervisors and staff each see only what they need   down to their own team or branch.',
     points: ['Built-in & custom roles', 'Team, department or branch scope', 'Full activity log'],
   },
   {
@@ -83,14 +83,14 @@ const features = [
     icon: Banknote,
     color: 'green',
     title: 'Payroll',
-    text: 'Salaries, PAYE, pension and NHF worked out under the 2026 tax rules, approved by a second person, then paid by bank upload or Paystack — and booked straight into your expenses.',
+    text: 'Salaries, PAYE, pension and NHF worked out under the 2026 tax rules, approved by a second person, then paid by bank upload or Paystack   and booked straight into your expenses.',
     points: ['2026 PAYE bands & rent relief', 'Maker-checker approval', 'Payslips emailed to staff'],
   },
   {
     icon: Contact,
     color: 'blue',
     title: 'Customers (CRM)',
-    text: 'Customer profiles, leads and enquiries, linked to their invoices, payments and call history — and assigned to your staff.',
+    text: 'Customer profiles, leads and enquiries, linked to their invoices, payments and call history   and assigned to your staff.',
     points: ['Leads & prospects', 'Complaints & follow-ups', 'Account owners'],
   },
   {
@@ -213,7 +213,7 @@ export default function Home() {
               </h1>
               <p className="hero__lead">
                 From the moment your staff resume work to managing customers, handling calls, issuing invoices and
-                reviewing performance — Workard puts your whole operation in one simple platform.
+                reviewing performance   Workard puts your whole operation in one simple platform.
               </p>
               <div className="hero__ctas">
                 <Link to="/signup" className="btn btn--success btn--lg">
@@ -241,7 +241,7 @@ export default function Home() {
               <h2>One platform for the whole working day</h2>
               <p>
                 Stop switching between an HR app, a spreadsheet, a phone line and an invoicing tool. Everything your
-                business does in a day happens — and is recorded — in Workard.
+                business does in a day happens   and is recorded   in Workard.
               </p>
             </div>
             <ol className="workflow__steps">
@@ -263,7 +263,7 @@ export default function Home() {
             <div className="section__head">
               <p className="eyebrow">Features</p>
               <h2>Everything you need to run operations</h2>
-              <p>Built for all businesses — from a 5-person shop to a company with branches across multiple Locations.</p>
+              <p>Built for all businesses   from a 5-person shop to a company with branches across multiple Locations.</p>
             </div>
             <div className="features">
               {features.map(({ icon: Icon, color, title, text, points, soon }) => (
@@ -293,7 +293,7 @@ export default function Home() {
               <h2>Know what’s happening, right now</h2>
               <p>
                 Each organisation gets its own live dashboard. Managers see their own people; owners see the whole
-                business — with a button to act on everything.
+                business   with a button to act on everything.
               </p>
               <ul className="check-list">
                 <li><CheckCircle2 size={18} /> Who’s at work, late or on leave</li>
@@ -338,7 +338,7 @@ export default function Home() {
               <h2>Know your team is really at work</h2>
               <p>
                 Staff clock in with one tap. Workard checks they’re inside the office area and on the office internet,
-                then records the time, lateness and hours worked — automatically.
+                then records the time, lateness and hours worked   automatically.
               </p>
               <ul className="check-list">
                 <li><MapPin size={18} /> GPS location checked against each branch</li>
@@ -355,7 +355,7 @@ export default function Home() {
             <div className="section__head">
               <p className="eyebrow">Pricing</p>
               <h2>Pay monthly. Grow into it.</h2>
-              <p>Simple plans for businesses of every size — or pay yearly and save.</p>
+              <p>Simple plans for businesses of every size   or pay yearly and save.</p>
               <IntervalToggle value={interval} onChange={setInterval} saving={yearlySaving(plans)} />
             </div>
             <div className="plans">
@@ -386,7 +386,7 @@ export default function Home() {
             <div className="demo__text">
               <p className="eyebrow">See it first</p>
               <h2>Book a free demo</h2>
-              <p>We’ll walk you through Workard with your own setup in mind — branches, payroll, clock-in rules — and answer every question. It takes about 30 minutes.</p>
+              <p>We’ll walk you through Workard with your own setup in mind   branches, payroll, clock-in rules   and answer every question. It takes about 30 minutes.</p>
               <ul className="check-list">
                 <li><CheckCircle2 size={18} /> A real person, not a sales script</li>
                 <li><CheckCircle2 size={18} /> We reply within one working day</li>

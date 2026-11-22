@@ -32,7 +32,7 @@ export default function NotificationBell() {
       if (r.latest) latestSeen.current = Math.max(latestSeen.current || 0, r.latest);
       else if (latestSeen.current === null) latestSeen.current = 0;
     } catch {
-      // offline or logged out — try again next time
+      // offline or logged out   try again next time
     }
   }, [toast]);
 

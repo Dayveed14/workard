@@ -79,7 +79,7 @@ function Inbox({ status }) {
   );
 }
 
-// /mail — Inbox · Sent · Templates · My mailbox, and Compose
+// /mail   Inbox · Sent · Templates · My mailbox, and Compose
 export default function Mail() {
   const toast = useToast();
   const [params, setParams] = useSearchParams();

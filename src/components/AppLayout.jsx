@@ -69,7 +69,7 @@ const NAV = [
   { to: '/settings', label: 'Settings', icon: Settings, anyOf: ['organization.manage', 'roles.manage', 'audit.view', 'finance.manage', 'payroll.manage', 'payroll.approve', 'reviews.setup'] },
 ];
 
-// Coming in later phases — shown so people can see where Workard is going
+// Coming in later phases   shown so people can see where Workard is going
 const SOON = [
   { label: 'Calls', icon: Phone },
 ];
@@ -223,7 +223,7 @@ export default function AppLayout() {
             <div className="app__support" role="status">
               <Eye size={16} />
               <span>
-                You’re viewing <strong>{organization?.name}</strong> as Workard support — <strong>read-only</strong>, until{' '}
+                You’re viewing <strong>{organization?.name}</strong> as Workard support   <strong>read-only</strong>, until{' '}
                 {new Date(String(support.expiresAt).replace(' ', 'T')).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}.
               </span>
               <button type="button" className="btn btn--sm btn--outline" onClick={endSupport}>Exit</button>
@@ -238,7 +238,7 @@ export default function AppLayout() {
           {renewSoon && location.pathname !== '/billing' && (
             <div className="app__renew">
               {subscription.status === 'grace'
-                ? 'Your Workard plan has ended — renew in the next few days to keep access.'
+                ? 'Your Workard plan has ended   renew in the next few days to keep access.'
                 : `Your ${subscription.planName} plan ends in ${subscription.daysLeft} day${subscription.daysLeft === 1 ? '' : 's'}.`}{' '}
               <Link to="/billing">Renew now</Link>
             </div>

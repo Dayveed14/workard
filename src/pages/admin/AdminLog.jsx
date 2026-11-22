@@ -33,7 +33,7 @@ const ACTIONS = {
 const linkFor = (l) =>
   l.target_type === 'company' ? `/admin/companies/${l.target_id}` : l.target_type === 'post' ? `/admin/blog/${l.target_id}` : null;
 
-// /admin/log — everything super admins did
+// /admin/log   everything super admins did
 export default function AdminLog() {
   const [page, setPage] = useState(1);
   const { data } = useApi(`/api/admin/log?page=${page}`);
@@ -49,7 +49,7 @@ export default function AdminLog() {
                 <li key={l.id}>
                   <span>
                     <strong>{l.admin_name}</strong> {ACTIONS[l.action] || l.action}
-                    {l.target_name && <> — {linkFor(l) ? <Link to={linkFor(l)}>{l.target_name}</Link> : l.target_name}</>}
+                    {l.target_name && <>   {linkFor(l) ? <Link to={linkFor(l)}>{l.target_name}</Link> : l.target_name}</>}
                     {l.details && <span className="adm-sub">{l.details}</span>}
                   </span>
                   <span className="muted">{formatDateTime(l.created_at)}</span>

@@ -115,7 +115,7 @@ export default function EmployeePayTab({ employeeId }) {
         </div>
 
         <p className="form__section">Extra monthly allowances & deductions</p>
-        {form.items.length === 0 && <p className="muted">None — e.g. a phone allowance or a staff loan repayment.</p>}
+        {form.items.length === 0 && <p className="muted">None   e.g. a phone allowance or a staff loan repayment.</p>}
         {form.items.map((item, i) => (
           <div key={i} className="emp-pay__item">
             <select className="field__input" value={item.type} onChange={(e) => setItem(i, 'type', e.target.value)} disabled={!canEdit} aria-label="Type">
@@ -177,7 +177,7 @@ export default function EmployeePayTab({ employeeId }) {
         )}
         {!banks && settings && !settings.paystackConnected && (
           <p className="muted emp-pay__hint">
-            To pay salaries automatically, connect Paystack in <Link to="/settings?tab=payroll">Settings → Payroll</Link> — then choose the bank from a list here.
+            To pay salaries automatically, connect Paystack in <Link to="/settings?tab=payroll">Settings → Payroll</Link>   then choose the bank from a list here.
           </p>
         )}
 

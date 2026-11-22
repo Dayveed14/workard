@@ -140,7 +140,7 @@ function CustomerInvoices({ customerId }) {
               <td>{formatDate(i.issue_date)}</td>
               <td>{formatDate(i.due_date)}</td>
               <td>{formatMoney(i.total_kobo)}</td>
-              <td>{Number(i.balance_kobo) > 0 && i.status !== 'void' ? formatMoney(i.balance_kobo) : '—'}</td>
+              <td>{Number(i.balance_kobo) > 0 && i.status !== 'void' ? formatMoney(i.balance_kobo) : ' '}</td>
               <td><Badge status={i.display_status} /></td>
             </tr>
           ))}
@@ -164,7 +164,7 @@ function CustomerPayments({ customerId }) {
               <td>{formatDate(p.paid_on)}</td>
               <td><Link to={`/invoices/${p.invoice_id}`}>{p.invoice_number}</Link></td>
               <td>{PAYMENT_METHODS[p.method]}</td>
-              <td className="muted">{p.reference || '—'}</td>
+              <td className="muted">{p.reference || ' '}</td>
               <td><strong>{formatMoney(p.amount_kobo)}</strong></td>
             </tr>
           ))}
@@ -232,7 +232,7 @@ function CustomerTasks({ customerId }) {
   );
 }
 
-// Delete (no invoices) or archive (has invoices — money records keep their customer)
+// Delete (no invoices) or archive (has invoices   money records keep their customer)
 function RemoveCustomerModal({ customer, onClose, onArchived }) {
   const navigate = useNavigate();
   const toast = useToast();
@@ -280,12 +280,12 @@ function RemoveCustomerModal({ customer, onClose, onArchived }) {
         {canDelete ? (
           <>
             <p>This removes the customer for good, with their notes, calls and stage history. Tasks linked to them stay, without the link.</p>
-            <p className="muted">Not sure? Archive hides them from the list and keeps everything — you can restore them any time.</p>
+            <p className="muted">Not sure? Archive hides them from the list and keeps everything   you can restore them any time.</p>
           </>
         ) : (
           <>
             <p>
-              {customer.name} has {customer.invoice_count} invoice{customer.invoice_count === 1 ? '' : 's'}, so they can’t be deleted — your finance records need them.
+              {customer.name} has {customer.invoice_count} invoice{customer.invoice_count === 1 ? '' : 's'}, so they can’t be deleted   your finance records need them.
             </p>
             <p className="muted">Archiving hides them from the customer list, pickers and counts. Their history stays, and you can restore them any time.</p>
           </>
@@ -337,7 +337,7 @@ export default function CustomerProfile() {
       {c.archived_at && (
         <div className="cprofile__archived">
           <Archive size={16} />
-          <span>Archived on {formatDate(c.archived_at)} — hidden from the customer list.</span>
+          <span>Archived on {formatDate(c.archived_at)}   hidden from the customer list.</span>
           {can('customers.manage') && (
             <button type="button" className="btn btn--outline btn--sm" disabled={restoring} onClick={restore}><ArchiveRestore size={16} /> Restore</button>
           )}
@@ -406,7 +406,7 @@ export default function CustomerProfile() {
       {tab === 'invoices' && <CustomerInvoices customerId={id} />}
       {tab === 'payments' && <CustomerPayments customerId={id} />}
       {tab === 'emails' && (
-        <div className="card"><SentEmailList key={emailsKey} customerId={id} emptyText="Emails sent to this customer from Workard show here — only to the people who sent or received them." /></div>
+        <div className="card"><SentEmailList key={emailsKey} customerId={id} emptyText="Emails sent to this customer from Workard show here   only to the people who sent or received them." /></div>
       )}
 
       {editing && <CustomerModal customer={c} onClose={() => setEditing(false)} onSaved={reload} />}

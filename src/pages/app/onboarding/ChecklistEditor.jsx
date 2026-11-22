@@ -21,9 +21,9 @@ const KINDS = {
     suits: [['resignation', 'Resignations (notice period)'], ['termination', 'Exits within 24 hours'], ['everyone', 'Any exit']],
     defaultSuits: 'resignation',
     suitsHint: 'Suggested automatically when someone leaves',
-    person: ['Steps for the person leaving', 'They tick these off themselves. “Day” = days after their notice starts — never later than their last day. Tick “Note” when they must write something (e.g. a handover note).'],
+    person: ['Steps for the person leaving', 'They tick these off themselves. “Day” = days after their notice starts   never later than their last day. Tick “Note” when they must write something (e.g. a handover note).'],
     hr: ['Steps for HR / the owner', 'e.g. exit interview, collect the laptop, remove email access, final pay. Only HR or the owner ticks these.'],
-    placeholder: 'e.g. Resignation — sales staff',
+    placeholder: 'e.g. Resignation   sales staff',
   },
 };
 

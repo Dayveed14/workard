@@ -53,7 +53,7 @@ export default function PayslipDocument({ p }) {
         <p className="payslip__note">
           Paid for {p.days_payable} of {p.days_in_period} working days
           {p.unpaid_leave_days > 0 && ` (${p.unpaid_leave_days} day(s) unpaid leave)`}
-          {' '}— {formatMoney(p.proration_kobo)} less than a full month.
+          {' '}  {formatMoney(p.proration_kobo)} less than a full month.
         </p>
       )}
 
@@ -71,7 +71,7 @@ export default function PayslipDocument({ p }) {
         <section>
           <h3>Deductions</h3>
           <dl>
-            {deductions.length === 0 && (<><dt>None</dt><dd>—</dd></>)}
+            {deductions.length === 0 && (<><dt>None</dt><dd> </dd></>)}
             {deductions.map(([label, v], i) => (
               <Fragment key={`${label}-${i}`}><dt>{label}</dt><dd>{formatMoney(v)}</dd></Fragment>
             ))}

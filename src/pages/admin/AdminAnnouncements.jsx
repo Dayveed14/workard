@@ -8,7 +8,7 @@ import { formatDateTime } from '../../utils/format.js';
 
 const AUDIENCES = { all: 'Every company owner', trial: 'Owners on a trial', paying: 'Owners who pay' };
 
-// /admin/announcements — a message from Workard to company owners (bell, and email if ticked)
+// /admin/announcements   a message from Workard to company owners (bell, and email if ticked)
 export default function AdminAnnouncements() {
   const toast = useToast();
   const { data, reload } = useApi('/api/admin/announcements');

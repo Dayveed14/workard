@@ -5,7 +5,7 @@ import Avatar from '../../../components/Avatar.jsx';
 // The comment box on a task, with @mentions.
 // Type "@" (or press the @ button) and pick a person: only the people you tag get a
 // notification; everyone on the task still sees the comment.
-// `people` = [{ userId, name }] — the task's assignees (with a log-in) and whoever set it.
+// `people` = [{ userId, name }]   the task's assignees (with a log-in) and whoever set it.
 export default function CommentBox({ people, busy, onPost }) {
   const [text, setText] = useState('');
   const [tagged, setTagged] = useState([]); // [{ userId, name }]
@@ -86,7 +86,7 @@ export default function CommentBox({ people, busy, onPost }) {
           ref={box}
           className="field__input"
           rows={2}
-          placeholder={people.length ? 'Write a comment — type @ to tag someone' : 'Write a comment'}
+          placeholder={people.length ? 'Write a comment   type @ to tag someone' : 'Write a comment'}
           value={text}
           onChange={change}
           onKeyDown={keyDown}

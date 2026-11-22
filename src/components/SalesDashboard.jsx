@@ -12,7 +12,7 @@ const SERIES = [
   { key: 'lost', label: 'Lost', color: 'var(--stage-lost)' },
 ];
 
-const pct = (v) => (v === null || v === undefined ? '—' : `${v}%`);
+const pct = (v) => (v === null || v === undefined ? ' ' : `${v}%`);
 
 // A headline number with a one-line explanation
 function Tile({ label, value, hint }) {
@@ -127,13 +127,13 @@ export default function SalesDashboard() {
       <div className="sales-tiles">
         <Tile label="Win rate" value={pct(data.winRate)} hint={`${data.totals.won} won · ${data.totals.lost} lost`} />
         <Tile label="Lead → customer" value={pct(data.conversion)} hint={`${data.funnel.customers} of ${data.funnel.leads} new leads`} />
-        <Tile label="Time to win" value={data.avgDaysToWin === null ? '—' : `${data.avgDaysToWin} days`} hint="average, lead to customer" />
+        <Tile label="Time to win" value={data.avgDaysToWin === null ? ' ' : `${data.avgDaysToWin} days`} hint="average, lead to customer" />
         <Tile label="Open pipeline" value={data.pipeline.lead + data.pipeline.prospect} hint={`${data.pipeline.lead} leads · ${data.pipeline.prospect} prospects`} />
       </div>
 
       {empty ? (
         <div className="card">
-          <EmptyState icon={TrendingUp} title="No pipeline yet" text="Add customers as leads, move them to prospect, and mark them customer or lost — this page fills in as you go." />
+          <EmptyState icon={TrendingUp} title="No pipeline yet" text="Add customers as leads, move them to prospect, and mark them customer or lost   this page fills in as you go." />
         </div>
       ) : (
         <div className="sales-grid">

@@ -1,4 +1,4 @@
-// Home page copy — kept separate so the prerender script can reuse the FAQ for structured data
+// Home page copy   kept separate so the prerender script can reuse the FAQ for structured data
 
 export const faq = [
   {

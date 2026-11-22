@@ -36,7 +36,7 @@ export default function MeetingDetail() {
     );
 
   const cancel = async () => {
-    if (!window.confirm(`Cancel “${data.title}”${data.repeat_rule !== 'none' ? ' — every date' : ''}? Everyone invited is told.`)) return;
+    if (!window.confirm(`Cancel “${data.title}”${data.repeat_rule !== 'none' ? '   every date' : ''}? Everyone invited is told.`)) return;
     try {
       await api(`/api/meetings/${data.id}`, { method: 'DELETE' });
       toast.success('Meeting cancelled');
@@ -116,7 +116,7 @@ export default function MeetingDetail() {
             </button>
           )}
         </div>
-        {!data.videoReady && <p className="meet-detail__warn">Video isn’t switched on for this Workard yet — ask the admin to add the LiveKit keys.</p>}
+        {!data.videoReady && <p className="meet-detail__warn">Video isn’t switched on for this Workard yet   ask the admin to add the LiveKit keys.</p>}
       </header>
 
       <div className="meet-detail__body">

@@ -71,7 +71,7 @@ function AdjustModal({ item, onClose, onSaved }) {
   };
   return (
     <Modal
-      title={`${item.first_name} ${item.last_name} — this month only`}
+      title={`${item.first_name} ${item.last_name}   this month only`}
       size="sm"
       onClose={onClose}
       footer={<><button type="button" className="btn btn--ghost" onClick={onClose}>Cancel</button><button type="button" className="btn btn--primary" onClick={save} disabled={busy}>Save</button></>}
@@ -96,7 +96,7 @@ function MarkPaidModal({ run, onClose, onSaved }) {
     setBusy(true);
     try {
       onSaved(await api(`/api/payroll/${run.id}/mark-paid`, { method: 'POST', body: form }));
-      toast.success('Payroll marked as paid — salaries added to expenses');
+      toast.success('Payroll marked as paid   salaries added to expenses');
       onClose();
     } catch (err) {
       toast.error(err.message);
@@ -111,7 +111,7 @@ function MarkPaidModal({ run, onClose, onSaved }) {
       footer={<><button type="button" className="btn btn--ghost" onClick={onClose}>Cancel</button><button type="button" className="btn btn--success" onClick={save} disabled={busy}>Mark as paid</button></>}
     >
       <div className="form form--flush">
-        <p className="muted">Use this when you paid outside Workard — e.g. uploaded the bank schedule to your bank’s bulk-payment portal.</p>
+        <p className="muted">Use this when you paid outside Workard   e.g. uploaded the bank schedule to your bank’s bulk-payment portal.</p>
         <div className="form__row">
           <Field label="Date paid" name="paidOn">
             <input id="paidOn" type="date" max={todayString()} className="field__input" value={form.paidOn} onChange={(e) => setForm((f) => ({ ...f, paidOn: e.target.value }))} />
@@ -233,7 +233,7 @@ export default function PayrollRun() {
 
       <header className="run__head">
         <div>
-          <h1>Payroll — {monthLabel(run.period)}</h1>
+          <h1>Payroll   {monthLabel(run.period)}</h1>
           <Badge status={run.status}>{PAYROLL_STATUS_LABELS[run.status]}</Badge>
         </div>
         <div className="run__actions">
@@ -283,7 +283,7 @@ export default function PayrollRun() {
           <RefreshCw size={18} />
           <span>
             Paystack is sending salaries: {run.paid_count} paid, {run.processing_count} in progress
-            {Number(run.failed_count) > 0 && <strong>, {run.failed_count} failed — check the reasons below and retry</strong>}.
+            {Number(run.failed_count) > 0 && <strong>, {run.failed_count} failed   check the reasons below and retry</strong>}.
           </span>
           <button type="button" className="link-btn" onClick={reload}>Refresh</button>
         </div>
@@ -327,7 +327,7 @@ export default function PayrollRun() {
                       <span>
                         <Link to={`/employees/${i.employee_id}?tab=pay`}><strong>{i.first_name} {i.last_name}</strong></Link>
                         <span>
-                          {i.job_title || '—'}
+                          {i.job_title || ' '}
                           {i.days_payable < i.days_in_period && ` · ${i.days_payable}/${i.days_in_period} days`}
                           {Number(i.bonus_kobo) > 0 && ` · bonus ${formatMoney(i.bonus_kobo)}`}
                         </span>
@@ -383,10 +383,10 @@ export default function PayrollRun() {
           <ul className="run__modal-list">
             <li>Make sure your Paystack balance can cover it.</li>
             <li>Each payslip has its own reference, so retrying never pays anyone twice.</li>
-            <li>Paystack confirms each transfer a little later — this page updates as they arrive.</li>
+            <li>Paystack confirms each transfer a little later   this page updates as they arrive.</li>
           </ul>
           {missingBank.length > 0 && (
-            <p className="form__alert"><AlertTriangle size={16} /> {missingBank.length} person(s) have no bank account — Paystack can’t pay them.</p>
+            <p className="form__alert"><AlertTriangle size={16} /> {missingBank.length} person(s) have no bank account   Paystack can’t pay them.</p>
           )}
         </Modal>
       )}

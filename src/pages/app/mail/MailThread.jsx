@@ -13,7 +13,7 @@ import '../../../components/mail/Mail.css';
 const names = (list = []) => list.map((p) => p.name || p.email).join(', ');
 const esc = (s) => String(s || '').replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
 
-// /mail/thread/:threadId — one received conversation, read live from Gmail / Outlook
+// /mail/thread/:threadId   one received conversation, read live from Gmail / Outlook
 export default function MailThread() {
   const { threadId } = useParams();
   const { data: thread, error } = useApi(`/api/mail/inbox/threads/${encodeURIComponent(threadId)}`);

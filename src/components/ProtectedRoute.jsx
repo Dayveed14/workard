@@ -51,7 +51,7 @@ export function RequireFeature({ feature, children }) {
     <EmptyState
       icon={Sparkles}
       title={`${FEATURE_NAMES[feature]} is on the ${plan?.name} plan`}
-      text={`Your ${subscription?.planName} plan doesn’t include ${FEATURE_NAMES[feature].toLowerCase()}. ${role?.isOwner ? 'Upgrade any time — you only pay the difference for the rest of your year.' : 'Ask the owner to upgrade.'}`}
+      text={`Your ${subscription?.planName} plan doesn’t include ${FEATURE_NAMES[feature].toLowerCase()}. ${role?.isOwner ? 'Upgrade any time   you only pay the difference for the rest of your year.' : 'Ask the owner to upgrade.'}`}
       action={role?.isOwner && <Link to="/billing" className="btn btn--primary">See plans</Link>}
     />
   );

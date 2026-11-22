@@ -19,7 +19,7 @@ const COLUMNS = [
   { id: 'done', label: 'Done' },
 ];
 
-// Each person gets a colour (fixed order, by name) — their name is always shown beside it
+// Each person gets a colour (fixed order, by name)   their name is always shown beside it
 const PERSON_COLORS = ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#008300', '#6250d6', '#e34948'];
 
 const isLate = (t) => t.status !== 'done' && t.due_date && t.due_date < new Date().toISOString().slice(0, 10);
@@ -108,7 +108,7 @@ export default function ProjectDetail() {
         <button type="button" className={view === 'people' ? 'is-on' : ''} onClick={() => setView('people')}><Users size={14} /> By person</button>
       </div>
 
-      {tasks.length === 0 && <div className="card"><EmptyState title="No tasks yet" text="Add the first task — you can put several people on one task." /></div>}
+      {tasks.length === 0 && <div className="card"><EmptyState title="No tasks yet" text="Add the first task   you can put several people on one task." /></div>}
 
       {tasks.length > 0 && view === 'board' && (
         <div className="board">

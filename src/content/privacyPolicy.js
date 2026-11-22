@@ -1,5 +1,5 @@
 // ============================================================
-// Workard Privacy Policy — the text shown at /privacy.
+// Workard Privacy Policy   the text shown at /privacy.
 // To change it: edit the text here, update `lastUpdated`, rebuild.
 // Placeholders in the supplied draft (§11, §16) were filled from §1.
 // ============================================================

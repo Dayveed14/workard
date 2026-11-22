@@ -87,14 +87,14 @@ export default function Meetings() {
     <div className="meet">
       <PageHeader
         title="Meetings"
-        subtitle="Stand-ups, team and company meetings — join by video right here."
+        subtitle="Stand-ups, team and company meetings   join by video right here."
         actions={<button type="button" className="btn btn--primary" onClick={() => setScheduling(true)}><Plus size={16} /> Schedule meeting</button>}
       />
       <div className="meet__layout">
         <section className="card meet-up">
           <header className="card__header"><h2><CalendarDays size={18} /> Next 7 days</h2></header>
           {!upcoming && <div className="page-loader"><span className="page-loader__spinner" /></div>}
-          {upcoming && byDay.length === 0 && <EmptyState icon={Video} title="No meetings coming up" text="Meetings you’re invited to — or your team’s — show here." />}
+          {upcoming && byDay.length === 0 && <EmptyState icon={Video} title="No meetings coming up" text="Meetings you’re invited to   or your team’s   show here." />}
           {byDay.map(([date, list]) => (
             <div key={date} className="meet-up__day">
               <h3>{dayLabel(date)}</h3>

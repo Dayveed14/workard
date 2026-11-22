@@ -77,13 +77,13 @@ function StartModal({ templates, preselect, onClose }) {
             <option value="">Choose a person</option>
             {(people || []).map((p) => (
               <option key={p.id} value={p.id}>
-                {p.first_name} {p.last_name}{p.job_title ? ` — ${p.job_title}` : ''}{p.completed_before > 0 ? ' (onboarded before)' : ''}
+                {p.first_name} {p.last_name}{p.job_title ? `   ${p.job_title}` : ''}{p.completed_before > 0 ? ' (onboarded before)' : ''}
               </option>
             ))}
           </select>
         </Field>
         {person && !person.hasLogin && (
-          <p className="ob-note">{person.first_name} hasn’t accepted their Workard invite yet. You can still send it — they’ll see their checklist as soon as they log in.</p>
+          <p className="ob-note">{person.first_name} hasn’t accepted their Workard invite yet. You can still send it   they’ll see their checklist as soon as they log in.</p>
         )}
         <div className="form__row">
           <Field label="Checklist" name="templateId" error={errors.templateId} hint={person ? `Suggested for ${person.suits === 'managers' ? 'a manager' : 'staff'}` : undefined}>
@@ -127,7 +127,7 @@ function OnboardingList({ status }) {
             <tr key={o.id} onClick={() => navigate(`/onboarding/${o.id}`)}>
               <td>
                 <div className="person">
-                  <span><strong>{o.first_name} {o.last_name}</strong><span>{[o.job_title, o.department_name].filter(Boolean).join(' · ') || '—'}</span></span>
+                  <span><strong>{o.first_name} {o.last_name}</strong><span>{[o.job_title, o.department_name].filter(Boolean).join(' · ') || ' '}</span></span>
                 </div>
               </td>
               <td>{o.template_name}</td>
@@ -147,7 +147,7 @@ function OnboardingList({ status }) {
   );
 }
 
-// The reusable checklists — onboarding ones here, offboarding ones on the Offboarding page
+// The reusable checklists   onboarding ones here, offboarding ones on the Offboarding page
 export function Checklists({ templates, reload, kind = 'onboarding' }) {
   const leaving = kind === 'offboarding';
   const toast = useToast();

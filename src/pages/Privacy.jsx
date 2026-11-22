@@ -32,7 +32,7 @@ function Block({ block }) {
   return null;
 }
 
-// /privacy — the Workard Privacy Policy (text lives in content/privacyPolicy.js)
+// /privacy   the Workard Privacy Policy (text lives in content/privacyPolicy.js)
 export default function Privacy() {
   return (
     <>

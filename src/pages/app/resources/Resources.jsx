@@ -70,7 +70,7 @@ function UploadModal({ groups, onDone, onClose }) {
         <input id="description" className="field__input" value={form.description} onChange={(e) => set('description', e.target.value)} />
       </Field>
       <label className="form__check"><input type="checkbox" checked={form.notify} onChange={(e) => set('notify', e.target.checked)} /> Tell the group it’s there</label>
-      <p className="muted res__hint">Files can’t be edited inside Workard. To change one, upload a new version — the old one stays in its history.</p>
+      <p className="muted res__hint">Files can’t be edited inside Workard. To change one, upload a new version   the old one stays in its history.</p>
     </Modal>
   );
 }
@@ -94,7 +94,7 @@ export default function Resources() {
     <div className="res">
       <PageHeader
         title="Team resources"
-        subtitle="Scripts, SOPs, brochures and price lists for your teams — always the latest version."
+        subtitle="Scripts, SOPs, brochures and price lists for your teams   always the latest version."
         actions={groups?.length > 0 && (
           <>
             <button type="button" className="btn btn--outline" onClick={() => setUploading(true)}><Upload size={16} /> Upload file</button>

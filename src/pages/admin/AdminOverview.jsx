@@ -6,7 +6,7 @@ import { useApi } from '../../hooks/useApi.js';
 import { formatDate, formatMoney, monthLabel, timeAgo } from '../../utils/format.js';
 import { Bars, CompanyBadge, COMPANY_STATUS, naira } from './adminBits.jsx';
 
-// /admin — how Workard is doing
+// /admin   how Workard is doing
 export default function AdminOverview() {
   const { data } = useApi('/api/admin/overview');
   if (!data) return <div className="page-loader"><span className="page-loader__spinner" /></div>;

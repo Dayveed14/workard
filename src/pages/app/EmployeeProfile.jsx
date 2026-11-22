@@ -62,8 +62,8 @@ function ReviewsTab({ id }) {
             <tr key={r.id} onClick={() => navigate(`/reviews/${r.id}`)}>
               <td><strong>{periodLabel(r.period)}</strong></td>
               <td><Badge status={r.status}>{REVIEW_STATUS_LABELS[r.status]}</Badge></td>
-              <td>{r.overall_score ? <><strong>{Number(r.overall_score).toFixed(1)}</strong> <span className="muted">{scoreLabel(r.overall_score)}</span></> : '—'}</td>
-              <td className="muted">{r.reviewer_name || '—'}</td>
+              <td>{r.overall_score ? <><strong>{Number(r.overall_score).toFixed(1)}</strong> <span className="muted">{scoreLabel(r.overall_score)}</span></> : ' '}</td>
+              <td className="muted">{r.reviewer_name || ' '}</td>
             </tr>
           ))}
         </tbody>
@@ -95,7 +95,7 @@ function Overview({ e }) {
       {rows.map(([label, value]) => (
         <div key={label}>
           <dt>{label}</dt>
-          <dd>{value || <span className="muted">—</span>}</dd>
+          <dd>{value || <span className="muted"> </span>}</dd>
         </div>
       ))}
     </dl>
@@ -124,7 +124,7 @@ function LeaveTab({ id }) {
                     <td>{formatDate(r.start_date)} – {formatDate(r.end_date)}</td>
                     <td>{r.days}</td>
                     <td><Badge status={r.status} /></td>
-                    <td className="muted">{r.reviewed_by_name || '—'}</td>
+                    <td className="muted">{r.reviewed_by_name || ' '}</td>
                   </tr>
                 ))}
               </tbody>

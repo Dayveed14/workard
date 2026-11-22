@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { api } from '../../api/client.js';
 
-// The super admin's session — separate from company log-ins (cookie wk_admin, /api/admin only)
+// The super admin's session   separate from company log-ins (cookie wk_admin, /api/admin only)
 const AdminAuthContext = createContext(null);
 
 export function AdminAuthProvider({ children }) {

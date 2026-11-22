@@ -12,7 +12,7 @@
   animation: modal-fade 0.15s ease;
 }
 
-/* Header and footer stay put; only the body scrolls — so the buttons are always on screen */
+/* Header and footer stay put; only the body scrolls   so the buttons are always on screen */
 .modal__panel {
   width: 100%;
   max-height: calc(100vh - 32px); /* older browsers */

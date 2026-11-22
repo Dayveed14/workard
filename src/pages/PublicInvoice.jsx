@@ -68,7 +68,7 @@ function AcceptModal({ token, onAccepted, onClose }) {
   );
 }
 
-// /i/:token — what the customer opens from the email or WhatsApp link. No login.
+// /i/:token   what the customer opens from the email or WhatsApp link. No login.
 export default function PublicInvoice() {
   const { token } = useParams();
   const { data, setData, loading, error } = useApi(`/api/public/invoices/${token}`);

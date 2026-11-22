@@ -18,7 +18,7 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     let active = true;
-    // The super admin area (/admin) has its own log-in — don't ask about a company session there
+    // The super admin area (/admin) has its own log-in   don't ask about a company session there
     if (typeof window !== 'undefined' && window.location.pathname.startsWith('/admin')) {
       setStatus('guest');
       return () => {
@@ -47,14 +47,14 @@ export function AuthProvider({ children }) {
       status,
       suspendedMessage,
       isAuthenticated: status === 'authenticated',
-      // A Workard support visit (read-only) — see AppLayout's banner
+      // A Workard support visit (read-only)   see AppLayout's banner
       isSupportVisit: Boolean(session?.support),
 
       // can('employees.view') → scope string ("team", "all"...) or undefined
       can: (key) => permissions[key],
       canAny: (...keys) => keys.some((k) => permissions[k]),
 
-      // Step 1 of login/sign up returns { challengeToken, email } — the code is then entered in OtpStep
+      // Step 1 of login/sign up returns { challengeToken, email }   the code is then entered in OtpStep
       startLogin: (credentials) => api('/api/auth/login', { method: 'POST', body: credentials }),
       startRegister: (details) => api('/api/auth/register', { method: 'POST', body: details }),
 

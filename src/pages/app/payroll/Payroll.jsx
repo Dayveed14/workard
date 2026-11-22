@@ -30,7 +30,7 @@ export default function Payroll() {
 
   const runs = data?.runs || [];
   const active = runs.filter((r) => r.status !== 'cancelled');
-  // The latest month before the one being prepared — what "copy" copies from
+  // The latest month before the one being prepared   what "copy" copies from
   const source = active.filter((r) => r.period < period).sort((a, b) => b.period.localeCompare(a.period))[0];
   const taken = (month) => active.some((r) => r.period === month);
 
@@ -46,7 +46,7 @@ export default function Payroll() {
     setBusy(true);
     try {
       const run = await api('/api/payroll', { method: 'POST', body: { period: month, copyFrom: copyFrom || null } });
-      toast.success(`Payroll for ${monthLabel(month)} prepared${copyFrom ? ' — copied from the month before' : ''}`);
+      toast.success(`Payroll for ${monthLabel(month)} prepared${copyFrom ? '   copied from the month before' : ''}`);
       navigate(`/payroll/${run.id}`);
     } catch (err) {
       toast.error(err.message);
@@ -76,7 +76,7 @@ export default function Payroll() {
               {settings.pensionEnabled && ', pension'}{settings.nhfEnabled && ', NHF'}. Nothing is paid until it’s approved.
             </p>
             <p className="muted payroll__kept">
-              Salaries, bank details, TIN and pension details are saved on each employee’s <strong>Pay</strong> tab —
+              Salaries, bank details, TIN and pension details are saved on each employee’s <strong>Pay</strong> tab  
               enter them once and every month uses them.
             </p>
           </div>

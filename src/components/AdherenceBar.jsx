@@ -1,7 +1,7 @@
 import { ATTENDANCE_PARTS } from './AdherenceDonut.jsx';
 import './AdherenceBar.css';
 
-// A thin bar split into on time / late / absent / on leave — for list rows.
+// A thin bar split into on time / late / absent / on leave   for list rows.
 // No text on it: the figures sit beside it in the row.
 export function AdherenceBar({ data }) {
   const total = ATTENDANCE_PARTS.reduce((sum, p) => sum + data[p.key], 0);
@@ -19,7 +19,7 @@ export function AdherenceBar({ data }) {
   );
 }
 
-// A small ring showing one percentage (adherence) — colour follows how good it is
+// A small ring showing one percentage (adherence)   colour follows how good it is
 export function AdherenceRing({ value, size = 40 }) {
   const stroke = 5;
   const r = (size - stroke) / 2;
@@ -43,7 +43,7 @@ export function AdherenceRing({ value, size = 40 }) {
           />
         )}
       </svg>
-      <strong>{value === null ? '—' : `${value}`}</strong>
+      <strong>{value === null ? ' ' : `${value}`}</strong>
     </span>
   );
 }

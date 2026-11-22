@@ -8,7 +8,7 @@ import PasswordRules, { passwordIsValid } from '../components/PasswordRules.jsx'
 import { useApi } from '../hooks/useApi.js';
 import { useAuth } from '../context/AuthContext.jsx';
 
-// /invite/:token — an employee sets up their login from the emailed link
+// /invite/:token   an employee sets up their login from the emailed link
 export default function AcceptInvite() {
   const { token } = useParams();
   const navigate = useNavigate();

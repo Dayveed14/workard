@@ -1,4 +1,4 @@
-// Meeting repeats — the same rules as the server's utils/repeat.js, used here to
+// Meeting repeats   the same rules as the server's utils/repeat.js, used here to
 // preview the next dates while someone fills in the form.
 
 export const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];

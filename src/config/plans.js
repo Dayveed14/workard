@@ -1,6 +1,6 @@
 // The three plans, as shown on the home page and sign-up page. Paid monthly, or
 // yearly at a lower monthly price (the card is charged again automatically).
-// The SERVER decides what each plan really unlocks (server/src/config/plans.js) —
+// The SERVER decides what each plan really unlocks (server/src/config/plans.js)  
 // keep the prices and feature lists here in step with it.
 export const PLANS = [
   {
@@ -43,7 +43,7 @@ export const YEARLY_SAVING = Math.max(...PLANS.map((p) => Math.round((1 - p.pric
 
 export const planById = (id) => PLANS.find((p) => p.id === id);
 
-// Which plan first includes a feature — used on "upgrade to unlock" messages
+// Which plan first includes a feature   used on "upgrade to unlock" messages
 export const FEATURE_PLAN = {
   tasks: 'business',
   reviews: 'business',

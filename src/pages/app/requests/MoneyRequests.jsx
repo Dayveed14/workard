@@ -52,7 +52,7 @@ function AskModal({ type, limits, onDone, onClose }) {
       <p className="muted req__intro">
         {type === 'loan'
           ? `Up to ${naira(max)} (${limits.loan.maxPercent}% of a year’s basic pay${limits.loan.ceilingKobo ? `, at most ${naira(limits.loan.ceilingKobo)}` : ''}, less any open loans). Repaid over ${plan.months} month${plan.months === 1 ? '' : 's'} from your salary${plan.ratePct ? `, with ${plan.ratePct}% flat interest` : ', no interest'}.`
-          : `Up to ${naira(max)} (${limits.advance.maxPercent}% of a month’s basic pay). ${plan.months === 1 ? 'Taken back in full from your next salary' : `Taken back over your next ${plan.months} salaries`}${plan.ratePct ? `, with ${plan.ratePct}% interest` : ' — no interest'}.`}
+          : `Up to ${naira(max)} (${limits.advance.maxPercent}% of a month’s basic pay). ${plan.months === 1 ? 'Taken back in full from your next salary' : `Taken back over your next ${plan.months} salaries`}${plan.ratePct ? `, with ${plan.ratePct}% interest` : '   no interest'}.`}
       </p>
       <Field label="Amount (₦)" name="amount" error={errors.amount}>
         <input id="amount" type="number" min="1" step="1" inputMode="numeric" className="field__input" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder={type === 'loan' ? 'e.g. 500000' : 'e.g. 100000'} autoFocus />
@@ -156,7 +156,7 @@ export function MyMoneyRequests() {
       <section className="card">
         <header className="card__header"><h2>My requests</h2></header>
         {data.length === 0 ? (
-          <EmptyState icon={HandCoins} title="Nothing yet" text="Your salary advances and loans — and how much is left to repay — show here." />
+          <EmptyState icon={HandCoins} title="Nothing yet" text="Your salary advances and loans   and how much is left to repay   show here." />
         ) : (
           <ul className="req-list">
             {data.map((r) => (
@@ -179,7 +179,7 @@ export function Approvals({ data, reload }) {
   const decide = async () => {
     try {
       await api(`/api/requests/${deciding.r.id}/decision`, { method: 'PATCH', body: { decision: deciding.decision, note } });
-      toast.success(deciding.decision === 'approved' ? 'Approved — the payroll team will pay it out' : 'Rejected');
+      toast.success(deciding.decision === 'approved' ? 'Approved   the payroll team will pay it out' : 'Rejected');
       setDeciding(null);
       setNote('');
       reload();
@@ -225,7 +225,7 @@ export function Approvals({ data, reload }) {
           }
         >
           <p className="req__intro">
-            {fullName(deciding.r)} — {TYPE_LABELS[deciding.r.type].toLowerCase()} of {naira(deciding.r.amount_kobo)}, repaid at {naira(deciding.r.monthly_deduction_kobo)} {deciding.r.months > 1 ? `a month for ${deciding.r.months} months` : 'from the next salary'}.
+            {fullName(deciding.r)}   {TYPE_LABELS[deciding.r.type].toLowerCase()} of {naira(deciding.r.amount_kobo)}, repaid at {naira(deciding.r.monthly_deduction_kobo)} {deciding.r.months > 1 ? `a month for ${deciding.r.months} months` : 'from the next salary'}.
           </p>
           <Field label="Note to them" name="note" optional>
             <textarea id="note" rows={3} className="field__input" value={note} onChange={(e) => setNote(e.target.value)} />
@@ -255,7 +255,7 @@ export function Payouts() {
     <section className="card">
       <header className="card__header"><h2>Approved advances & loans</h2></header>
       {data.length === 0 ? (
-        <EmptyState icon={HandCoins} title="Nothing to pay out" text="Approved requests appear here. Send the money, then mark it paid out — repayments come off payroll automatically." />
+        <EmptyState icon={HandCoins} title="Nothing to pay out" text="Approved requests appear here. Send the money, then mark it paid out   repayments come off payroll automatically." />
       ) : (
         <ul className="req-list">
           {data.map((r) => (

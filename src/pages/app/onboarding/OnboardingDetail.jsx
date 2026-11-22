@@ -142,7 +142,7 @@ export default function OnboardingDetail() {
       </header>
 
       {o.status === 'completed' && (
-        <div className="ob-banner ob-banner--green"><CheckCircle2 size={18} /> All done — onboarding completed {formatDateTime(o.completed_at)}.</div>
+        <div className="ob-banner ob-banner--green"><CheckCircle2 size={18} /> All done   onboarding completed {formatDateTime(o.completed_at)}.</div>
       )}
       {o.canManage && open && !o.hasLogin && (
         <div className="ob-banner">{o.first_name} hasn’t accepted their Workard invite yet. They’ll see their steps as soon as they log in.</div>

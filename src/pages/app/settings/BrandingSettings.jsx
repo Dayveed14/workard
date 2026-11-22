@@ -100,7 +100,7 @@ export default function BrandingSettings() {
     <div className="branding">
       <form className="card card__body form form--flush" onSubmit={save}>
         <h2 className="settings__title">Invoice look</h2>
-        <p className="muted settings__hint">Your logo, colour and signature appear on every invoice — in the app, on the customer’s link and when printed.</p>
+        <p className="muted settings__hint">Your logo, colour and signature appear on every invoice   in the app, on the customer’s link and when printed.</p>
 
         {/* Logo */}
         <div className="field">

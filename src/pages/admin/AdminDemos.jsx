@@ -8,7 +8,7 @@ import { formatDateTime } from '../../utils/format.js';
 
 const STATUS = { new: { label: 'New', tone: 'blue' }, contacted: { label: 'Contacted', tone: 'amber' }, closed: { label: 'Closed', tone: 'gray' } };
 
-// /admin/demos — "Book a demo" requests from the website
+// /admin/demos   "Book a demo" requests from the website
 export default function AdminDemos() {
   const toast = useToast();
   const [status, setStatus] = useState('');

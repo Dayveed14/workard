@@ -64,7 +64,7 @@ export default function ExitModal({ employee, onClose, onExitedNow }) {
   const options = [
     withChecklist && ['termination', 'Exit with a 24-hour checklist', `${first} gets a short list (return items, hand over work) to finish within 24 hours. Then their access ends.`],
     withChecklist && ['resignation', 'Record their resignation', `They gave notice on paper or by email. ${first} works their notice period with an offboarding checklist.`],
-    ['now', 'Exit immediately', 'No checklist — their log-in stops right now.'],
+    ['now', 'Exit immediately', 'No checklist   their log-in stops right now.'],
   ].filter(Boolean);
 
   return (

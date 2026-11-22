@@ -16,8 +16,8 @@ export const fileSize = (bytes) => (bytes >= 1024 * 1024 ? `${(bytes / 1024 / 10
 // The one email composer, used everywhere: Mail → Compose, a customer, an employee, an invoice,
 // and Reply / Reply all / Forward in the inbox.
 //   initial: { to, cc, bcc, subject, html }
-//   links:   { customerId, employeeId, invoiceId } — the email is filed against these
-//   reply:   { threadId, messageId, mode } — sends as a reply in that conversation
+//   links:   { customerId, employeeId, invoiceId }   the email is filed against these
+//   reply:   { threadId, messageId, mode }   sends as a reply in that conversation
 export default function ComposeModal({ title = 'New email', initial = {}, links = {}, reply = null, onClose, onSent }) {
   const toast = useToast();
   const { data: status } = useApi('/api/mail/account');
@@ -81,7 +81,7 @@ export default function ComposeModal({ title = 'New email', initial = {}, links 
     setError('');
     if (!to.length) return setError('Add at least one person in To');
     if (!reply && !subject.trim()) return setError('Add a subject');
-    if (total > MAX_BYTES) return setError('Attachments can be up to 3 MB in total — send the big ones as a link.');
+    if (total > MAX_BYTES) return setError('Attachments can be up to 3 MB in total   send the big ones as a link.');
     setBusy(true);
     try {
       const form = new FormData();

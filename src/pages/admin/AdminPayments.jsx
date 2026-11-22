@@ -7,7 +7,7 @@ import { formatDate, formatMoney } from '../../utils/format.js';
 
 const KINDS = { new: 'First payment', renewal: 'Renewal', upgrade: 'Upgrade', auto_renewal: 'Automatic renewal' };
 
-// /admin/payments — every payment to Workard (Workard's own Paystack account)
+// /admin/payments   every payment to Workard (Workard's own Paystack account)
 export default function AdminPayments() {
   const [status, setStatus] = useState('');
   const [page, setPage] = useState(1);
@@ -36,7 +36,7 @@ export default function AdminPayments() {
                     <td><Link to={`/admin/companies/${p.organization_id}`}>{p.organization_name}</Link></td>
                     <td>{KINDS[p.kind]}<span className="adm-sub">{p.plan}{p.billing_interval && `, ${p.billing_interval}`}</span></td>
                     <td><strong>{formatMoney(p.amount_kobo, { decimals: false })}</strong></td>
-                    <td>{p.period_start ? `${formatDate(p.period_start)} – ${formatDate(p.period_end)}` : '—'}</td>
+                    <td>{p.period_start ? `${formatDate(p.period_start)} – ${formatDate(p.period_end)}` : ' '}</td>
                     <td><Badge status={p.status === 'initiated' ? 'pending' : p.status}>{p.status === 'initiated' ? 'Not paid' : undefined}</Badge></td>
                   </tr>
                 ))}

@@ -23,7 +23,7 @@ const dayAfter = (date) => {
   return d.toISOString().slice(0, 10);
 };
 
-// Staff only see whether the app is usable — the plan is the owner's business
+// Staff only see whether the app is usable   the plan is the owner's business
 function StaffView({ sub }) {
   const { organization } = useAuth();
   return (
@@ -91,7 +91,7 @@ export default function Billing() {
   };
 
   const schedule = (planId) =>
-    run(() => api('/api/billing/change', { method: 'POST', body: { plan: planId, interval } }), 'Change saved — it starts with your next period');
+    run(() => api('/api/billing/change', { method: 'POST', body: { plan: planId, interval } }), 'Change saved   it starts with your next period');
   const undoChange = () => run(() => api('/api/billing/change', { method: 'DELETE' }), 'Change cancelled');
   const autoRenew = (on) => run(() => api('/api/billing/auto-renew', { method: 'POST', body: { on } }), on ? 'Automatic renewal is on' : 'Automatic renewal is off');
   const changeCard = () =>
@@ -109,7 +109,7 @@ export default function Billing() {
         title={title}
         subtitle={
           needsPayment && sub.status !== 'trial'
-            ? 'Choose your plan and pay to keep using Workard — your data is safe.'
+            ? 'Choose your plan and pay to keep using Workard   your data is safe.'
             : 'Your Workard plan, renewals and payments.'
         }
       />
@@ -121,17 +121,17 @@ export default function Billing() {
       )}
       {isFree && (
         <div className="billing__notice billing__notice--green">
-          <Gift size={18} /> Workard is free during early access — {organization?.name} has every feature at no charge. Before paid plans start you’ll get a free trial and plenty of notice.
+          <Gift size={18} /> Workard is free during early access   {organization?.name} has every feature at no charge. Before paid plans start you’ll get a free trial and plenty of notice.
         </div>
       )}
       {sub.status === 'trial' && (
         <div className="billing__notice billing__notice--blue">
-          <Gift size={18} /> You’re on a free trial of {sub.planName} — {days(sub.daysLeft + 1)} left (until {formatDate(sub.periodEnd)}). Pay any time; your paid period starts the day you pay.
+          <Gift size={18} /> You’re on a free trial of {sub.planName}   {days(sub.daysLeft + 1)} left (until {formatDate(sub.periodEnd)}). Pay any time; your paid period starts the day you pay.
         </div>
       )}
       {sub.status === 'trial_ended' && (
         <div className="billing__notice billing__notice--red">
-          <Lock size={18} /> Your free trial ended on {formatDate(sub.periodEnd)}. Workard is locked for your team until you pay — everything you set up is kept.
+          <Lock size={18} /> Your free trial ended on {formatDate(sub.periodEnd)}. Workard is locked for your team until you pay   everything you set up is kept.
         </div>
       )}
       {sub.status === 'grace' && (
@@ -141,7 +141,7 @@ export default function Billing() {
       )}
       {sub.status === 'expired' && (
         <div className="billing__notice billing__notice--red">
-          <Lock size={18} /> Your plan ended on {formatDate(sub.periodEnd)}. Workard is locked for your team until you pay — your data is safe.
+          <Lock size={18} /> Your plan ended on {formatDate(sub.periodEnd)}. Workard is locked for your team until you pay   your data is safe.
         </div>
       )}
       {sub.renewalProblem && (
@@ -228,7 +228,7 @@ export default function Billing() {
                       ) : q.kind === 'upgrade' ? (
                         <>
                           <button type="button" className="btn btn--primary btn--block" disabled={busy} onClick={() => pay(p.id)}>
-                            Upgrade — pay {naira(q.amountKobo)} now
+                            Upgrade   pay {naira(q.amountKobo)} now
                           </button>
                           <small className="muted">Only the difference for the {days(q.daysLeft)} left in this {INTERVAL_WORD[sub.interval]}.</small>
                         </>
@@ -252,8 +252,8 @@ export default function Billing() {
       {needsPayment && chosenPlan && !sub.isLegacy && !isFree && (
         <div className="billing__paybar card">
           <div>
-            <strong>{chosenPlan.name} — {interval === 'yearly' ? 'one year' : 'one month'}</strong>
-            <span className="muted">Paid securely on Paystack by card. Your card is charged again automatically each {INTERVAL_WORD[interval]} — turn it off any time.</span>
+            <strong>{chosenPlan.name}   {interval === 'yearly' ? 'one year' : 'one month'}</strong>
+            <span className="muted">Paid securely on Paystack by card. Your card is charged again automatically each {INTERVAL_WORD[interval]}   turn it off any time.</span>
           </div>
           <button type="button" className="btn btn--success btn--lg" disabled={busy} onClick={() => pay(chosen)}>
             <CreditCard size={18} /> {busy ? 'Opening Paystack…' : `Pay ${naira(chosenPlan.quotes?.[interval]?.amountKobo ?? 0)}`}
@@ -276,7 +276,7 @@ export default function Billing() {
                     <td>{PLANS.find((x) => x.id === p.plan)?.name}{p.billing_interval && <span className="muted"> · {p.billing_interval}</span>}</td>
                     <td>{KIND_LABELS[p.kind]}</td>
                     <td>{formatMoney(p.amount_kobo)}</td>
-                    <td className="muted">{p.period_start ? `${formatDate(p.period_start)} – ${formatDate(p.period_end)}` : '—'}</td>
+                    <td className="muted">{p.period_start ? `${formatDate(p.period_start)} – ${formatDate(p.period_end)}` : ' '}</td>
                     <td><Badge status={p.status === 'paid' ? 'paid' : p.status === 'failed' ? 'failed' : 'pending'}>{p.status === 'initiated' ? 'Not completed' : p.status === 'paid' ? 'Paid' : 'Failed'}</Badge></td>
                   </tr>
                 ))}
