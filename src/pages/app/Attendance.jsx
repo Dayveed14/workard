@@ -4,6 +4,7 @@ import { BarChart3, Check, Flag, Hourglass, MapPin, ShieldCheck, Wifi, X } from 
 import PageHeader from '../../components/PageHeader.jsx';
 import Tabs from '../../components/Tabs.jsx';
 import ClockCard from '../../components/ClockCard.jsx';
+import AttendanceSchedule from '../../components/AttendanceSchedule.jsx';
 import MonthAttendance from '../../components/MonthAttendance.jsx';
 import Avatar from '../../components/Avatar.jsx';
 import Badge from '../../components/Badge.jsx';
@@ -120,7 +121,7 @@ function Monthly() {
 }
 
 // Daily register for the people the viewer can see
-const STATUS_ORDER = { absent: 0, flagged: 1, late: 2, present: 3, on_leave: 4, upcoming: 5 };
+const STATUS_ORDER = { absent: 0, flagged: 1, late: 2, present: 3, on_leave: 4, off_day: 5, upcoming: 6 };
 const REGISTER_FILTERS = [
   { id: 'present', label: 'present', tone: 'green', match: (r) => ['present', 'late', 'flagged'].includes(r.status) },
   { id: 'late', label: 'late', tone: 'amber', match: (r) => r.status === 'late' },
@@ -226,7 +227,7 @@ function Register() {
                       )}
                     </td>
                     <td>
-                      <Badge status={r.status}>{r.status === 'on_leave' ? r.leave_type : undefined}</Badge>
+                      <Badge status={r.status}>{r.status === 'on_leave' ? r.leave_type : r.status === 'off_day' ? 'Non-working day' : undefined}</Badge>
                     </td>
                   </tr>
                 ))}
@@ -365,11 +366,13 @@ export default function Attendance() {
   return (
     <>
       <PageHeader title="Attendance" subtitle="Clock in and out, and see who’s at work." />
+      <ClockCard /> 
       <Tabs tabs={tabs} active={tab} onChange={(id) => setParams({ tab: id })} />
 
       {tab === 'mine' && (
         <>
-          <ClockCard />
+          <AttendanceSchedule personal />
+          
           <h2 className="att__subheading">This month</h2>
           <MonthAttendance basePath="/api/me/attendance" />
         </>

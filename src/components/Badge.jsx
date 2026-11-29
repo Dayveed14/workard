@@ -14,6 +14,7 @@ const TONES = {
   cancelled: 'gray',
   on_leave: 'blue',
   upcoming: 'gray',
+  off_day: 'gray',
   invited: 'blue',
   // invoices
   draft: 'gray',

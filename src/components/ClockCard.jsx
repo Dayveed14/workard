@@ -45,7 +45,11 @@ export default function ClockCard({ onChange }) {
     );
   }
 
-  const { record, branch, toExplain = [] } = data;
+  const { record, branch, schedule, scheduleSource, workingToday = true, toExplain = [] } = data;
+  // Not a working day and not clocked in → "day off" instead of "you haven't clocked in"
+  const dayOff = !workingToday && !record;
+  const DAY_NAMES = ['', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const workDays = schedule?.days?.map((d) => DAY_NAMES[d]).join(', ');
   // Older flags (e.g. yesterday's) still waiting for the employee's side
   const olderToExplain = toExplain.filter((r) => r.id !== record?.id);
   const todayLeft = record?.review_status === 'pending' ? timeLeft(explainDeadline(record), now) : null;
@@ -92,7 +96,12 @@ export default function ClockCard({ onChange }) {
       <div className="clock-card__time">
         <span>{now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</span>
         <strong>{now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}</strong>
-        {branch && (
+        {schedule ? (
+          <small>
+            {branch ? `${branch.name} · ` : ''}
+            {scheduleSource === 'personal' ? 'Your hours' : 'Work hours'} {shortTime(schedule.start)}–{shortTime(schedule.end)}
+          </small>
+        ) : branch && (
           <small>
             {branch.name} · {shortTime(branch.workStart)}–{shortTime(branch.workEnd)}
           </small>
@@ -100,7 +109,12 @@ export default function ClockCard({ onChange }) {
       </div>
 
       <div className="clock-card__status">
-        {!record && <p>You haven’t clocked in today.</p>}
+        {dayOff && (
+          <p>
+            Today isn’t one of your working days{workDays ? ` (${workDays})` : ''}, so there’s nothing to clock in. Enjoy your day off.
+          </p>
+        )}
+        {!record && !dayOff && <p>You haven’t clocked in today.</p>}
         {record && (
           <ul>
             <li>
@@ -166,11 +180,12 @@ export default function ClockCard({ onChange }) {
       </div>
 
       <div className="clock-card__action">
-        {!record && (
+        {!record && !dayOff && (
           <button type="button" className="btn btn--success btn--lg btn--block" onClick={clockIn} disabled={busy}>
             <LogIn size={18} /> {busy ? 'Checking…' : 'Clock in'}
           </button>
         )}
+        {/* Day off: no clock-in. To work today, add it to "My work schedule" below. */}
         {record && !record.clock_out_at && (
           <button type="button" className="btn btn--outline btn--lg btn--block" onClick={clockOut} disabled={busy}>
             <LogOut size={18} /> Clock out

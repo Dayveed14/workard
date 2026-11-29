@@ -4,6 +4,7 @@ import { api } from '../../../api/client.js';
 import { useApi } from '../../../hooks/useApi.js';
 import { useAuth } from '../../../context/AuthContext.jsx';
 import { useToast } from '../../../context/ToastContext.jsx';
+import AttendanceSchedule from '../../../components/AttendanceSchedule.jsx';
 
 export default function GeneralSettings() {
   const toast = useToast();
@@ -36,6 +37,7 @@ export default function GeneralSettings() {
   };
 
   return (
+    <>
     <form className="card settings__narrow" onSubmit={save}>
       <div className="card__body form form--flush">
         <Field label="Organisation name" name="name" error={errors.name}>
@@ -57,5 +59,7 @@ export default function GeneralSettings() {
         </div>
       </div>
     </form>
+    <AttendanceSchedule />
+    </>
   );
 }
