@@ -147,7 +147,7 @@ function TeamOverview() {
                     <Avatar name={fullName(r)} src={r.photo_url} size={34} />
                     <span>
                       <strong>{fullName(r)}</strong>
-                      <span>{r.job_title || ' '}</span>
+                      <span>{r.job_title || '-'}</span>
                     </span>
                   </Link>
                   <span className="dash__time">
@@ -314,7 +314,7 @@ function MyTasks({ withReviews }) {
       {waiting.map((r) => (
         <Link key={r.id} to={`/reviews/${r.id}`} className="dash__review-due">
           <ClipboardCheck size={16} />
-          {r.status === 'self_review' ? 'Rate yourself for your performance review' : 'Your performance review is ready   read & confirm'}
+          {r.status === 'self_review' ? 'Rate yourself for your performance review' : 'Your performance review is ready. Read & confirm'}
           <ArrowRight size={14} />
         </Link>
       ))}

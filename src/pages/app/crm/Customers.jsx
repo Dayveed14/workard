@@ -78,7 +78,7 @@ function CustomerList() {
 
       {filters.archived ? (
         <p className="customers__archived-note">
-          Showing <strong>archived</strong> customers   open one to restore it.{' '}
+          Showing <strong>archived</strong> customers. Open one to restore it.{' '}
           <button type="button" className="link-btn" onClick={() => setFilter('archived', '')}>Back to active customers</button>
         </p>
       ) : (
@@ -92,7 +92,7 @@ function CustomerList() {
           filters.archived
             ? <EmptyState icon={Archive} title="No archived customers" text="Customers you archive show here." />
             : data.archivedCount > 0 && !filters.search && !filters.stage
-              ? <EmptyState icon={Contact} title="No active customers" text={`${data.archivedCount} archived   click “Archived” to see them.`} />
+              ? <EmptyState icon={Contact} title="No active customers" text={`${data.archivedCount} archived. Click “Archived” to see them.`} />
               : <EmptyState icon={Contact} title="No customers yet" text="Add leads, prospects and customers to track every conversation and invoice." />
         )}
         {data?.customers.length > 0 && (
@@ -110,16 +110,16 @@ function CustomerList() {
                           <span className="customers__icon">{c.type === 'business' ? '🏢' : '👤'}</span>
                           <span>
                             <strong>{c.name}</strong>
-                            <span>{c.phone || c.email || c.contact_person || ' '}</span>
+                            <span>{c.phone || c.email || c.contact_person || '-'}</span>
                           </span>
                         </div>
                       </td>
                       <td><Badge status={c.stage} /></td>
                       <td>{c.assigned_name || <span className="muted">Unassigned</span>}</td>
                       <td className={Number(c.balance_kobo) > 0 ? 'customers__owes' : 'muted'}>
-                        {Number(c.balance_kobo) > 0 ? formatMoney(c.balance_kobo) : ' '}
+                        {Number(c.balance_kobo) > 0 ? formatMoney(c.balance_kobo) : '-'}
                       </td>
-                      <td className="muted">{c.last_activity_at ? formatDate(c.last_activity_at) : ' '}</td>
+                      <td className="muted">{c.last_activity_at ? formatDate(c.last_activity_at) : '-'}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -158,7 +158,7 @@ export default function Customers() {
 
   return (
     <>
-      <PageHeader title="Customers" subtitle="Leads, prospects and customers   with every conversation in one place." />
+      <PageHeader title="Customers" subtitle="Leads, prospects and customers, with every conversation in one place." />
       <Tabs tabs={tabs} active={tab} onChange={(id) => setParams({ tab: id })} />
       {tab === 'list' && <CustomerList />}
       {tab === 'sales' && <SalesDashboard />}

@@ -24,8 +24,8 @@ import './Attendance.css';
 // Monthly adherence for everyone the viewer can see   worst first, so the people
 // who need a conversation are at the top. Bars compare people; the donut sums up the team.
 const MONTHLY_SORTS = {
-  worst: { label: 'On time %   lowest first', key: 'pct', dir: 'asc' },
-  best: { label: 'On time %   highest first', key: 'pct', dir: 'desc' },
+  worst: { label: 'On time %: lowest first', key: 'pct', dir: 'asc' },
+  best: { label: 'On time %: highest first', key: 'pct', dir: 'desc' },
   absent: { label: 'Most absent', key: 'absent', dir: 'desc' },
   late: { label: 'Most late', key: 'late', dir: 'desc' },
   name: { label: 'Name A–Z', key: 'name', dir: 'asc' },
@@ -91,7 +91,7 @@ function Monthly() {
                         <Avatar name={`${p.firstName} ${p.lastName}`} src={p.photoUrl} size={36} />
                         <span>
                           <strong>{p.firstName} {p.lastName}{p.staffId && <span className="dt-staff-id">{p.staffId}</span>}</strong>
-                          <span>{[p.jobTitle, p.departmentName].filter(Boolean).join(' · ') || ' '}</span>
+                          <span>{[p.jobTitle, p.departmentName].filter(Boolean).join(' · ') || '-'}</span>
                         </span>
                       </div>
                       <div className="att-month__score">
@@ -200,12 +200,12 @@ function Register() {
                         <Avatar name={fullName(r)} src={r.photo_url} size={32} />
                         <span>
                           <strong>{fullName(r)}</strong>
-                          <span>{r.job_title || ' '}</span>
+                          <span>{r.job_title || '-'}</span>
                         </span>
                       </Link>
                     </td>
-                    <td>{r.staff_id || <span className="muted"> </span>}</td>
-                    <td>{r.department_name || <span className="muted"> </span>}</td>
+                    <td>{r.staff_id || <span className="muted">-</span>}</td>
+                    <td>{r.department_name || <span className="muted">-</span>}</td>
                     <td>{formatTime(r.clock_in_at)}</td>
                     <td>{formatTime(r.clock_out_at)}</td>
                     <td>
@@ -221,10 +221,10 @@ function Register() {
                               <Wifi size={14} />
                             </span>
                           )}
-                          {r.location_ok === null && r.wifi_ok === null && <span className="muted"> </span>}
+                          {r.location_ok === null && r.wifi_ok === null && <span className="muted">-</span>}
                         </span>
                       ) : (
-                        <span className="muted"> </span>
+                        <span className="muted">-</span>
                       )}
                     </td>
                     <td>
@@ -320,7 +320,7 @@ function Flagged({ onReviewed }) {
           <h2>Ready for your decision <span className="att__count">{ready.length}</span></h2>
         </header>
         {ready.length === 0 ? (
-          <p className="card__body muted">Nothing yet   flags land here when the employee explains, or after 24 hours.</p>
+          <p className="card__body muted">Nothing yet: flags land here when the employee explains, or after 24 hours.</p>
         ) : (
           <ul className="att__flagged">{ready.map((r) => <FlagRow key={r.id} r={r} onReview={setReview} />)}</ul>
         )}

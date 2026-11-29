@@ -110,6 +110,14 @@
   color: #fff;
 }
 
+/* "3 new in your other company" */
+.sidebar__org-news {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: #fbbf24;
+}
+
 /* ===== Top bar ===== */
 .app__main {
   min-width: 0;

@@ -81,7 +81,7 @@ export default function PayrollSettings() {
       await navigator.clipboard.writeText(settings.webhookUrl);
       toast.success('Webhook URL copied');
     } catch {
-      toast.error('Could not copy   select the text and copy it');
+      toast.error('Could not copy: select the text and copy it');
     }
   };
 
@@ -117,7 +117,7 @@ export default function PayrollSettings() {
 
         <label className="form__check">
           <input type="checkbox" name="nhfEnabled" checked={form.nhfEnabled} onChange={onChange} disabled={!canManage} />
-          <span>National Housing Fund   only for staff who opt in on their Pay tab</span>
+          <span>National Housing Fund: only for staff who opt in on their Pay tab</span>
         </label>
         {form.nhfEnabled && rate('nhfRate', 'NHF rate (% of basic)')}
 
@@ -134,13 +134,13 @@ export default function PayrollSettings() {
         {settings.paystackConnected ? (
           <>
             <p className="settings__connected">
-              <CheckCircle2 size={18} /> Connected   secret key ending <strong>{settings.paystackKeyLast4}</strong>
+              <CheckCircle2 size={18} /> Connected: secret key ending <strong>{settings.paystackKeyLast4}</strong>
             </p>
             <p className="muted">Approved payrolls can be sent straight from your Paystack balance to each person’s bank account.</p>
           </>
         ) : (
           <p className="muted">
-            Use your <strong>own</strong> Paystack account. The money goes from your Paystack balance to your staff   Workard never holds it.
+            Use your <strong>own</strong> Paystack account. The money goes from your Paystack balance to your staff: Workard never holds it.
             Without Paystack you can still download a bank schedule and upload it to your bank.
           </p>
         )}

@@ -22,7 +22,7 @@ export default function AdminAdmins() {
     setBusy(true);
     try {
       const r = await api('/api/admin/admins', { method: 'POST', body: form });
-      toast.success(r.setupLink ? 'Added   they’ve been emailed a link to set their password' : 'Added   they log in with their usual Workard password');
+      toast.success(r.setupLink ? 'Added: they’ve been emailed a link to set their password' : 'Added: they log in with their usual Workard password');
       setForm({ fullName: '', email: '' });
       setErrors({});
       reload();
@@ -46,7 +46,7 @@ export default function AdminAdmins() {
 
   return (
     <>
-      <PageHeader title="Super admins" subtitle="Everyone here can do everything in the admin area   add only people you trust." />
+      <PageHeader title="Super admins" subtitle="Everyone here can do everything in the admin area. Add only people you trust." />
       <section className="card card__body" style={{ marginBottom: 16 }}>
         <div className="form form--flush">
           <div className="form__row">

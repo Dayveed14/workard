@@ -59,7 +59,7 @@ export default function ExplainModal({ record, onDone, onClose }) {
             <button type="button" role="radio" aria-checked={response === 'accept'} className={`explain__choice ${response === 'accept' ? 'is-on' : ''}`} onClick={() => { setResponse('accept'); setError(''); }}>
               <ThumbsUp size={18} />
               <strong>That’s right</strong>
-              <span>I wasn’t at the office   here’s why</span>
+              <span>I wasn’t at the office: here’s why</span>
             </button>
             <button type="button" role="radio" aria-checked={response === 'dispute'} className={`explain__choice ${response === 'dispute' ? 'is-on' : ''}`} onClick={() => { setResponse('dispute'); setError(''); }}>
               <MessageSquareWarning size={18} />

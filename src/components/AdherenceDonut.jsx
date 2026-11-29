@@ -100,7 +100,7 @@ export default function AdherenceDonut({ data, previous, title = 'This month at 
                 </>
               ) : (
                 <>
-                  <strong>{data.adherence ?? ' '}{data.adherence !== null && <small>%</small>}</strong>
+                  <strong>{data.adherence ?? '-'}{data.adherence !== null && <small>%</small>}</strong>
                   <span>on time</span>
                 </>
               )}

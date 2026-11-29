@@ -44,12 +44,12 @@ export default function AdminCompanies() {
               <tbody>
                 {data.companies.map((c) => (
                   <tr key={c.id} onClick={() => navigate(`/admin/companies/${c.id}`)}>
-                    <td><strong>{c.name}</strong><span className="adm-sub">{c.industry || ' '}</span></td>
-                    <td>{c.owner?.name || ' '}<span className="adm-sub">{c.owner?.email}</span></td>
+                    <td><strong>{c.name}</strong><span className="adm-sub">{c.industry || '-'}</span></td>
+                    <td>{c.owner?.name || '-'}<span className="adm-sub">{c.owner?.email}</span></td>
                     <td><CompanyBadge status={c.status} /></td>
                     <td>{c.planName}{c.interval && <span className="adm-sub">{c.interval}</span>}</td>
                     <td>{c.employees}</td>
-                    <td>{c.periodEnd ? formatDate(c.periodEnd) : ' '}</td>
+                    <td>{c.periodEnd ? formatDate(c.periodEnd) : '-'}</td>
                     <td>{c.lastActive ? timeAgo(c.lastActive) : <span className="muted">never</span>}</td>
                     <td>{formatDate(c.createdAt)}</td>
                   </tr>

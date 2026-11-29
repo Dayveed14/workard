@@ -59,7 +59,7 @@ export default function ClockCard({ onChange }) {
     try {
       const coords = branch?.needsLocation ? await getLocation() : null;
       if (branch?.needsLocation && !coords) {
-        toast.error('Location was not shared   your clock-in will be flagged for review.');
+        toast.error('Location was not shared: your clock-in will be flagged for review.');
       }
       const res = await api('/api/me/attendance/clock-in', { method: 'POST', body: coords || {} });
       res.record.is_flagged ? toast.error(res.message) : toast.success(res.message);
@@ -125,7 +125,7 @@ export default function ClockCard({ onChange }) {
             </li>
             <li>
               <span>Clocked out</span>
-              <strong>{record.clock_out_at ? formatTime(record.clock_out_at) : ' '}</strong>
+              <strong>{record.clock_out_at ? formatTime(record.clock_out_at) : '-'}</strong>
             </li>
             <li>
               <span>{record.clock_out_at ? 'Worked' : 'So far'}</span>
@@ -140,7 +140,7 @@ export default function ClockCard({ onChange }) {
               <p>Flagged for review: {record.flag_reason}</p>
               {record.explanation_response ? (
                 <p className="clock-card__said">
-                  You {record.explanation_response === 'dispute' ? 'disputed it' : 'explained'}: “{record.explanation_reason}”   waiting for your manager.
+                  You {record.explanation_response === 'dispute' ? 'disputed it' : 'explained'}: “{record.explanation_reason}”. Waiting for your manager.
                 </p>
               ) : todayLeft ? (
                 <button type="button" className="clock-card__explain" onClick={() => setExplaining(record)}>

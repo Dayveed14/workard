@@ -49,7 +49,7 @@ export default function AdminLog() {
                 <li key={l.id}>
                   <span>
                     <strong>{l.admin_name}</strong> {ACTIONS[l.action] || l.action}
-                    {l.target_name && <>   {linkFor(l) ? <Link to={linkFor(l)}>{l.target_name}</Link> : l.target_name}</>}
+                    {l.target_name && <> · {linkFor(l) ? <Link to={linkFor(l)}>{l.target_name}</Link> : l.target_name}</>}
                     {l.details && <span className="adm-sub">{l.details}</span>}
                   </span>
                   <span className="muted">{formatDateTime(l.created_at)}</span>

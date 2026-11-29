@@ -126,7 +126,7 @@ export default function Projects() {
       </div>
       {!data && <div className="page-loader"><span className="page-loader__spinner" /></div>}
       {data?.length === 0 && (
-        <div className="card"><EmptyState icon={FolderKanban} title={`No ${status} projects`} text="Projects your team is part of   or has tasks in   show up here." /></div>
+        <div className="card"><EmptyState icon={FolderKanban} title={`No ${status} projects`} text="Projects your team is part of, or has tasks in. Show up here." /></div>
       )}
       <div className="proj__grid">
         {data?.map((p) => (

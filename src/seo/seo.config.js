@@ -7,32 +7,32 @@ export const DEFAULT_IMAGE = '/og-image.png';
 
 export const pages = {
   '/': {
-    title: 'Workard   HR, Attendance, CRM, Invoicing & Business Operations Software in Nigeria',
+    title: 'Workard: HR, Attendance, CRM, Invoicing & Business Operations Software in Nigeria',
     description:
-      'Workard is the digital operations centre for your business. Manage employees, verified clock-in and attendance, leave, customers, invoices, expenses and business calls   in one platform built for Nigerian companies, small and large.',
+      'Workard is the digital operations centre for your business. Manage employees, verified clock-in and attendance, leave, customers, invoices, expenses and business calls, in one platform built for Nigerian companies, small and large.',
     keywords:
       'HR software Nigeria, attendance software Nigeria, staff clock in app, leave management, employee management software, invoicing software Nigeria, business management software, cloud phone system Nigeria',
   },
   '/login': {
-    title: 'Log in   Workard',
+    title: 'Log in | Workard',
     description: 'Log in to your Workard account to manage your team, attendance, leave and business operations.',
   },
   '/signup': {
-    title: 'Create your account   Workard',
+    title: 'Create your account | Workard',
     description:
       'Choose a Starter, Business or Enterprise plan and set up your organisation on Workard: employees, verified clock-in, onboarding, payroll and more.',
   },
   '/blog': {
-    title: 'Blog   Workard',
-    description: 'Practical guides on HR, payroll, attendance, sales and running a growing business in Nigeria   from the Workard team.',
+    title: 'Blog | Workard',
+    description: 'Practical guides on HR, payroll, attendance, sales and running a growing business in Nigeria, from the Workard team.',
   },
   '/privacy': {
-    title: 'Privacy Policy   Workard',
+    title: 'Privacy Policy | Workard',
     description:
       'How Workard collects, uses, shares and protects personal information, and the rights of business owners, employees and customers under the Nigeria Data Protection Act 2023.',
   },
   '/forgot-password': {
-    title: 'Reset your password   Workard',
+    title: 'Reset your password | Workard',
     description: 'Reset your Workard password.',
     noindex: true,
   },
@@ -69,14 +69,14 @@ const APP_TITLES = {
 };
 
 export const notFound = {
-  title: 'Page not found   Workard',
+  title: 'Page not found | Workard',
   description: 'The page you are looking for does not exist.',
   noindex: true,
 };
 
 function appMeta(pathname) {
   const prefix = Object.keys(APP_TITLES).find((p) => pathname === p || pathname.startsWith(`${p}/`));
-  return prefix ? { title: `${APP_TITLES[prefix]}   Workard`, description: 'Workard', noindex: true } : null;
+  return prefix ? { title: `${APP_TITLES[prefix]} | Workard`, description: 'Workard', noindex: true } : null;
 }
 
 // Pages whose tags depend on data (a blog post): set by the page itself, and by the
@@ -88,7 +88,7 @@ export function setSeoOverride(pathname, meta) {
 }
 
 // A blog post before its data arrives
-const blogPostFallback = { title: 'Blog   Workard', description: pages['/blog']?.description || '' };
+const blogPostFallback = { title: 'Blog | Workard', description: pages['/blog']?.description || '' };
 
 export function getSeo(rawPathname) {
   const pathname = rawPathname.replace(/\/$/, '') || '/'; // "/login/" → "/login"

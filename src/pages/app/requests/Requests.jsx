@@ -30,7 +30,7 @@ export default function Requests() {
 
   return (
     <div className="req">
-      <PageHeader title="Requests" subtitle="Salary advances, staff loans, feedback for the company   and resigning." />
+      <PageHeader title="Requests" subtitle="Salary advances, staff loans, feedback for the company, and resigning." />
       <Tabs tabs={tabs} active={tab} onChange={(id) => setParams({ tab: id })} />
       {tab === 'money' && <MyMoneyRequests />}
       {tab === 'feedback' && <MyFeedback />}

@@ -29,7 +29,7 @@ export default function Blog() {
           <div className="container">
             <p className="eyebrow">Blog</p>
             <h1>Ideas for running your business</h1>
-            <p>Practical guides on people, payroll, attendance, sales and money   for growing businesses in Nigeria.</p>
+            <p>Practical guides on people, payroll, attendance, sales and money, for growing businesses in Nigeria.</p>
           </div>
         </header>
         <div className="container blog__body">
@@ -44,7 +44,7 @@ export default function Blog() {
           {!data ? (
             <div className="page-loader"><span className="page-loader__spinner" /></div>
           ) : data.posts.length === 0 ? (
-            <p className="blog__empty">No posts yet   check back soon.</p>
+            <p className="blog__empty">No posts yet. Check back soon.</p>
           ) : (
             <div className="post-grid">{data.posts.map((p) => <PostCard key={p.id} post={p} />)}</div>
           )}

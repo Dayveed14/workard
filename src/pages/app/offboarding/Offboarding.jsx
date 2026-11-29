@@ -67,7 +67,7 @@ function People({ status }) {
               <td>
                 <span className="person">
                   <Avatar name={`${o.first_name} ${o.last_name}`} src={o.photo_url} size={34} />
-                  <span><strong>{o.first_name} {o.last_name}</strong><span>{o.job_title || o.department_name || ' '}</span></span>
+                  <span><strong>{o.first_name} {o.last_name}</strong><span>{o.job_title || o.department_name || '-'}</span></span>
                 </span>
               </td>
               <td>{EXIT_TYPES[o.exit_type]}{o.by_employee ? <span className="adm-sub muted"> · they resigned</span> : ''}</td>

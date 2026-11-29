@@ -39,7 +39,7 @@ export default function RecurringTaskModal({ item, people, onClose, onSaved }) {
         monthDay: form.frequency === 'monthly' ? form.monthDay : '',
       };
       await api(item ? `/api/tasks/recurring/${item.id}` : '/api/tasks/recurring', { method: item ? 'PUT' : 'POST', body });
-      toast.success(item ? 'Repeating task updated' : `Repeating task set up   ${repeatLabel(body).toLowerCase()}`);
+      toast.success(item ? 'Repeating task updated' : `Repeating task set up · ${repeatLabel(body).toLowerCase()}`);
       onSaved();
       onClose();
     } catch (err) {

@@ -117,7 +117,7 @@ function MyLeave() {
                     <td>{formatDate(r.start_date)} – {formatDate(r.end_date)}</td>
                     <td>{r.days}</td>
                     <td><Badge status={r.status} /></td>
-                    <td className="muted">{r.review_note || r.reason || ' '}</td>
+                    <td className="muted">{r.review_note || r.reason || '-'}</td>
                     <td className="row-actions">
                       {r.status === 'pending' && <button type="button" className="link-btn" onClick={() => cancel(r)}>Cancel</button>}
                     </td>
@@ -175,13 +175,13 @@ function Approvals({ onChange }) {
                     <td>
                       <Link to={`/employees/${r.employee_id}`} className="person">
                         <Avatar name={fullName(r)} src={r.photo_url} size={32} />
-                        <span><strong>{fullName(r)}</strong><span>{r.job_title || ' '}</span></span>
+                        <span><strong>{fullName(r)}</strong><span>{r.job_title || '-'}</span></span>
                       </Link>
                     </td>
                     <td>{r.leave_type}</td>
                     <td>{formatDate(r.start_date)} – {formatDate(r.end_date)}</td>
                     <td>{r.days}</td>
-                    <td className="muted">{r.reason || ' '}</td>
+                    <td className="muted">{r.reason || '-'}</td>
                     <td><Badge status={r.status} /></td>
                     <td>
                       {r.status === 'pending' && can('leave.approve') && r.employee_id !== employee?.id && (

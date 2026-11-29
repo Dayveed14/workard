@@ -81,7 +81,7 @@ export default function ComposeModal({ title = 'New email', initial = {}, links 
     setError('');
     if (!to.length) return setError('Add at least one person in To');
     if (!reply && !subject.trim()) return setError('Add a subject');
-    if (total > MAX_BYTES) return setError('Attachments can be up to 3 MB in total   send the big ones as a link.');
+    if (total > MAX_BYTES) return setError('Attachments can be up to 3 MB in total. Send the big ones as a link.');
     setBusy(true);
     try {
       const form = new FormData();

@@ -32,7 +32,7 @@ function Example({ form }) {
   return (
     <p className="loan-example">
       Example: someone on <strong>{formatMoney(basic * 100, { decimals: false })}</strong> basic a month can borrow up to{' '}
-      <strong>{formatMoney(cap * 100, { decimals: false })}</strong>, and repays {formatMoney(total * 100, { decimals: false })}  {' '}
+      <strong>{formatMoney(cap * 100, { decimals: false })}</strong>, and repays {formatMoney(total * 100, { decimals: false })} · {' '}
       <strong>{formatMoney(Math.ceil(total / months) * 100, { decimals: false })}</strong> a month for {months} month{months === 1 ? '' : 's'}.
     </p>
   );
@@ -60,7 +60,7 @@ export default function LoanSettings() {
     try {
       setData(await api('/api/requests/settings', { method: 'PUT', body: form }));
       setErrors({});
-      toast.success('Saved   new requests use these rules');
+      toast.success('Saved: new requests use these rules');
     } catch (err) {
       setErrors(err.errors || {});
       toast.error(err.message);
@@ -118,7 +118,7 @@ export default function LoanSettings() {
               <input id="advanceMaxPercent" type="number" min="1" max="100" className="field__input" value={form.advanceMaxPercent} onChange={set('advanceMaxPercent')} disabled={!canManage} />
             </Field>
             <div className="form__row">
-              <Field label="Taken back over (months)" name="advanceMonths" error={errors.advanceMonths} hint={`Default ${d.advanceMonths}   the next salary.`}>
+              <Field label="Taken back over (months)" name="advanceMonths" error={errors.advanceMonths} hint={`Default ${d.advanceMonths}: the next salary.`}>
                 <input id="advanceMonths" type="number" min="1" max="6" className="field__input" value={form.advanceMonths} onChange={set('advanceMonths')} disabled={!canManage} />
               </Field>
               <Field label="Interest (%)" name="advanceInterestPercent" error={errors.advanceInterestPercent} hint="Default 0%.">
@@ -128,7 +128,7 @@ export default function LoanSettings() {
           </>
         )}
         <p className="muted loan-note">
-          “Basic pay” is basic only   no housing, transport, allowances or bonuses. Changes apply to new requests; loans and advances already taken keep their terms.
+          “Basic pay” is basic only: no housing, transport, allowances or bonuses. Changes apply to new requests; loans and advances already taken keep their terms.
           {data.isDefault ? ' You’re using the default rules.' : ''}
         </p>
         {canManage ? (

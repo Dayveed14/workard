@@ -9,7 +9,7 @@ export default function Footer() {
       <div className="container footer__grid">
         <div className="footer__brand">
           <Logo variant="light" size={28} tagline />
-          <p>The digital operations centre for your business   people, customers, calls and money in one place.</p>
+          <p>The digital operations centre for your business: people, customers, calls and money in one place.</p>
         </div>
 
         <nav aria-label="Product">

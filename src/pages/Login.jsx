@@ -4,13 +4,15 @@ import { AlertCircle, ArrowRight } from 'lucide-react';
 import AuthLayout from '../components/AuthLayout.jsx';
 import PasswordInput from '../components/PasswordInput.jsx';
 import OtpStep from '../components/OtpStep.jsx';
+import CompanyPicker from '../components/CompanyPicker.jsx';
 import Field from '../components/Field.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import './Login.css';
 
 // Step 1: email + password → Step 2: 6-digit code from email
+// → Step 3 (only if they work for more than one company): pick the company
 export default function Login() {
-  const { startLogin, verifyOtp } = useAuth();
+  const { startLogin, verifyOtp, selectOrganization } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [form, setForm] = useState({ email: '', password: '' });
@@ -18,6 +20,7 @@ export default function Login() {
   const [formError, setFormError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [challenge, setChallenge] = useState(null);
+  const [picking, setPicking] = useState(null); // { organizations, selectToken }
 
   const onChange = (e) => {
     const { name, value } = e.target;
@@ -46,9 +49,23 @@ export default function Login() {
   };
 
   const onVerify = async (code) => {
-    await verifyOtp(challenge.challengeToken, code);
+    const result = await verifyOtp(challenge.challengeToken, code);
+    if (result?.requiresOrganization) return setPicking(result);
     navigate(location.state?.from || '/dashboard', { replace: true });
   };
+
+  const onPick = async (organizationId) => {
+    await selectOrganization(picking.selectToken, organizationId);
+    navigate('/dashboard', { replace: true });
+  };
+
+  if (picking) {
+    return (
+      <AuthLayout title="Choose a company" subtitle="You work for more than one company on Workard. Which one do you want to open?">
+        <CompanyPicker organizations={picking.organizations} onPick={onPick} onBack={() => { setPicking(null); setChallenge(null); }} />
+      </AuthLayout>
+    );
+  }
 
   if (challenge) {
     return (

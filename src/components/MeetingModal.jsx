@@ -81,7 +81,7 @@ export default function MeetingModal({ meeting, preset = {}, onSaved, onClose })
       const saved = isEdit
         ? await api(`/api/meetings/${meeting.id}`, { method: 'PATCH', body })
         : await api('/api/meetings', { method: 'POST', body: { ...body, audienceType, audienceId: audienceId ? Number(audienceId) : null, projectId: form.projectId } });
-      toast.success(isEdit ? 'Meeting updated' : 'Meeting scheduled   everyone’s been invited');
+      toast.success(isEdit ? 'Meeting updated' : 'Meeting scheduled: everyone’s been invited');
       onSaved(saved);
     } catch (err) {
       setErrors(err.errors || { title: err.message });
@@ -184,7 +184,7 @@ export default function MeetingModal({ meeting, preset = {}, onSaved, onClose })
 
           {form.repeat === 'monthly' && form.date && (
             <p className="muted repeat-note">
-              On the {ordinal(Number(form.date.slice(8, 10)))} of the month{Number(form.date.slice(8, 10)) > 28 && ' (or the last day, in shorter months)'}   change “Starts” to pick another day.
+              On the {ordinal(Number(form.date.slice(8, 10)))} of the month{Number(form.date.slice(8, 10)) > 28 && ' (or the last day, in shorter months)'}. Change “Starts” to pick another day.
             </p>
           )}
 
@@ -197,13 +197,13 @@ export default function MeetingModal({ meeting, preset = {}, onSaved, onClose })
           {form.repeat !== 'none' && (
             <p className="repeat-preview">
               <strong>Next:</strong>{' '}
-              {preview.length ? preview.map((p) => `${shortDay(p.date)} ${p.time}`).join(' · ') : 'no dates   check the days and dates'}
+              {preview.length ? preview.map((p) => `${shortDay(p.date)} ${p.time}`).join(' · ') : 'no dates. Check the days and dates'}
             </p>
           )}
         </div>
         <label className="form__check">
           <input type="checkbox" checked={form.isStandup} onChange={(e) => set('isStandup', e.target.checked)} />
-          Stand-up   show everyone’s tasks (done, doing, overdue) in the meeting
+          Stand-up. Show everyone’s tasks (done, doing, overdue) in the meeting
         </label>
         <Field label="Agenda" name="description" optional>
           <textarea id="description" rows={2} className="field__input" value={form.description} onChange={(e) => set('description', e.target.value)} />

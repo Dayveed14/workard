@@ -38,7 +38,7 @@ export default function AdminBlog() {
         </div>
       </div>
       <div className="card">
-        {!data ? <div className="page-loader"><span className="page-loader__spinner" /></div> : data.length === 0 ? <p className="adm-empty">No posts yet   write the first one.</p> : (
+        {!data ? <div className="page-loader"><span className="page-loader__spinner" /></div> : data.length === 0 ? <p className="adm-empty">No posts yet. Write the first one.</p> : (
           <div className="table-wrap">
             <table className="table table--clickable">
               <thead>
@@ -50,7 +50,7 @@ export default function AdminBlog() {
                     <td>{p.cover_url ? <img src={p.cover_url} alt="" className="blog-thumb" /> : <span className="blog-thumb" />}</td>
                     <td><strong>{p.title}</strong><span className="adm-sub">{[p.category, p.author_name].filter(Boolean).join(' · ')}</span></td>
                     <td><Badge tone={stateOf(p).tone}>{stateOf(p).label}</Badge></td>
-                    <td>{p.published_at ? formatDateTime(p.published_at) : ' '}</td>
+                    <td>{p.published_at ? formatDateTime(p.published_at) : '-'}</td>
                     <td>{formatDateTime(p.updated_at)}</td>
                     <td>{live(p) && <a href={`/blog/${p.slug}`} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} aria-label="View on the website"><ExternalLink size={16} /></a>}</td>
                   </tr>

@@ -59,8 +59,16 @@ export function AuthProvider({ children }) {
       startRegister: (details) => api('/api/auth/register', { method: 'POST', body: details }),
 
       // Step 2: the emailed code
-      verifyOtp: async (challengeToken, code) =>
-        signIn(await api('/api/auth/verify-otp', { method: 'POST', body: { challengeToken, code } })),
+      // Returns { requiresOrganization, organizations, selectToken } instead of logging in
+      // when the person works for more than one company → they pick one (selectOrganization)
+      verifyOtp: async (challengeToken, code) => {
+        const result = await api('/api/auth/verify-otp', { method: 'POST', body: { challengeToken, code } });
+        return result.requiresOrganization ? result : signIn(result);
+      },
+
+      // Step 3 of login (more than one company): open the chosen company
+      selectOrganization: async (selectToken, organizationId) =>
+        signIn(await api('/api/auth/select-organization', { method: 'POST', body: { selectToken, organizationId } })),
 
       acceptInvite: async (token, body) =>
         signIn(await api(`/api/invites/${token}/accept`, { method: 'POST', body })),

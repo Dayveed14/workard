@@ -75,8 +75,8 @@ export default function AdminCompany() {
         <section className="card">
           <header className="card__header"><h2>Account</h2></header>
           <dl className="adm-facts">
-            <div><dt>{onTrial ? 'Trial ends' : 'Paid until'}</dt><dd>{c.periodEnd ? formatDate(c.periodEnd) : ' '}</dd></div>
-            <div><dt>Days left</dt><dd>{c.daysLeft ?? ' '}</dd></div>
+            <div><dt>{onTrial ? 'Trial ends' : 'Paid until'}</dt><dd>{c.periodEnd ? formatDate(c.periodEnd) : '-'}</dd></div>
+            <div><dt>Days left</dt><dd>{c.daysLeft ?? '-'}</dd></div>
             {!onTrial && <div><dt>Card saved</dt><dd>{c.hasCard ? 'Yes' : 'No'}</dd></div>}
             {!onTrial && <div><dt>Auto-renew</dt><dd>{c.autoRenew ? 'On' : 'Off'}</dd></div>}
             <div><dt>Paid in total</dt><dd>{formatMoney(c.paidTotalKobo, { decimals: false })}</dd></div>
@@ -115,7 +115,7 @@ export default function AdminCompany() {
             )}
             <div>
               <h3>Put on a plan (no payment)</h3>
-              <p className="muted" style={{ fontSize: '0.85rem', marginBottom: 8 }}>For deals, refunds or free months. Paystack isn’t changed   a company with a saved card keeps its own renewal date there.</p>
+              <p className="muted" style={{ fontSize: '0.85rem', marginBottom: 8 }}>For deals, refunds or free months. Paystack isn’t changed: a company with a saved card keeps its own renewal date there.</p>
               <div className="adm-inline">
                 <select className="field__input" value={plan.plan} onChange={(e) => setPlan({ ...plan, plan: e.target.value })} aria-label="Plan">
                   <option value="starter">Starter</option><option value="business">Business</option><option value="enterprise">Enterprise</option>
@@ -132,19 +132,19 @@ export default function AdminCompany() {
               {c.status === 'exempt' ? (
                 <button type="button" className="btn btn--outline" disabled={busy} onClick={() => run('exempt', { exempt: false }, 'Billed normally again')}>Bill normally again</button>
               ) : (
-                <button type="button" className="btn btn--outline" disabled={busy} onClick={() => window.confirm(`Make ${c.name} free   never billed, every feature?`) && run('exempt', { exempt: true }, 'Exempt from billing')}>Exempt from billing (free)</button>
+                <button type="button" className="btn btn--outline" disabled={busy} onClick={() => window.confirm(`Make ${c.name} free: never billed, every feature?`) && run('exempt', { exempt: true }, 'Exempt from billing')}>Exempt from billing (free)</button>
               )}
             </div>
             <div>
               <h3>{c.suspendedAt ? 'Suspension' : 'Suspend'}</h3>
               {c.suspendedAt ? (
-                <button type="button" className="btn btn--primary" disabled={busy} onClick={() => run('restore', undefined, 'Suspension lifted   the owner was emailed')}>Lift suspension</button>
+                <button type="button" className="btn btn--primary" disabled={busy} onClick={() => run('restore', undefined, 'Suspension lifted: the owner was emailed')}>Lift suspension</button>
               ) : (
                 <>
                   <Field label="Reason (emailed to the owner)" name="reason">
-                    <input id="reason" className="field__input" value={reason} maxLength={255} onChange={(e) => setReason(e.target.value)} placeholder="e.g. Unpaid invoice   please call us" />
+                    <input id="reason" className="field__input" value={reason} maxLength={255} onChange={(e) => setReason(e.target.value)} placeholder="e.g. Unpaid invoice. Please call us" />
                   </Field>
-                  <button type="button" className="btn btn--danger" style={{ marginTop: 8 }} disabled={busy || reason.trim().length < 5} onClick={() => window.confirm(`Suspend ${c.name}? Nobody in it can use Workard until you lift it.`) && run('suspend', { reason }, 'Suspended   the owner was emailed')}>
+                  <button type="button" className="btn btn--danger" style={{ marginTop: 8 }} disabled={busy || reason.trim().length < 5} onClick={() => window.confirm(`Suspend ${c.name}? Nobody in it can use Workard until you lift it.`) && run('suspend', { reason }, 'Suspended: the owner was emailed')}>
                     Suspend company
                   </button>
                 </>
@@ -159,7 +159,7 @@ export default function AdminCompany() {
             <div className="adm-actions">
               {c.supportAccess ? (
                 <>
-                  <p className="adm-ok">The owner allowed support until <strong>{formatDateTime(c.supportAccess.expiresAt)}</strong>{c.supportAccess.reason && <>   “{c.supportAccess.reason}”</>}.</p>
+                  <p className="adm-ok">The owner allowed support until <strong>{formatDateTime(c.supportAccess.expiresAt)}</strong>{c.supportAccess.reason && <>: “{c.supportAccess.reason}”</>}.</p>
                   <button type="button" className="btn btn--primary" onClick={openSupport}><Eye size={16} /> Open (read-only)</button>
                   <p className="muted" style={{ fontSize: '0.85rem' }}>Opens their Workard in this browser. You can look, not change. The owner is told.</p>
                 </>

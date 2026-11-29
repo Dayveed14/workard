@@ -2,7 +2,7 @@
 export const TYPE_LABELS = { advance: 'Salary advance', loan: 'Staff loan' };
 export const STATUS_LABELS = {
   pending: 'Waiting for approval',
-  approved: 'Approved   waiting to be paid',
+  approved: 'Approved: waiting to be paid',
   rejected: 'Rejected',
   cancelled: 'Cancelled',
   paid_out: 'Being repaid',

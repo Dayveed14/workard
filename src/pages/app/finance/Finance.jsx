@@ -155,7 +155,7 @@ function EntryModal({ type, categories, onClose, onSaved }) {
       <div className="form form--flush">
         {error && <div className="form__alert"><AlertCircle size={18} /> {error}</div>}
         {type === 'income' && (
-          <p className="muted">Invoice payments are added automatically   use this for money that didn’t come through an invoice.</p>
+          <p className="muted">Invoice payments are added automatically. Use this for money that didn’t come through an invoice.</p>
         )}
         <div className="form__row">
           <Field label="Amount (₦)" name="amount" error={errors.amount}>
@@ -286,7 +286,7 @@ function Entries({ month }) {
                     <td className="muted">{formatDate(r.date)}</td>
                     <td>{r.category}</td>
                     <td>{r.invoiceId ? <Link to={`/invoices/${r.invoiceId}`}>{r.description}</Link> : r.description}</td>
-                    <td className="muted">{r.party || ' '}</td>
+                    <td className="muted">{r.party || '-'}</td>
                     <td className={r.type === 'income' ? 'finance__in' : 'finance__out'}>
                       {r.type === 'income' ? '+' : '−'}{formatMoney(r.amountKobo)}
                     </td>
@@ -318,7 +318,7 @@ export default function Finance() {
     <>
       <PageHeader
         title="Finance"
-        subtitle="Money in, money out and what’s left   month by month."
+        subtitle="Money in, money out and what’s left: month by month."
         actions={
           <input type="month" className="field__input finance__month" value={month} max={todayString().slice(0, 7)} onChange={(e) => setMonth(e.target.value)} aria-label="Month" />
         }

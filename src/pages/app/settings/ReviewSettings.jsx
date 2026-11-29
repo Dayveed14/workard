@@ -82,7 +82,7 @@ export default function ReviewSettings() {
           <Plus size={16} /> Add
         </button>
         <span className={total === 100 ? 'settings__total-ok' : 'settings__total-bad'}>
-          Total: {total}% {total !== 100 && '  must be 100%'}
+          Total: {total}% {total !== 100 && ': must be 100%'}
         </span>
       </div>
 

@@ -63,7 +63,7 @@ export default function Resignation() {
             <Progress done={done} total={o.items.length} />
           </>
         ) : (
-          <p>HR has been told. They’ll send you a short offboarding checklist   handover note, company documents and items to return.</p>
+          <p>HR has been told. They’ll send you a short offboarding checklist: handover note, company documents and items to return.</p>
         )}
         <Link to={`/offboarding/${o.id}`} className="btn btn--primary off-mine__open">
           {o.template_name ? 'Open my checklist' : 'View details'} <ArrowRight size={16} />
@@ -83,7 +83,7 @@ export default function Resignation() {
           </div>
         </div>
         <ol className="off-mine__steps">
-          <li>Your notice period starts the day you resign   your last day would be <strong>{formatDate(addDays(data.noticeDays))}</strong>.</li>
+          <li>Your notice period starts the day you resign: your last day would be <strong>{formatDate(addDays(data.noticeDays))}</strong>.</li>
           <li>HR sends you an offboarding checklist: a handover note, company documents and items to return.</li>
           <li>You tick the steps off before your last day. Your Workard access ends after it.</li>
         </ol>

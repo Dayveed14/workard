@@ -28,7 +28,7 @@ export default function AdminPricing() {
     try {
       const prices = Object.fromEntries(Object.entries(form.prices).map(([id, p]) => [id, { monthly: toKobo(p.monthly), yearly: toKobo(p.yearly) }]));
       setData({ ...(await api('/api/admin/pricing', { method: 'PUT', body: { prices, trialDays: Number(form.trialDays) } })), rebuildConfigured: data.rebuildConfigured });
-      toast.success('Prices saved   new payments use them now');
+      toast.success('Prices saved: new payments use them now');
     } catch (err) {
       toast.error(err.message);
     } finally {
@@ -48,7 +48,7 @@ export default function AdminPricing() {
       <section className="card card__body">
         <div className="table-wrap">
           <table className="adm-prices">
-            <thead><tr><th>Plan</th><th>Monthly (₦)</th><th>Yearly   whole year (₦)</th><th>Yearly works out at</th></tr></thead>
+            <thead><tr><th>Plan</th><th>Monthly (₦)</th><th>Yearly: whole year (₦)</th><th>Yearly works out at</th></tr></thead>
             <tbody>
               {data.plans.map((p) => {
                 const monthly = toKobo(form.prices[p.id].monthly);
@@ -73,13 +73,13 @@ export default function AdminPricing() {
         </div>
         <ul className="adm-notes">
           <li>New prices apply to new payments straight away (sign-up, upgrades, renewals people start themselves).</li>
-          <li>Companies already paying by card keep paying their old price until they change plan   Paystack keeps their subscription as it is.</li>
+          <li>Companies already paying by card keep paying their old price until they change plan: Paystack keeps their subscription as it is.</li>
           <li>
             {data.rebuildConfigured
               ? 'The website is rebuilt automatically (about a minute) so the home page shows the new prices.'
               : 'The home page loads the new prices when it opens. Add VERCEL_DEPLOY_HOOK_URL on the server to also rebuild the website automatically.'}
           </li>
-          {!data.billingEnabled && <li><strong>Billing is switched off</strong> (BILLING_ENABLED=false)   nobody is charged yet.</li>}
+          {!data.billingEnabled && <li><strong>Billing is switched off</strong> (BILLING_ENABLED=false): nobody is charged yet.</li>}
         </ul>
         <div className="row-actions" style={{ marginTop: 16 }}>
           <button type="button" className="btn btn--primary" disabled={busy} onClick={save}>Save prices</button>

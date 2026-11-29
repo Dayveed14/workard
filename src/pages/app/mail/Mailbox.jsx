@@ -73,7 +73,7 @@ export default function Mailbox({ status, onChange }) {
         <h2>Connect your mailbox</h2>
         <p className="muted">
           Emails you send from Workard go from <strong>your own address</strong> and also appear in your Gmail or Outlook “Sent” folder.
-          Workard never sees your password   you sign in with Google or Microsoft and can disconnect any time.
+          Workard never sees your password: you sign in with Google or Microsoft and can disconnect any time.
         </p>
         {buttons()}
         <ul className="mailbox__notes muted">

@@ -108,7 +108,7 @@ export default function ProjectDetail() {
         <button type="button" className={view === 'people' ? 'is-on' : ''} onClick={() => setView('people')}><Users size={14} /> By person</button>
       </div>
 
-      {tasks.length === 0 && <div className="card"><EmptyState title="No tasks yet" text="Add the first task   you can put several people on one task." /></div>}
+      {tasks.length === 0 && <div className="card"><EmptyState title="No tasks yet" text="Add the first task: you can put several people on one task." /></div>}
 
       {tasks.length > 0 && view === 'board' && (
         <div className="board">

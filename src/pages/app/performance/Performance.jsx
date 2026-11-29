@@ -22,7 +22,7 @@ const TASK_PARTS = [
 ];
 
 const fullName = (p) => `${p.firstName} ${p.lastName}`;
-const pctText = (v) => (v === null || v === undefined ? ' ' : `${v}%`);
+const pctText = (v) => (v === null || v === undefined ? '-' : `${v}%`);
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 // A small hover label that follows the mouse (every bar and slice has one)
@@ -72,10 +72,10 @@ export default function Performance() {
       {data && data.people.length > 0 && (
         <div className={loading ? 'perf is-loading' : 'perf'}>
           <div className="perf-stats">
-            <StatCard icon={Trophy} label="Team score" value={data.team.score === null ? ' ' : data.team.score} hint={`out of 100 · ${range}`} />
+            <StatCard icon={Trophy} label="Team score" value={data.team.score === null ? '-' : data.team.score} hint={`out of 100 · ${range}`} />
             <StatCard icon={ListChecks} tone="green" label="Tasks done" value={data.team.done} hint={`${pctText(data.team.delivery)} on time · ${data.team.overdue} overdue`} />
             <StatCard icon={Clock} tone="amber" label="Attendance" value={pctText(data.team.attendance)} hint="days in on time" />
-            <StatCard icon={ClipboardCheck} tone="gray" label="Average review" value={data.team.review === null ? ' ' : `${data.team.review} / 5`} hint={data.team.dealsWon ? `${plural(data.team.dealsWon, 'deal')} won` : 'finished reviews only'} />
+            <StatCard icon={ClipboardCheck} tone="gray" label="Average review" value={data.team.review === null ? '-' : `${data.team.review} / 5`} hint={data.team.dealsWon ? `${plural(data.team.dealsWon, 'deal')} won` : 'finished reviews only'} />
           </div>
 
           <div className="perf-grid">
@@ -119,7 +119,7 @@ function WorkBars({ people, bind }) {
                       <span
                         key={part.key}
                         style={{ flexGrow: r.tasks[part.key], background: part.color }}
-                        {...bind(`${fullName(r)}   ${part.label}: ${plural(r.tasks[part.key], 'task')}`)}
+                        {...bind(`${fullName(r)} · ${part.label}: ${plural(r.tasks[part.key], 'task')}`)}
                       />
                     ))}
                   </span>
@@ -216,7 +216,7 @@ function ScoreBars({ people, bind }) {
         <span className="muted">out of 100</span>
       </header>
       {scored.length === 0 ? (
-        <p className="muted perf-empty">Nothing to score yet   no tasks, attendance or reviews in this period.</p>
+        <p className="muted perf-empty">Nothing to score yet: no tasks, attendance or reviews in this period.</p>
       ) : (
         <ul className="perf-bars perf-bars--score">
           {scored.map((p) => (
@@ -229,7 +229,7 @@ function ScoreBars({ people, bind }) {
                 <span
                   className="perf-bars__fill perf-bars__fill--score"
                   style={{ width: `${Math.max(p.score, 1)}%` }}
-                  {...bind(`${fullName(p)}: ${p.score}   tasks on time ${pctText(p.delivery)}, attendance ${pctText(p.attendance.rate)}, review ${p.review === null ? ' ' : `${p.review}/5`}`)}
+                  {...bind(`${fullName(p)}: ${p.score} · tasks on time ${pctText(p.delivery)}, attendance ${pctText(p.attendance.rate)}, review ${p.review === null ? '-' : `${p.review}/5`}`)}
                 />
               </span>
               <strong className="perf-bars__value">{p.score}</strong>
@@ -239,7 +239,7 @@ function ScoreBars({ people, bind }) {
       )}
       <p className="perf-note">
         Score = the average of <strong>tasks done on time</strong> (out of everything due), <strong>attendance on time</strong> and the{' '}
-        <strong>review score</strong>   only the parts that exist for that person.
+        <strong>review score</strong>: only the parts that exist for that person.
         {unscored > 0 && ` ${plural(unscored, 'person')} with nothing to score yet ${unscored === 1 ? 'is' : 'are'} left out.`}
       </p>
     </section>
@@ -268,12 +268,12 @@ function PerformanceTable({ people, showDeals }) {
                     <span><strong>{fullName(p)}</strong><small className="muted">{p.jobTitle || p.departmentName || ''}</small></span>
                   </span>
                 </td>
-                <td><strong>{p.score ?? ' '}</strong></td>
+                <td><strong>{p.score ?? '-'}</strong></td>
                 <td>{p.tasks.done}</td>
                 <td>{pctText(p.delivery)}</td>
                 <td className={p.tasks.overdue ? 'perf-table__bad' : ''}>{p.tasks.overdue}</td>
                 <td>{pctText(p.attendance.rate)}</td>
-                <td>{p.review === null ? ' ' : `${p.review} / 5`}</td>
+                <td>{p.review === null ? '-' : `${p.review} / 5`}</td>
                 {showDeals && <td>{p.dealsWon}</td>}
               </tr>
             ))}

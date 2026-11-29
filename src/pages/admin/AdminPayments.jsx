@@ -36,7 +36,7 @@ export default function AdminPayments() {
                     <td><Link to={`/admin/companies/${p.organization_id}`}>{p.organization_name}</Link></td>
                     <td>{KINDS[p.kind]}<span className="adm-sub">{p.plan}{p.billing_interval && `, ${p.billing_interval}`}</span></td>
                     <td><strong>{formatMoney(p.amount_kobo, { decimals: false })}</strong></td>
-                    <td>{p.period_start ? `${formatDate(p.period_start)} – ${formatDate(p.period_end)}` : ' '}</td>
+                    <td>{p.period_start ? `${formatDate(p.period_start)} – ${formatDate(p.period_end)}` : '-'}</td>
                     <td><Badge status={p.status === 'initiated' ? 'pending' : p.status}>{p.status === 'initiated' ? 'Not paid' : undefined}</Badge></td>
                   </tr>
                 ))}

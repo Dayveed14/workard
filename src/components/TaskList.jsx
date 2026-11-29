@@ -21,7 +21,7 @@ export default function TaskList({ tasks, showAssignee = false, onChange, emptyT
     e.stopPropagation();
     try {
       await api(`/api/tasks/${task.id}/status`, { method: 'PATCH', body: { status: task.status === 'done' ? 'todo' : 'done' } });
-      toast.success(task.status === 'done' ? 'Task reopened' : 'Done   nice work');
+      toast.success(task.status === 'done' ? 'Task reopened' : 'Done: nice work');
       onChange?.();
     } catch (err) {
       toast.error(err.message);

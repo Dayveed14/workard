@@ -124,7 +124,7 @@ export default function TaskDetail() {
                 </button>
               )}
               {task.canWork && open && (
-                <button type="button" className="btn btn--success btn--sm" disabled={busy} onClick={() => setStatus('done', 'Done   nice work')}>
+                <button type="button" className="btn btn--success btn--sm" disabled={busy} onClick={() => setStatus('done', 'Done: nice work')}>
                   <Check size={16} /> Mark done
                 </button>
               )}
@@ -182,7 +182,7 @@ export default function TaskDetail() {
           <section className="card">
             <header className="card__header"><h2>Comments</h2></header>
             <ul className="task-detail__comments">
-              {task.comments.length === 0 && <li className="muted">No comments yet   ask a question or post an update.</li>}
+              {task.comments.length === 0 && <li className="muted">No comments yet. Ask a question or post an update.</li>}
               {task.comments.map((c) => (
                 <li key={c.id}>
                   <Avatar name={c.author_name || '?'} size={30} />
@@ -217,7 +217,7 @@ export default function TaskDetail() {
                 </>
               )}
               <dt>Due</dt>
-              <dd className={`task-detail__due--${due.tone}`}>{task.due_date ? `${formatDate(task.due_date)}${due.tone !== 'none' ? ` · ${due.text.split(' ·')[0]}` : ''}` : ' '}</dd>
+              <dd className={`task-detail__due--${due.tone}`}>{task.due_date ? `${formatDate(task.due_date)}${due.tone !== 'none' ? ` · ${due.text.split(' ·')[0]}` : ''}` : '-'}</dd>
               <dt>Priority</dt>
               <dd>{['urgent', 'high'].includes(task.priority) ? <Badge status={task.priority} /> : TASK_PRIORITIES[task.priority]}</dd>
               {task.customer_id && (
@@ -227,7 +227,7 @@ export default function TaskDetail() {
                 </>
               )}
               <dt>Set by</dt>
-              <dd>{task.recurring_task_id ? 'Repeats automatically' : task.created_by_name || ' '}</dd>
+              <dd>{task.recurring_task_id ? 'Repeats automatically' : task.created_by_name || '-'}</dd>
               <dt>Created</dt>
               <dd>{formatDateTime(task.created_at)}</dd>
               {task.completed_at && (

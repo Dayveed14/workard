@@ -86,7 +86,7 @@ export default function CommentBox({ people, busy, onPost }) {
           ref={box}
           className="field__input"
           rows={2}
-          placeholder={people.length ? 'Write a comment   type @ to tag someone' : 'Write a comment'}
+          placeholder={people.length ? 'Write a comment: type @ to tag someone' : 'Write a comment'}
           value={text}
           onChange={change}
           onKeyDown={keyDown}

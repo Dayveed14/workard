@@ -1,5 +1,5 @@
 /* Split screen used by Login, Sign up, Forgot password and Accept invite.
-   Form controls (.form, .field…) are global   see index.css */
+   Form controls (.form, .field…) are global. See index.css */
 .auth {
   display: grid;
   grid-template-columns: minmax(380px, 0.9fr) 1.1fr;

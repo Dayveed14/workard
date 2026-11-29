@@ -43,7 +43,7 @@ export function AdherenceRing({ value, size = 40 }) {
           />
         )}
       </svg>
-      <strong>{value === null ? ' ' : `${value}`}</strong>
+      <strong>{value === null ? '-' : `${value}`}</strong>
     </span>
   );
 }

@@ -267,7 +267,7 @@ export default function Announcements() {
 
   return (
     <div className="ann">
-      <PageHeader title="Announcements" subtitle="News for your company and teams. Comment to ask questions   everyone in the group sees the answer." />
+      <PageHeader title="Announcements" subtitle="News for your company and teams. Comment to ask questions: everyone in the group sees the answer." />
       {groups?.length > 0 && <Composer groups={groups} onPosted={reload} />}
       {loading && <div className="page-loader"><span className="page-loader__spinner" /></div>}
       {data?.posts.length === 0 && (

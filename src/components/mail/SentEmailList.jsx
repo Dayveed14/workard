@@ -11,7 +11,7 @@ import './Mail.css';
 export function peopleLine(recipients = []) {
   const shown = recipients.filter((r) => r.kind !== 'bcc');
   const names = shown.slice(0, 2).map((r) => r.name || r.email);
-  return `${names.join(', ')}${shown.length > 2 ? ` +${shown.length - 2}` : ''}` || ' ';
+  return `${names.join(', ')}${shown.length > 2 ? ` +${shown.length - 2}` : ''}` || '-';
 }
 
 // The record of sent emails, filtered: box = sent | received | all, or for one customer / employee / invoice.

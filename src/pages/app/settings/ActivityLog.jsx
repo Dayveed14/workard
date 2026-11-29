@@ -24,7 +24,7 @@ export default function ActivityLog() {
                     <td className="muted">{formatDateTime(l.created_at)}</td>
                     <td>{l.user_name || 'System'}</td>
                     <td><span className="audit-action">{l.action}</span></td>
-                    <td>{l.details || ' '}</td>
+                    <td>{l.details || '-'}</td>
                   </tr>
                 ))}
               </tbody>

@@ -34,7 +34,7 @@ function recentPeriods(current, frequency) {
 }
 
 function ScoreCell({ score }) {
-  if (!score) return <span className="muted"> </span>;
+  if (!score) return <span className="muted">-</span>;
   return (
     <span className="reviews__score">
       <strong>{Number(score).toFixed(1)}</strong> <span className="muted">{scoreLabel(score)}</span>
@@ -56,14 +56,14 @@ function ReviewTable({ reviews, showPerson }) {
               {showPerson && (
                 <td>
                   <div className="person">
-                    <span><strong>{r.first_name} {r.last_name}</strong><span>{r.job_title || ' '}</span></span>
+                    <span><strong>{r.first_name} {r.last_name}</strong><span>{r.job_title || '-'}</span></span>
                   </div>
                 </td>
               )}
               <td>{periodLabel(r.period)}</td>
               <td><Badge status={r.status}>{REVIEW_STATUS_LABELS[r.status]}</Badge></td>
               <td><ScoreCell score={r.overall_score} /></td>
-              <td className="muted">{r.reviewer_name || ' '}</td>
+              <td className="muted">{r.reviewer_name || '-'}</td>
             </tr>
           ))}
         </tbody>
@@ -100,7 +100,7 @@ function StartModal({ period, onClose, onStarted }) {
 
   return (
     <Modal
-      title={`Start reviews   ${periodLabel(period)}`}
+      title={`Start reviews · ${periodLabel(period)}`}
       onClose={onClose}
       footer={
         <>
@@ -121,7 +121,7 @@ function StartModal({ period, onClose, onStarted }) {
                 <input type="checkbox" disabled={!!p.review} checked={Boolean(p.review || chosen?.includes(p.id))} onChange={() => toggle(p.id)} />
                 <span>
                   <strong>{p.first_name} {p.last_name}</strong>
-                  <small>{[p.job_title, p.department_name].filter(Boolean).join(' · ') || ' '}</small>
+                  <small>{[p.job_title, p.department_name].filter(Boolean).join(' · ') || '-'}</small>
                 </span>
                 {p.review && <Badge status={p.review.status}>{REVIEW_STATUS_LABELS[p.review.status]}</Badge>}
               </label>
@@ -195,7 +195,7 @@ export default function Reviews() {
     <>
       <PageHeader
         title="Performance reviews"
-        subtitle={`${settings.frequency === 'quarterly' ? 'Quarterly' : 'Monthly'} reviews: rate, discuss and agree goals   with attendance and task numbers alongside.`}
+        subtitle={`${settings.frequency === 'quarterly' ? 'Quarterly' : 'Monthly'} reviews: rate, discuss and agree goals, with attendance and task numbers alongside.`}
         actions={can('reviews.setup') && <Link to="/settings?tab=reviews" className="btn btn--outline"><Settings size={18} /> Review settings</Link>}
       />
       {tabs.length > 1 && <Tabs tabs={tabs} active={tab} onChange={(id) => setParams({ tab: id })} />}

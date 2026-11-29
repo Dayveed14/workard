@@ -118,6 +118,7 @@ export default function AppLayout() {
     }
   };
 
+  const otherUnread = (organizations || []).filter((o) => o.id !== organization?.id).reduce((sum, o) => sum + (o.unread || 0), 0);
   const displayName = employee ? `${employee.firstName} ${employee.lastName}` : user?.fullName;
 
   return (
@@ -170,12 +171,15 @@ export default function AppLayout() {
               {organizations.map((o) => (
                 <option key={o.id} value={o.id}>
                   {o.name}
+                  {o.id !== organization?.id && o.unread ? ` (${o.unread} new)` : ''}
                 </option>
               ))}
             </select>
           ) : (
             <strong>{organization?.name}</strong>
           )}
+          {/* Something waiting in another company you work for */}
+          {otherUnread > 0 && <span className="sidebar__org-news">{otherUnread} new in your other {organizations.length > 2 ? 'companies' : 'company'}</span>}
         </div>
       </aside>
 
@@ -223,7 +227,7 @@ export default function AppLayout() {
             <div className="app__support" role="status">
               <Eye size={16} />
               <span>
-                You’re viewing <strong>{organization?.name}</strong> as Workard support   <strong>read-only</strong>, until{' '}
+                You’re viewing <strong>{organization?.name}</strong> as Workard support: <strong>read-only</strong>, until{' '}
                 {new Date(String(support.expiresAt).replace(' ', 'T')).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}.
               </span>
               <button type="button" className="btn btn--sm btn--outline" onClick={endSupport}>Exit</button>
@@ -238,7 +242,7 @@ export default function AppLayout() {
           {renewSoon && location.pathname !== '/billing' && (
             <div className="app__renew">
               {subscription.status === 'grace'
-                ? 'Your Workard plan has ended   renew in the next few days to keep access.'
+                ? 'Your Workard plan has ended. Renew in the next few days to keep access.'
                 : `Your ${subscription.planName} plan ends in ${subscription.daysLeft} day${subscription.daysLeft === 1 ? '' : 's'}.`}{' '}
               <Link to="/billing">Renew now</Link>
             </div>

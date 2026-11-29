@@ -137,14 +137,14 @@ export default function OffboardingDetail() {
             ? <>Please finish your steps by <strong>{formatDateTime(o.ends_at)}</strong>. After that your Workard access ends. If anything is unclear, speak to HR.</>
             : o.template_name
               ? <>Your notice period has started. Please finish your steps before your last day, <strong>{formatDate(o.last_day)}</strong>. Thank you for your time with us.</>
-              : <>Your notice period has started   your last day is <strong>{formatDate(o.last_day)}</strong>. HR will send you a short offboarding checklist (handover, documents, company items).</>}
+              : <>Your notice period has started: your last day is <strong>{formatDate(o.last_day)}</strong>. HR will send you a short offboarding checklist (handover, documents, company items).</>}
         </span></div>
       )}
       {o.status === 'exited' && <div className="ob-banner ob-banner--green"><CheckCircle2 size={18} /> <span>{o.first_name} left on {formatDate(o.last_day)}. Their records are kept; their log-in is closed.</span></div>}
-      {o.status === 'withdrawn' && <div className="ob-banner"><span>The resignation was withdrawn   {o.first_name} is staying.</span></div>}
-      {o.status === 'cancelled' && <div className="ob-banner"><span>This exit was called off   {o.first_name} is staying.</span></div>}
+      {o.status === 'withdrawn' && <div className="ob-banner"><span>The resignation was withdrawn · {o.first_name} is staying.</span></div>}
+      {o.status === 'cancelled' && <div className="ob-banner"><span>This exit was called off · {o.first_name} is staying.</span></div>}
       {o.checklist_done_at && o.open && o.canManage && (
-        <div className="ob-banner ob-banner--green"><CheckCircle2 size={18} /> <span>The checklist is complete. {o.first_name} leaves on {formatDate(o.last_day)}   or exit them now.</span></div>
+        <div className="ob-banner ob-banner--green"><CheckCircle2 size={18} /> <span>The checklist is complete. {o.first_name} leaves on {formatDate(o.last_day)}, or exit them now.</span></div>
       )}
 
       {/* HR: send the checklist */}
