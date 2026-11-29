@@ -35,7 +35,7 @@ export const faq = [
   },
   {
     q: 'How much does Workard cost?',
-    a: 'Starter is ₦250,000 a year (up to 10 employees: attendance, leave, documents and onboarding). Business is ₦600,000 a year and adds tasks, performance reviews, payroll, customers, invoicing and finance. Enterprise is ₦1,000,000 a year with unlimited branches, custom roles and the cloud phone. You pay once a year by card, transfer or USSD through Paystack, and you can upgrade any time by paying only the difference for the rest of your year.',
+    a: 'Starter is ₦180,000 a year (up to 10 employees: attendance, leave, documents and onboarding). Business is ₦420,000 a year and adds tasks, performance reviews, payroll, customers, invoicing and finance. Enterprise is ₦660,000 a year with unlimited branches, custom roles and the cloud phone. You pay once a year by card, transfer or USSD through Paystack, and you can upgrade any time by paying only the difference for the rest of your year.',
   },
   {
     q: 'What’s available now, and what’s next?',
