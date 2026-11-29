@@ -1,0 +1,77 @@
+.sreq {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sreq__item {
+  display: grid;
+  gap: 12px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--gray);
+}
+
+.sreq__item:first-child {
+  border-top: 0;
+}
+
+/* Now → Asks for */
+.sreq__change {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sreq__from,
+.sreq__to {
+  flex: 1 1 200px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.sreq__to {
+  background: var(--blue-50);
+}
+
+.sreq__from span,
+.sreq__to span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.sreq__arrow {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.sreq__note {
+  margin: 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.sreq .row-actions {
+  justify-content: flex-end;
+}
+
+/* Phones: stack "Now" above "Asks for" with the arrow between them */
+@media (max-width: 640px) {
+  .sreq__change {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .sreq__from,
+  .sreq__to {
+    flex: none;
+  }
+
+  .sreq__arrow {
+    align-self: center;
+    transform: rotate(90deg);
+  }
+}

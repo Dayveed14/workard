@@ -5,6 +5,7 @@ import PageHeader from '../../components/PageHeader.jsx';
 import Tabs from '../../components/Tabs.jsx';
 import ClockCard from '../../components/ClockCard.jsx';
 import AttendanceSchedule from '../../components/AttendanceSchedule.jsx';
+import ScheduleRequests from '../../components/ScheduleRequests.jsx';
 import MonthAttendance from '../../components/MonthAttendance.jsx';
 import Avatar from '../../components/Avatar.jsx';
 import Badge from '../../components/Badge.jsx';
@@ -355,18 +356,21 @@ export default function Attendance() {
   const { can, employee } = useAuth();
   const [params, setParams] = useSearchParams();
   const { data: flagged, reload: reloadFlagged } = useApi(can('attendance.review') ? '/api/attendance/flagged' : null);
+  // Staff asking to change their working days / hours (supervisor, HR, owner approve)
+  const { data: scheduleRequests, reload: reloadScheduleRequests } = useApi(can('attendance.review') ? '/api/attendance/schedule-requests' : null);
 
   const tabs = [
     ...(employee ? [{ id: 'mine', label: 'My attendance' }] : []),
     ...(can('attendance.view') ? [{ id: 'register', label: 'Daily register' }, { id: 'monthly', label: 'Monthly' }] : []),
     ...(can('attendance.review') ? [{ id: 'flagged', label: 'Flagged', count: flagged?.filter((r) => r.stage === 'ready').length }] : []),
+    ...(can('attendance.review') ? [{ id: 'schedules', label: 'Schedule requests', count: scheduleRequests?.length }] : []),
   ];
   const tab = tabs.some((t) => t.id === params.get('tab')) ? params.get('tab') : tabs[0]?.id;
 
   return (
     <>
       <PageHeader title="Attendance" subtitle="Clock in and out, and see who’s at work." />
-      <ClockCard /> 
+      <ClockCard />
       <Tabs tabs={tabs} active={tab} onChange={(id) => setParams({ tab: id })} />
 
       {tab === 'mine' && (
@@ -380,6 +384,7 @@ export default function Attendance() {
       {tab === 'register' && <Register />}
       {tab === 'monthly' && <Monthly />}
       {tab === 'flagged' && <Flagged onReviewed={reloadFlagged} />}
+      {tab === 'schedules' && <ScheduleRequests onReviewed={reloadScheduleRequests} />}
       {!tabs.length && <EmptyState title="Your account isn’t linked to an employee profile" />}
     </>
   );

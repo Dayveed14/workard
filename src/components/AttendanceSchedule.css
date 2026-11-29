@@ -1,0 +1,79 @@
+.sched {
+  margin-bottom: 20px;
+}
+
+/* "In use now" */
+.sched__now {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.sched__now span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* Waiting / rejected notes */
+.sched__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid;
+}
+
+.sched__note > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.sched__note p {
+  margin: 2px 0 0;
+}
+
+.sched__note--pending {
+  border-color: #fde68a;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.sched__note--rejected {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+/* Day chips */
+.sched__days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sched__day {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--gray);
+  border-radius: 999px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sched__day.is-on {
+  border-color: var(--blue);
+  background: var(--blue-50);
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.sched__hint {
+  font-size: 0.85rem;
+}
