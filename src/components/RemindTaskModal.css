@@ -1,0 +1,10 @@
+.remind-task {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.remind-task p {
+  margin: 0;
+  line-height: 1.5;
+}

@@ -474,6 +474,17 @@ select.field__input {
   background: #b91c1c;
 }
 
+/* "Remind": a soft rose button for nudging someone about overdue work */
+.btn--remind {
+  background: #fff1f2;
+  color: #be123c;
+  border: 1px solid #fecdd3;
+}
+
+.btn--remind:hover {
+  background: #ffe4e6;
+}
+
 .btn--ghost {
   background: transparent;
   color: var(--navy-800);

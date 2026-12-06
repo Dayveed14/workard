@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Check, CheckSquare, MessageSquare, Repeat, ListTodo } from 'lucide-react';
+import { BellRing, Check, CheckSquare, MessageSquare, Repeat, ListTodo } from 'lucide-react';
 import Badge from './Badge.jsx';
 import EmptyState from './EmptyState.jsx';
 import Avatar from './Avatar.jsx';
 import AvatarStack from './AvatarStack.jsx';
+import RemindTaskModal from './RemindTaskModal.jsx';
 import { api } from '../api/client.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
@@ -16,6 +18,7 @@ export default function TaskList({ tasks, showAssignee = false, onChange, emptyT
   const navigate = useNavigate();
   const toast = useToast();
   const { employee } = useAuth();
+  const [reminding, setReminding] = useState(null); // the overdue task being reminded
 
   const complete = async (e, task) => {
     e.stopPropagation();
@@ -33,6 +36,7 @@ export default function TaskList({ tasks, showAssignee = false, onChange, emptyT
   }
 
   return (
+    <>
     <ul className={`task-list ${compact ? 'task-list--compact' : ''}`}>
       {tasks.map((t) => {
         const due = dueLabel(t.due_date, t.status);
@@ -79,10 +83,23 @@ export default function TaskList({ tasks, showAssignee = false, onChange, emptyT
               {t.status === 'in_progress' && <Badge status="in_progress" />}
               {t.status === 'cancelled' && <Badge status="cancelled" />}
               <span className={`task-list__due task-list__due--${due.tone}`}>{due.text}</span>
+              {t.canRemind && !t.remindedToday && (
+                <button
+                  type="button"
+                  className="btn btn--remind btn--sm task-list__remind"
+                  onClick={(e) => { e.stopPropagation(); setReminding(t); }}
+                  title="Remind them it’s overdue"
+                >
+                  <BellRing size={14} /> Remind
+                </button>
+              )}
+              {t.remindedToday && !closed && <span className="task-list__reminded" title={t.remindedByName ? `Reminded today by ${t.remindedByName}` : 'Reminded today'}><BellRing size={13} /> Reminded</span>}
             </div>
           </li>
         );
       })}
     </ul>
+    {reminding && <RemindTaskModal task={reminding} onClose={() => setReminding(null)} onSent={() => { setReminding(null); onChange?.(); }} />}
+    </>
   );
 }

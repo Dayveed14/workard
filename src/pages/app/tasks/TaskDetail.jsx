@@ -1,10 +1,11 @@
 import { useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Ban, Check, Paperclip, Pencil, Play, Plus, RotateCcw, Trash2, X } from 'lucide-react';
+import { ArrowLeft, Ban, BellRing, Check, Paperclip, Pencil, Play, Plus, RotateCcw, Trash2, X } from 'lucide-react';
 import Badge from '../../../components/Badge.jsx';
 import Avatar from '../../../components/Avatar.jsx';
 import EmptyState from '../../../components/EmptyState.jsx';
 import TaskModal from '../../../components/TaskModal.jsx';
+import RemindTaskModal from '../../../components/RemindTaskModal.jsx';
 import CommentBox, { CommentText } from './CommentBox.jsx';
 import { api } from '../../../api/client.js';
 import { useApi } from '../../../hooks/useApi.js';
@@ -19,6 +20,7 @@ export default function TaskDetail() {
   const toast = useToast();
   const { data: task, loading, error, setData, reload } = useApi(`/api/tasks/${id}`);
   const [editing, setEditing] = useState(false);
+  const [reminding, setReminding] = useState(false);
   const [newItem, setNewItem] = useState('');
   const [busy, setBusy] = useState(false);
   const fileInput = useRef(null);
@@ -145,6 +147,14 @@ export default function TaskDetail() {
                   <button type="button" className="btn btn--ghost btn--sm task-detail__danger" onClick={remove}><Trash2 size={16} /> Delete</button>
                 </>
               )}
+              {task.canRemind && !task.remindedToday && (
+                <button type="button" className="btn btn--remind btn--sm" onClick={() => setReminding(true)}>
+                  <BellRing size={16} /> Remind
+                </button>
+              )}
+              {task.remindedToday && open && (
+                <span className="task-detail__reminded"><BellRing size={14} /> Reminded today{task.remindedByName ? ` by ${task.remindedByName}` : ''}</span>
+              )}
             </div>
 
             {task.description ? <p className="task-detail__description"><LinkedText text={task.description} /></p> : <p className="muted">No details added.</p>}
@@ -263,6 +273,7 @@ export default function TaskDetail() {
         </aside>
       </div>
 
+      {reminding && <RemindTaskModal task={task} onClose={() => setReminding(false)} onSent={(updated) => { setReminding(false); if (updated) setData(updated); else reload(); }} />}
       {editing && <TaskModal task={task} onClose={() => setEditing(false)} onSaved={() => reload()} />}
     </div>
   );

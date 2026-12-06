@@ -143,3 +143,17 @@
   border-radius: 4px;
   background: var(--surface);
 }
+
+/* Overdue: "Remind" (managers) and "Reminded" once sent today */
+.task-list__remind {
+  white-space: nowrap;
+}
+
+.task-list__reminded {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
