@@ -10,6 +10,7 @@ import { useApi } from '../../../hooks/useApi.js';
 import { useToast } from '../../../context/ToastContext.jsx';
 import { formatDate, fullName, todayString } from '../../../utils/format.js';
 import { JoinButton } from './Meetings.jsx';
+import LinkedText from '../../../components/LinkedText.jsx';
 import './Meetings.css';
 
 export default function MeetingDetail() {
@@ -101,7 +102,7 @@ export default function MeetingDetail() {
               </>
             )}
           </p>
-          {data.description && <p className="meet-detail__agenda">{data.description}</p>}
+          {data.description && <p className="meet-detail__agenda"><LinkedText text={data.description} /></p>}
         </div>
         <div className="row-actions">
           {occ && <JoinButton occ={occ} />}

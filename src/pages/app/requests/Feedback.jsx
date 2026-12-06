@@ -11,6 +11,7 @@ import { useApi } from '../../../hooks/useApi.js';
 import { useToast } from '../../../context/ToastContext.jsx';
 import { formatDate, timeAgo } from '../../../utils/format.js';
 import { FEEDBACK_BADGE, FEEDBACK_CATEGORIES, FEEDBACK_STATUS } from './requestBits.jsx';
+import LinkedText from '../../../components/LinkedText.jsx';
 
 const ICONS = { job: UserRound, complaint: MessageSquareWarning, suggestion: Lightbulb };
 
@@ -120,13 +121,13 @@ export function FeedbackThread({ id, token, manager, onChanged, onClose }) {
         <span className="muted">{FEEDBACK_CATEGORIES[data.category]} · {data.is_anonymous ? 'Anonymous' : data.sender_name} · {formatDate(data.created_at)}</span>
       </header>
       <h3>{data.subject}</h3>
-      <p className="fb-thread__body">{data.body}</p>
+      <p className="fb-thread__body"><LinkedText text={data.body} /></p>
       <ul className="fb-thread__replies">
         {data.replies.map((r) => (
           <li key={r.id} className={r.from_sender ? 'is-sender' : ''}>
             <strong>{r.from_sender ? (data.is_anonymous ? 'Sender (anonymous)' : data.sender_name) : r.author_name}</strong>
             <span className="muted"> · {timeAgo(r.created_at)}</span>
-            <p>{r.body}</p>
+            <p><LinkedText text={r.body} /></p>
           </li>
         ))}
       </ul>

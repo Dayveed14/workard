@@ -1,0 +1,24 @@
+/* Long words or links never push the page wider than the screen */
+.linked-text {
+  overflow-wrap: anywhere;
+}
+
+.linked-text__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  max-width: 100%;
+  color: var(--blue);
+  font-weight: 500;
+  text-decoration: none;
+  vertical-align: bottom;
+}
+
+.linked-text__link:hover {
+  text-decoration: underline;
+}
+
+.linked-text__link svg {
+  flex-shrink: 0;
+  opacity: 0.7;
+}

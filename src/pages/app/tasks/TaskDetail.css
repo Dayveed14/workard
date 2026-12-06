@@ -107,6 +107,10 @@
   padding: 10px 20px;
 }
 
+.task-detail__comments li > div {
+  min-width: 0; /* lets long text wrap instead of widening the page */
+}
+
 .task-detail__comments p {
   margin: 0;
   font-size: 0.92rem;

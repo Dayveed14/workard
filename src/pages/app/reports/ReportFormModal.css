@@ -30,7 +30,7 @@
   gap: 10px;
 }
 .rform__q {
-  border: 1px solid var(--border, #e5e7eb);
+  border: 1px solid var(--gray);
   border-radius: 10px;
   padding: 10px;
   display: flex;

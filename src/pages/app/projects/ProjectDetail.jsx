@@ -11,6 +11,7 @@ import { useApi } from '../../../hooks/useApi.js';
 import { useToast } from '../../../context/ToastContext.jsx';
 import { formatDate, fullName } from '../../../utils/format.js';
 import { ProjectModal, ProgressBar } from './Projects.jsx';
+import LinkedText from '../../../components/LinkedText.jsx';
 import './Projects.css';
 
 const COLUMNS = [
@@ -89,7 +90,7 @@ export default function ProjectDetail() {
           <p className="muted">
             {data.audience_name}{data.due_date && ` · finish by ${formatDate(data.due_date)}`}{data.status !== 'active' && ` · ${data.status}`}
           </p>
-          {data.description && <p>{data.description}</p>}
+          {data.description && <p><LinkedText text={data.description} /></p>}
         </div>
         <div className="proj-detail__progress">
           <ProgressBar done={Number(data.task_done)} total={Number(data.task_total)} color={data.color} />

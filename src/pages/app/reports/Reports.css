@@ -37,7 +37,7 @@
   align-items: center;
   gap: 12px;
   padding: 10px 0;
-  border-top: 1px solid var(--border, #e5e7eb);
+  border-top: 1px solid var(--gray);
 }
 .reports__due-list li:first-child {
   border-top: 0;
@@ -49,7 +49,7 @@
 }
 .reports__due-list span {
   font-size: 0.85rem;
-  color: var(--muted, #6b7280);
+  color: var(--muted);
 }
 .reports__sent li a,
 .reports__dates li a {
@@ -59,14 +59,14 @@
   padding: 8px 0;
   color: inherit;
   text-decoration: none;
-  border-top: 1px solid var(--border, #e5e7eb);
+  border-top: 1px solid var(--gray);
 }
 .reports__sent li:first-child a {
   border-top: 0;
 }
 .reports__sent li a:hover,
 .reports__dates li a:hover {
-  color: var(--primary, #2563eb);
+  color: var(--blue);
 }
 .reports__folder-title {
   display: flex;
@@ -79,7 +79,7 @@
   font-size: 1rem;
 }
 .reports__person + .reports__person {
-  border-top: 1px solid var(--border, #e5e7eb);
+  border-top: 1px solid var(--gray);
 }
 .reports__person-head {
   width: 100%;

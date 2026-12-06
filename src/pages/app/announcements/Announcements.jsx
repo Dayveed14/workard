@@ -10,6 +10,7 @@ import { useApi } from '../../../hooks/useApi.js';
 import { useAuth } from '../../../context/AuthContext.jsx';
 import { useToast } from '../../../context/ToastContext.jsx';
 import { timeAgo } from '../../../utils/format.js';
+import LinkedText from '../../../components/LinkedText.jsx';
 import './Announcements.css';
 
 const groupValue = (g) => `${g.type}:${g.id ?? ''}`;
@@ -134,7 +135,7 @@ function Comments({ post, onChange }) {
           <Avatar name={c.author_name} src={c.author_photo} size={28} />
           <div className="ann-comment__bubble">
             <strong>{c.author_name}</strong> <span className="muted">{timeAgo(c.created_at)}</span>
-            <p>{c.body}</p>
+            <p><LinkedText text={c.body} /></p>
           </div>
           {(c.mine || post.canManage) && (
             <button type="button" className="icon-btn ann-comment__delete" onClick={() => remove(c)} aria-label="Delete comment"><Trash2 size={14} /></button>
@@ -207,7 +208,7 @@ function PostCard({ post, onChange, onRemoved }) {
       </header>
 
       <h2 className="ann-post__title">{post.title}</h2>
-      <p className="ann-post__body">{post.body}</p>
+      <p className="ann-post__body"><LinkedText text={post.body} /></p>
       {post.attachment_url && (
         <a className="ann-post__file" href={post.attachment_url} target="_blank" rel="noreferrer" download={post.attachment_name}>
           <Paperclip size={15} /> {post.attachment_name || 'Attachment'}

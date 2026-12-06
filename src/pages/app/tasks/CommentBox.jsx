@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { AtSign, Send } from 'lucide-react';
 import Avatar from '../../../components/Avatar.jsx';
+import LinkedText from '../../../components/LinkedText.jsx';
 
 // The comment box on a task, with @mentions.
 // Type "@" (or press the @ button) and pick a person: only the people you tag get a
@@ -126,8 +127,8 @@ export function CommentText({ comment, people }) {
     if (match) names.add(match.name);
   }
   const list = [...names].filter(Boolean).sort((a, b) => b.length - a.length);
-  if (!list.length) return comment.body;
+  if (!list.length) return <LinkedText text={comment.body} />;
   const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const parts = comment.body.split(new RegExp(`(@(?:${list.map(escape).join('|')}))`, 'g'));
-  return parts.map((part, i) => (i % 2 ? <mark key={i} className="comment-box__tag">{part}</mark> : part));
+  return parts.map((part, i) => (i % 2 ? <mark key={i} className="comment-box__tag">{part}</mark> : <LinkedText key={i} text={part} />));
 }

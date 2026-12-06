@@ -6,7 +6,7 @@
 }
 .report-view__meta {
   margin: 0 0 16px;
-  color: var(--muted, #6b7280);
+  color: var(--muted);
   font-size: 0.9rem;
 }
 .report-view__answers {

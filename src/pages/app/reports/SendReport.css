@@ -27,7 +27,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border: 1px solid var(--border, #e5e7eb);
+  border: 1px solid var(--gray);
   border-radius: 999px;
   padding: 6px 14px;
   cursor: pointer;
@@ -37,8 +37,8 @@
   margin: 0;
 }
 .send-report__choice.is-on {
-  border-color: var(--primary, #2563eb);
-  background: var(--primary-50, #eff6ff);
+  border-color: var(--blue);
+  background: var(--blue-50);
 }
 .send-report__file {
   display: flex;

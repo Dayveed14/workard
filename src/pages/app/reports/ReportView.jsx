@@ -6,6 +6,7 @@ import Badge from '../../../components/Badge.jsx';
 import { useApi } from '../../../hooks/useApi.js';
 import { formatDate, formatDateTime } from '../../../utils/format.js';
 import { answerText } from './reportFields.js';
+import LinkedText from '../../../components/LinkedText.jsx';
 import './ReportView.css';
 
 // One report: the person, the day and their answers
@@ -39,7 +40,7 @@ export default function ReportView() {
                 <dd>
                   {value === undefined ? <span className="muted">No answer</span>
                     : f.type === 'file' ? <a href={value.url} target="_blank" rel="noreferrer"><Paperclip size={14} /> {value.name}</a>
-                    : answerText(f, value)}
+                    : ['short', 'long'].includes(f.type) ? <LinkedText text={value} /> : answerText(f, value)}
                 </dd>
               </div>
             );

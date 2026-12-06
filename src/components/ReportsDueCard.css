@@ -5,7 +5,7 @@
   padding: 14px 16px;
   margin-bottom: 16px;
   border-radius: 12px;
-  background: var(--primary-50, #eff6ff);
+  background: var(--blue-50);
   border: 1px solid var(--primary-100, #dbeafe);
   color: var(--primary-800, #1e40af);
 }

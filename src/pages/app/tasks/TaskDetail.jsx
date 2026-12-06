@@ -10,6 +10,7 @@ import { api } from '../../../api/client.js';
 import { useApi } from '../../../hooks/useApi.js';
 import { useToast } from '../../../context/ToastContext.jsx';
 import { TASK_PRIORITIES, TASK_STATUSES, dueLabel, formatDate, formatDateTime } from '../../../utils/format.js';
+import LinkedText from '../../../components/LinkedText.jsx';
 import './TaskDetail.css';
 
 export default function TaskDetail() {
@@ -146,7 +147,7 @@ export default function TaskDetail() {
               )}
             </div>
 
-            {task.description ? <p className="task-detail__description">{task.description}</p> : <p className="muted">No details added.</p>}
+            {task.description ? <p className="task-detail__description"><LinkedText text={task.description} /></p> : <p className="muted">No details added.</p>}
           </section>
 
           <section className="card">
