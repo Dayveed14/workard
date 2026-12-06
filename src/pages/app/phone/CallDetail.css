@@ -1,0 +1,138 @@
+.call-detail .card {
+  margin-bottom: 16px;
+}
+
+.call-detail h2 {
+  font-size: 1rem;
+  margin: 0 0 12px;
+}
+
+.call-detail__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 16px;
+  align-items: start;
+}
+
+.call-detail__audio {
+  width: 100%;
+}
+
+.call-detail__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.call-detail__head h2 {
+  margin: 0 0 8px;
+}
+
+.call-detail__notes {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.call-detail__buttons {
+  margin-top: 10px;
+}
+
+.call-detail__flag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 12px;
+  color: #be123c;
+  font-size: 0.9rem;
+}
+
+.call-detail__reviews {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.call-detail__reviews li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--gray);
+}
+
+.call-detail__reviews li:first-child {
+  border-top: 0;
+}
+
+.call-detail__reviews p {
+  margin: 4px 0 0;
+  white-space: pre-wrap;
+}
+
+.call-detail__stars {
+  display: inline-flex;
+  gap: 1px;
+  vertical-align: -2px;
+  color: var(--gray);
+}
+
+.call-detail__stars .is-on {
+  color: var(--amber);
+  fill: var(--amber);
+}
+
+.call-detail__review {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--gray);
+}
+
+.call-detail__review > .btn {
+  align-self: flex-start;
+}
+
+.call-detail__pick {
+  display: flex;
+  gap: 4px;
+}
+
+.call-detail__pick button {
+  background: none;
+  border: 0;
+  padding: 2px;
+  cursor: pointer;
+  color: var(--gray);
+}
+
+.call-detail__pick button.is-on {
+  color: var(--amber);
+}
+
+.call-detail__pick button.is-on svg {
+  fill: var(--amber);
+}
+
+.call-detail__facts dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 14px;
+  font-size: 0.92rem;
+}
+
+.call-detail__facts dt {
+  color: var(--muted);
+}
+
+.call-detail__facts dd {
+  margin: 0;
+}
+
+@media (max-width: 860px) {
+  .call-detail__layout {
+    grid-template-columns: 1fr;
+  }
+}

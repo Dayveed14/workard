@@ -1,0 +1,146 @@
+.phone-setup .card {
+  margin-bottom: 16px;
+}
+
+.phone-setup h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.phone-setup__count {
+  margin: 0;
+  padding: 10px 20px 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.phone-setup__who {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.phone-setup__who > span {
+  display: flex;
+  flex-direction: column;
+}
+
+.phone-setup__who small {
+  color: var(--muted);
+}
+
+.phone-setup__off td {
+  opacity: 0.55;
+}
+
+.phone-setup__incoming,
+.phone-setup__recording {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.phone-setup__incoming > .btn,
+.phone-setup__recording > .btn {
+  align-self: flex-start;
+}
+
+.phone-setup__hint {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+}
+
+.phone-setup__option {
+  border: 1px solid var(--gray);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.phone-setup__option-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.phone-setup__digit {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.phone-setup__people,
+.phone-setup__days {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 0.88rem;
+}
+
+.phone-setup__people label,
+.phone-setup__days label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1px solid var(--gray);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.phone-setup__people label.is-on,
+.phone-setup__days label.is-on {
+  border-color: var(--blue);
+  background: var(--blue-50);
+}
+
+.phone-setup__people input,
+.phone-setup__days input {
+  margin: 0;
+}
+
+.phone-setup__check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+}
+
+.phone-setup__hours {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.phone-setup__hours .phone-setup__days {
+  margin-top: 0;
+  width: 100%;
+}
+
+.phone-setup__hours input[type='time'] {
+  max-width: 130px;
+}
+
+.phone-setup__business {
+  padding: 0;
+}
+
+.phone-setup__business summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 20px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.phone-setup__business .card {
+  border: 0;
+  margin: 0;
+}

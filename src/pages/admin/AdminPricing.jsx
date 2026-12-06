@@ -5,6 +5,7 @@ import { api } from '../../api/client.js';
 import { useApi } from '../../hooks/useApi.js';
 import { useToast } from '../../context/ToastContext.jsx';
 import { formatMoney } from '../../utils/format.js';
+import AdminPhonePricing from './AdminPhonePricing.jsx';
 
 const toNaira = (kobo) => String(Math.round(kobo / 100));
 const toKobo = (naira) => Math.round(Number(String(naira).replace(/[^\d.]/g, '')) * 100);
@@ -86,6 +87,7 @@ export default function AdminPricing() {
           <button type="button" className="btn btn--outline" onClick={reset}>Back to defaults</button>
         </div>
       </section>
+      <AdminPhonePricing />
     </>
   );
 }

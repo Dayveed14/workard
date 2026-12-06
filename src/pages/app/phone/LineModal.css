@@ -1,0 +1,21 @@
+.line-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.line-modal__check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+}
+
+.line-modal__note {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  font-size: 0.88rem;
+}

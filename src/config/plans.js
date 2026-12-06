@@ -20,6 +20,7 @@ export const PLANS = [
       'Unlimited employees, up to 3 branches',
       'Tasks & performance reviews',
       'Daily reports (your own forms)',
+      'Business Phone add-on: your own number, calls & recordings',
       'Payroll with PAYE & pension',
       'Customers (CRM) & invoicing',
       'Income, expenses & profit reports',
@@ -32,7 +33,7 @@ export const PLANS = [
     name: 'Enterprise',
     prices: { monthly: 5_500_000, yearly: 64_798_800 }, // ₦55,000/month or ₦53,999/month yearly
     tagline: 'For larger organisations with many branches.',
-    items: ['Everything in Business', 'Unlimited branches', 'Custom roles & scopes', 'Cloud phone & call reviews (coming soon)', 'Priority support'],
+    items: ['Everything in Business', 'Unlimited branches', 'Custom roles & scopes', 'Business Phone add-on available', 'Priority support'],
   },
 ];
 
@@ -54,7 +55,7 @@ export const FEATURE_PLAN = {
   finance: 'business',
   mail: 'business',
   reports: 'business',
-  calls: 'enterprise',
+  calls: 'business',
 };
 
 export const FEATURE_NAMES = {
@@ -67,5 +68,5 @@ export const FEATURE_NAMES = {
   finance: 'Finance',
   mail: 'Email',
   reports: 'Daily reports',
-  calls: 'Cloud phone',
+  calls: 'Business Phone',
 };

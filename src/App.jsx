@@ -39,6 +39,9 @@ import TaskDetail from './pages/app/tasks/TaskDetail.jsx';
 import Reports from './pages/app/reports/Reports.jsx';
 import SendReport from './pages/app/reports/SendReport.jsx';
 import ReportView from './pages/app/reports/ReportView.jsx';
+import Phone from './pages/app/phone/Phone.jsx';
+import CallDetail from './pages/app/phone/CallDetail.jsx';
+import PhonePayment from './pages/app/phone/PhonePayment.jsx';
 import Reviews from './pages/app/reviews/Reviews.jsx';
 import Performance from './pages/app/performance/Performance.jsx';
 import ReviewDetail from './pages/app/reviews/ReviewDetail.jsx';
@@ -148,6 +151,10 @@ export default function App() {
           <Route path="/reports" element={<RequireFeature feature="reports"><Reports /></RequireFeature>} />
           <Route path="/reports/send/:formId" element={<RequireFeature feature="reports"><SendReport /></RequireFeature>} />
           <Route path="/reports/:id" element={<RequireFeature feature="reports"><ReportView /></RequireFeature>} />
+          {/* Business Phone (add-on): who sees which calls is checked by the API */}
+          <Route path="/phone" element={<RequireFeature feature="calls"><Phone /></RequireFeature>} />
+          <Route path="/phone/calls/:id" element={<RequireFeature feature="calls"><CallDetail /></RequireFeature>} />
+          <Route path="/phone/payment" element={<RequireFeature feature="calls"><PhonePayment /></RequireFeature>} />
           <Route path="/tasks/:id" element={<RequireFeature feature="tasks"><TaskDetail /></RequireFeature>} />
           <Route path="/projects" element={<RequireFeature feature="tasks"><Projects /></RequireFeature>} />
           <Route path="/projects/:id" element={<RequireFeature feature="tasks"><ProjectDetail /></RequireFeature>} />

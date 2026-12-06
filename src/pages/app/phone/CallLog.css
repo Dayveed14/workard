@@ -1,0 +1,161 @@
+.call-log__summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.call-log__summary > div {
+  background: #fff;
+  border: 1px solid var(--gray);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.call-log__summary strong {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+
+.call-log__summary span {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.call-log .is-red {
+  color: var(--danger);
+}
+
+.call-log__flag-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.call-log__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.call-log__list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--gray);
+  cursor: pointer;
+}
+
+.call-log__list li:first-child {
+  border-top: 0;
+}
+
+.call-log__list li:hover {
+  background: var(--surface);
+}
+
+.call-log__dir {
+  flex-shrink: 0;
+}
+
+.call-log__dir--out {
+  color: var(--blue);
+}
+
+.call-log__dir--in {
+  color: var(--green);
+}
+
+.call-log__dir--missed {
+  color: var(--danger);
+}
+
+.call-log__who {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.call-log__who span {
+  font-size: 0.82rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.call-log__marks {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.call-log__score {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.82rem;
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.call-log__time {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 0.82rem;
+  color: var(--muted);
+  min-width: 120px;
+}
+
+.call-log__time small {
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+@media (max-width: 640px) {
+  /* Two lines per call: who + result, then time + length */
+  .call-log__list li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'dir who status'
+      'dir time marks';
+    gap: 4px 12px;
+    padding: 12px 14px;
+  }
+
+  .call-log__dir {
+    grid-area: dir;
+    align-self: start;
+    margin-top: 3px;
+  }
+
+  .call-log__who {
+    grid-area: who;
+  }
+
+  .call-log__list li > .badge {
+    grid-area: status;
+    justify-self: end;
+  }
+
+  .call-log__time {
+    grid-area: time;
+    min-width: 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .call-log__marks {
+    grid-area: marks;
+    justify-content: flex-end;
+  }
+}

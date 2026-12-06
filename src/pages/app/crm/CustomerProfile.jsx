@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { AlertCircle, Archive, Building2, ArchiveRestore, ArrowLeft, FilePlus2, Mail, MapPin, MessageSquarePlus, Pencil, Phone, Trash2, User } from 'lucide-react';
+import { AlertCircle, Archive, Building2, ArchiveRestore, ArrowLeft, FilePlus2, Mail, MapPin, MessageSquarePlus, Pencil, Phone, PhoneCall, Trash2, User } from 'lucide-react';
 import Badge from '../../../components/Badge.jsx';
 import Modal from '../../../components/Modal.jsx';
 import Tabs from '../../../components/Tabs.jsx';
@@ -11,6 +11,7 @@ import TaskList from '../../../components/TaskList.jsx';
 import TaskModal from '../../../components/TaskModal.jsx';
 import ComposeModal from '../../../components/mail/ComposeModal.jsx';
 import SentEmailList from '../../../components/mail/SentEmailList.jsx';
+import CallLog from '../phone/CallLog.jsx';
 import { api } from '../../../api/client.js';
 import { useApi } from '../../../hooks/useApi.js';
 import { useAuth } from '../../../context/AuthContext.jsx';
@@ -306,6 +307,9 @@ export default function CustomerProfile() {
   const [removing, setRemoving] = useState(false);
   const [emailsKey, setEmailsKey] = useState(0); // refresh the Emails tab after sending
   const hasMail = subscription?.features.includes('mail');
+  // Business Phone (if the company has it): a Call button and the customer's calls
+  const { data: phone } = useApi(subscription?.features.includes('calls') ? '/api/phone' : null);
+  const phoneOn = phone && phone.state !== 'off';
   const toast = useToast();
   const [restoring, setRestoring] = useState(false);
 
@@ -329,6 +333,7 @@ export default function CustomerProfile() {
     { id: 'tasks', label: 'Tasks' },
     ...(can('invoices.view') ? [{ id: 'invoices', label: 'Invoices' }, { id: 'payments', label: 'Payments' }] : []),
     ...(hasMail ? [{ id: 'emails', label: 'Emails' }] : []),
+    ...(phoneOn ? [{ id: 'calls', label: 'Calls' }] : []),
   ];
 
   return (
@@ -382,6 +387,9 @@ export default function CustomerProfile() {
         </div>
 
         <div className="cprofile__actions">
+          {phoneOn && phone.usable && phone.myLine?.canCallOut && c.phone && (
+            <Link to={`/phone?to=${encodeURIComponent(c.phone)}&customerId=${c.id}`} className="btn btn--success btn--sm"><PhoneCall size={16} /> Call</Link>
+          )}
           {hasMail && c.email && (
             <button type="button" className="btn btn--outline btn--sm" onClick={() => setEmailing(true)}><Mail size={16} /> Email</button>
           )}
@@ -406,6 +414,7 @@ export default function CustomerProfile() {
       {tab === 'tasks' && <CustomerTasks customerId={id} />}
       {tab === 'invoices' && <CustomerInvoices customerId={id} />}
       {tab === 'payments' && <CustomerPayments customerId={id} />}
+      {tab === 'calls' && <CallLog compact customerId={id} />}
       {tab === 'emails' && (
         <div className="card"><SentEmailList key={emailsKey} customerId={id} emptyText="Emails sent to this customer from Workard show here: only to the people who sent or received them." /></div>
       )}

@@ -1,0 +1,97 @@
+.phone-intro .card {
+  margin-bottom: 16px;
+}
+
+.phone-intro__what ul,
+.phone-intro__prices ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.phone-intro__what li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.phone-intro__what svg {
+  color: var(--blue);
+  flex-shrink: 0;
+}
+
+.phone-intro__prices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.phone-intro__prices h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.phone-intro__price {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 6px 0 14px;
+}
+
+.phone-intro__price span {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.phone-intro__prices li {
+  font-size: 0.9rem;
+  padding-left: 18px;
+  position: relative;
+}
+
+.phone-intro__prices li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.phone-intro__vat {
+  margin: -6px 0 16px;
+  font-size: 0.85rem;
+}
+
+.phone-intro__step {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.phone-intro__step h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.phone-intro__step p {
+  margin: 0;
+}
+
+.phone-intro__step > .btn {
+  align-self: flex-start;
+}
+
+.phone-intro__soon {
+  background: var(--blue-50);
+  border-color: #bfdbfe;
+}
+
+.phone-intro__then {
+  font-size: 0.85rem;
+}

@@ -60,6 +60,7 @@ const NAV = [
   { to: '/resources', label: 'Team resources', icon: FolderOpen },
   { to: '/reviews', label: 'Reviews', icon: ClipboardCheck, feature: 'reviews' },
   { to: '/customers', label: 'Customers', icon: Contact, anyOf: ['customers.view'], feature: 'crm' },
+  { to: '/phone', label: 'Phone', icon: Phone, feature: 'calls' },
 
   { section: 'Manage' },
   { to: '/employees', label: 'Employees', icon: Users, anyOf: ['employees.view'] },
@@ -72,10 +73,6 @@ const NAV = [
   { to: '/settings', label: 'Settings', icon: Settings, anyOf: ['organization.manage', 'roles.manage', 'audit.view', 'finance.manage', 'payroll.manage', 'payroll.approve', 'reviews.setup'] },
 ];
 
-// Coming in later phases   shown so people can see where Workard is going
-const SOON = [
-  { label: 'Calls', icon: Phone },
-];
 
 export default function AppLayout() {
   const { user, organization, organizations, employee, role, canAny, logout, switchOrganization, subscription, support } = useAuth();
@@ -160,12 +157,6 @@ export default function AppLayout() {
               )
           )}
 
-          <p className="sidebar__section">Coming soon</p>
-          {SOON.map(({ label, icon: Icon }) => (
-            <span key={label} className="sidebar__link sidebar__link--soon" aria-disabled="true">
-              <Icon size={18} /> {label}
-            </span>
-          ))}
         </nav>
 
         <div className="sidebar__org">
