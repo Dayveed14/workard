@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useScrollLock } from '../hooks/useScrollLock.js';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Megaphone,
@@ -12,6 +13,7 @@ import {
   UserPlus,
   CreditCard,
   ClipboardCheck,
+  ClipboardList,
   Receipt,
   CalendarDays,
   ChevronDown,
@@ -54,6 +56,7 @@ const NAV = [
   { to: '/mail', label: 'Mail', icon: Mail, feature: 'mail' },
   { to: '/tasks', label: 'Tasks', icon: ListChecks, feature: 'tasks' },
   { to: '/projects', label: 'Projects', icon: FolderKanban, feature: 'tasks' },
+  { to: '/reports', label: 'Reports', icon: ClipboardList, feature: 'reports' },
   { to: '/resources', label: 'Team resources', icon: FolderOpen },
   { to: '/reviews', label: 'Reviews', icon: ClipboardCheck, feature: 'reviews' },
   { to: '/customers', label: 'Customers', icon: Contact, anyOf: ['customers.view'], feature: 'crm' },
@@ -89,6 +92,7 @@ export default function AppLayout() {
   const userMenuRef = useRef(null);
 
   useEffect(() => setMenuOpen(false), [location.pathname]);
+  useScrollLock(menuOpen); // phones: the page behind the open menu stays still
 
   useEffect(() => {
     const close = (e) => userMenuRef.current && !userMenuRef.current.contains(e.target) && setUserMenu(false);

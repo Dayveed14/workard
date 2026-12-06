@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
+import { useScrollLock } from '../hooks/useScrollLock.js';
 import './Modal.css';
 
 export default function Modal({ title, onClose, children, footer, size = 'md' }) {
@@ -8,12 +9,9 @@ export default function Modal({ title, onClose, children, footer, size = 'md' })
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose();
     document.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
-    };
+    return () => document.removeEventListener('keydown', onKey);
   }, [onClose]);
+  useScrollLock(true); // the page behind stays still (also on iPhone)
 
   // Phones: keep the window inside the part of the screen you can actually see.
   // On iPhone the keyboard and Safari's toolbars cover the bottom of the screen, so the

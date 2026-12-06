@@ -6,10 +6,23 @@
   transition: box-shadow 0.2s ease, background 0.2s ease;
 }
 
+/* Scrolled: see-through blurred bar. The blur sits on a layer BEHIND the bar (::before),
+   never on the bar itself: on iPhone Safari a blurred element becomes the frame for any
+   position: fixed child, so the slide-out menu (inside the bar) was sized to the 68px bar
+   and showed squashed / see-through as soon as the page was scrolled. */
 .navbar--scrolled {
-  background: rgba(15, 23, 42, 0.92);
-  backdrop-filter: blur(10px);
+  background: transparent;
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(2, 6, 23, 0.3);
+}
+
+.navbar--scrolled::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(15, 23, 42, 0.92);
+  -webkit-backdrop-filter: blur(10px); /* iPhone on iOS 17 and older */
+  backdrop-filter: blur(10px);
 }
 
 .navbar__inner {
@@ -90,13 +103,21 @@
     gap: 4px;
     margin: 0;
     padding: 16px 20px 32px;
+    padding-bottom: max(32px, env(safe-area-inset-bottom));
     background: var(--navy);
-    transform: translateX(100%);
-    transition: transform 0.25s ease;
+    overflow-y: auto; /* short phones / landscape: the menu scrolls */
+    overscroll-behavior: contain;
+    transform: translate3d(100%, 0, 0);
+    transition: transform 0.25s ease, visibility 0.25s;
+    visibility: hidden; /* closed: not just off-screen, gone (no stray taps, no flash) */
   }
 
   .navbar__links--open {
-    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .navbar__links--open {
+    transform: translate3d(0, 0, 0);
   }
 
   .navbar__links a:not(.btn) {

@@ -36,6 +36,9 @@ import MyPayslips from './pages/app/payroll/MyPayslips.jsx';
 import PayslipView from './pages/app/payroll/PayslipView.jsx';
 import Tasks from './pages/app/tasks/Tasks.jsx';
 import TaskDetail from './pages/app/tasks/TaskDetail.jsx';
+import Reports from './pages/app/reports/Reports.jsx';
+import SendReport from './pages/app/reports/SendReport.jsx';
+import ReportView from './pages/app/reports/ReportView.jsx';
 import Reviews from './pages/app/reviews/Reviews.jsx';
 import Performance from './pages/app/performance/Performance.jsx';
 import ReviewDetail from './pages/app/reviews/ReviewDetail.jsx';
@@ -141,6 +144,10 @@ export default function App() {
 
           {/* Phase 3B   everyone has their own tasks & reviews; access is checked by the API */}
           <Route path="/tasks" element={<RequireFeature feature="tasks"><Tasks /></RequireFeature>} />
+          {/* Daily reports: who may read whose reports is checked by the API */}
+          <Route path="/reports" element={<RequireFeature feature="reports"><Reports /></RequireFeature>} />
+          <Route path="/reports/send/:formId" element={<RequireFeature feature="reports"><SendReport /></RequireFeature>} />
+          <Route path="/reports/:id" element={<RequireFeature feature="reports"><ReportView /></RequireFeature>} />
           <Route path="/tasks/:id" element={<RequireFeature feature="tasks"><TaskDetail /></RequireFeature>} />
           <Route path="/projects" element={<RequireFeature feature="tasks"><Projects /></RequireFeature>} />
           <Route path="/projects/:id" element={<RequireFeature feature="tasks"><ProjectDetail /></RequireFeature>} />

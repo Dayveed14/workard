@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { AlertCircle, Archive, ArchiveRestore, ArrowLeft, FilePlus2, Mail, MapPin, MessageSquarePlus, Pencil, Phone, Trash2, User } from 'lucide-react';
+import { AlertCircle, Archive, Building2, ArchiveRestore, ArrowLeft, FilePlus2, Mail, MapPin, MessageSquarePlus, Pencil, Phone, Trash2, User } from 'lucide-react';
 import Badge from '../../../components/Badge.jsx';
 import Modal from '../../../components/Modal.jsx';
 import Tabs from '../../../components/Tabs.jsx';
@@ -350,6 +350,7 @@ export default function CustomerProfile() {
             {can('customers.manage') ? <StageSelect customer={c} onChanged={setData} /> : <Badge status={c.stage} />}
           </div>
           <ul className="cprofile__contact">
+            {c.business_type && <li><Building2 size={15} /> {c.business_type}</li>}
             {c.contact_person && <li><User size={15} /> {c.contact_person}</li>}
             {c.phone && <li><Phone size={15} /> <a href={`tel:${c.phone}`}>{c.phone}</a></li>}
             {c.email && <li><Mail size={15} /> <a href={`mailto:${c.email}`}>{c.email}</a></li>}

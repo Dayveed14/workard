@@ -21,6 +21,8 @@ import {
 } from 'lucide-react';
 import PageHeader from '../../components/PageHeader.jsx';
 import StatCard from '../../components/StatCard.jsx';
+import HolidayCard from '../../components/HolidayCard.jsx';
+import ReportsDueCard from '../../components/ReportsDueCard.jsx';
 import ClockCard from '../../components/ClockCard.jsx';
 import Avatar from '../../components/Avatar.jsx';
 import Badge from '../../components/Badge.jsx';
@@ -376,7 +378,9 @@ export default function Dashboard() {
         subtitle={`${organization?.name} · ${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}`}
       />
 
+      <HolidayCard />
       {employee && <ClockCard />}
+      {employee && has('reports') && <ReportsDueCard />}
       <TodaysMeetings />
       <NewAnnouncements />
       {employee && <MyOnboarding />}

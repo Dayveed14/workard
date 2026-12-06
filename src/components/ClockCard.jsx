@@ -45,7 +45,7 @@ export default function ClockCard({ onChange }) {
     );
   }
 
-  const { record, branch, schedule, scheduleSource, workingToday = true, toExplain = [] } = data;
+  const { record, branch, schedule, scheduleSource, workingToday = true, holiday = null, toExplain = [] } = data;
   // Not a working day and not clocked in → "day off" instead of "you haven't clocked in"
   const dayOff = !workingToday && !record;
   const DAY_NAMES = ['', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -114,7 +114,8 @@ export default function ClockCard({ onChange }) {
             Today isn’t one of your working days{workDays ? ` (${workDays})` : ''}, so there’s nothing to clock in. Enjoy your day off.
           </p>
         )}
-        {!record && !dayOff && <p>You haven’t clocked in today.</p>}
+        {!record && !dayOff && holiday && <p>Today is a holiday ({holiday}), so you won’t be marked absent. Working today? You can still clock in.</p>}
+        {!record && !dayOff && !holiday && <p>You haven’t clocked in today.</p>}
         {record && (
           <ul>
             <li>

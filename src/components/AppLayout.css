@@ -239,19 +239,35 @@
     grid-template-columns: 1fr;
   }
 
+  /* Slides in from the left. On iPhone:
+     - height comes from top + bottom (100vh would run under Safari's toolbars and hide
+       the company switcher at the bottom)
+     - its own drawing layer (translate3d + will-change): Safari sometimes skipped painting a
+       sliding, scrolling panel, so it looked see-through until touched
+     - clear of the notch / home bar */
   .sidebar {
     position: fixed;
     left: 0;
     top: 0;
     bottom: 0;
+    height: auto;
     z-index: 60;
     width: 270px;
-    transform: translateX(-100%);
-    transition: transform 0.25s ease;
+    padding-top: max(18px, env(safe-area-inset-top));
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    transform: translate3d(-100%, 0, 0);
+    will-change: transform;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    transition: transform 0.25s ease, visibility 0.25s;
+    visibility: hidden;
   }
 
   .app--menu-open .sidebar {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
   }
 
   .app--menu-open .app__overlay {

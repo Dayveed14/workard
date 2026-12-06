@@ -40,10 +40,11 @@ function StageChips({ counts, active, onChange }) {
 function CustomerList() {
   const navigate = useNavigate();
   const { can } = useAuth();
-  const [filters, setFilters] = useState({ search: '', stage: '', archived: '', page: 1 });
+  const [filters, setFilters] = useState({ search: '', stage: '', businessType: '', archived: '', page: 1 });
   const [searchText, setSearchText] = useState('');
   const [adding, setAdding] = useState(false);
   const { data, loading, error } = useApi(`/api/customers${toQuery(filters)}`);
+  const { data: types } = useApi('/api/customers/business-types');
 
   const setFilter = (name, value) => setFilters((f) => ({ ...f, [name]: value, page: 1 }));
 
@@ -59,6 +60,12 @@ function CustomerList() {
           aria-label="Search customers"
         />
         <button type="submit" className="btn btn--outline" aria-label="Search"><Search size={18} /></button>
+        {types?.used?.length > 0 && (
+          <select className="field__input customers__type-filter" value={filters.businessType} onChange={(e) => setFilter('businessType', e.target.value)} aria-label="Filter by business type">
+            <option value="">All business types</option>
+            {types.used.map((t) => <option key={t.name} value={t.name}>{t.name} ({t.total})</option>)}
+          </select>
+        )}
         {(data?.archivedCount > 0 || filters.archived) && (
           <button
             type="button"
@@ -110,7 +117,7 @@ function CustomerList() {
                           <span className="customers__icon">{c.type === 'business' ? '🏢' : '👤'}</span>
                           <span>
                             <strong>{c.name}</strong>
-                            <span>{c.phone || c.email || c.contact_person || '-'}</span>
+                            <span>{[c.business_type, c.phone || c.email || c.contact_person].filter(Boolean).join(' · ') || '-'}</span>
                           </span>
                         </div>
                       </td>

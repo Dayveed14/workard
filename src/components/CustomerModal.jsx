@@ -15,11 +15,14 @@ export default function CustomerModal({ customer, onClose, onSaved }) {
   const manageScope = can('customers.manage');
   // Only people beyond "own" scope can choose who handles the account
   const { data: structure } = useApi(manageScope && manageScope !== 'own' ? '/api/organization/structure' : null);
+  // Business types: ones this company already uses first, then common ones. Any other can be typed.
+  const { data: types } = useApi('/api/customers/business-types');
 
   const [form, setForm] = useState({
     type: customer?.type || 'individual',
     name: customer?.name || '',
     contactPerson: customer?.contact_person || '',
+    businessType: customer?.business_type || '',
     email: customer?.email || '',
     phone: customer?.phone || '',
     address: customer?.address || '',
@@ -87,7 +90,15 @@ export default function CustomerModal({ customer, onClose, onSaved }) {
           </Field>
           {input('name', form.type === 'business' ? 'Business name' : 'Full name', { placeholder: form.type === 'business' ? 'e.g. Zenith Foods Ltd' : 'e.g. Ngozi Obi' }, false)}
         </div>
-        {form.type === 'business' && input('contactPerson', 'Contact person', { placeholder: 'Who you deal with' })}
+        {form.type === 'business' && (
+          <div className="form__row">
+            {input('businessType', 'Business type', { list: 'business-type-options', placeholder: 'Pick one or type your own', autoComplete: 'off' })}
+            {input('contactPerson', 'Contact person', { placeholder: 'Who you deal with' })}
+          </div>
+        )}
+        <datalist id="business-type-options">
+          {(types?.suggestions || []).map((t) => <option key={t} value={t} />)}
+        </datalist>
         <div className="form__row">
           {input('email', 'Email', { type: 'email', placeholder: 'For sending invoices' })}
           {input('phone', 'Phone', { type: 'tel', placeholder: 'For calls & WhatsApp' })}

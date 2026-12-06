@@ -1,0 +1,62 @@
+.holiday-card {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.holiday-card__today {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+}
+
+.holiday-card__today div {
+  display: grid;
+}
+
+.holiday-card__today span {
+  font-size: 0.9rem;
+}
+
+.holiday-card__list {
+  list-style: none;
+  margin: 0;
+  padding: 12px 18px;
+  display: grid;
+  gap: 8px;
+  border-radius: var(--radius);
+  background: #fff;
+  border: 1px solid var(--gray);
+}
+
+.holiday-card__list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: 0.92rem;
+}
+
+.holiday-card__list svg {
+  color: #db2777;
+  flex-shrink: 0;
+}
+
+.holiday-card__list span {
+  color: var(--muted);
+}
+
+.holiday-card__in {
+  margin-left: auto;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #fdf2f8;
+  color: #be185d !important;
+  font-size: 0.8rem;
+  font-weight: 600;
+}

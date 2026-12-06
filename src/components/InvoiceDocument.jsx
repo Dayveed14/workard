@@ -11,13 +11,27 @@ export default function InvoiceDocument({ invoice }) {
   const brand = business?.brandColor;
   const hasSignature = business?.signatureUrl || business?.signatoryName;
   const accepted = invoice.acceptance;
+  const contact = business?.contact || [];
 
   return (
     <article className={`invoice-doc ${brand ? 'invoice-doc--branded' : ''}`} style={brand ? { '--brand': brand, '--brand-text': textOn(brand) } : undefined}>
       <header className="invoice-doc__top">
         <div className="invoice-doc__brand">
           {business?.logoUrl && <img className="invoice-doc__logo" src={business.logoUrl} alt={`${business.name} logo`} />}
-          <h2 className="invoice-doc__business">{business?.name}</h2>
+          <div>
+            <h2 className="invoice-doc__business">{business?.name}</h2>
+            {/* Address, phone, website & social pages the business chose to show */}
+            {contact.length > 0 && (
+              <ul className="invoice-doc__contact">
+                {contact.map((c) => (
+                  <li key={c.key} className={`invoice-doc__contact-${c.key}`}>
+                    {c.key !== 'address' && <span className="invoice-doc__contact-label">{c.label}</span>}
+                    {c.href ? <a href={c.href} target="_blank" rel="noreferrer">{c.value}</a> : c.value}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         </div>
         <div className="invoice-doc__heading">
           <span className="invoice-doc__label">Invoice</span>

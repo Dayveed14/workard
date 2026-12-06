@@ -1,0 +1,31 @@
+.report-view {
+  max-width: 760px;
+}
+.report-view__card {
+  padding: 20px;
+}
+.report-view__meta {
+  margin: 0 0 16px;
+  color: var(--muted, #6b7280);
+  font-size: 0.9rem;
+}
+.report-view__answers {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.report-view__answers dt {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.report-view__answers dd {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.report-view__answers a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}

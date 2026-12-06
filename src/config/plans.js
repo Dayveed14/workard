@@ -19,6 +19,7 @@ export const PLANS = [
       'Everything in Starter',
       'Unlimited employees, up to 3 branches',
       'Tasks & performance reviews',
+      'Daily reports (your own forms)',
       'Payroll with PAYE & pension',
       'Customers (CRM) & invoicing',
       'Income, expenses & profit reports',
@@ -52,6 +53,7 @@ export const FEATURE_PLAN = {
   invoices: 'business',
   finance: 'business',
   mail: 'business',
+  reports: 'business',
   calls: 'enterprise',
 };
 
@@ -64,5 +66,6 @@ export const FEATURE_NAMES = {
   invoices: 'Invoicing',
   finance: 'Finance',
   mail: 'Email',
+  reports: 'Daily reports',
   calls: 'Cloud phone',
 };

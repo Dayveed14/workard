@@ -1,0 +1,57 @@
+.rform {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.rform__note {
+  margin-top: -6px;
+}
+.rform__heading {
+  margin: 8px 0 0;
+  font-size: 1rem;
+}
+.rform__depts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.rform__check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+.rform__questions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.rform__q {
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rform__q-main {
+  display: grid;
+  grid-template-columns: 1fr 160px;
+  gap: 8px;
+}
+.rform__q-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.rform__q-actions .rform__check {
+  margin-right: auto;
+}
+@media (max-width: 560px) {
+  .rform__q-main {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,21 @@
+.reports-due {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: var(--primary-50, #eff6ff);
+  border: 1px solid var(--primary-100, #dbeafe);
+  color: var(--primary-800, #1e40af);
+}
+.reports-due > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.reports-due span {
+  font-size: 0.88rem;
+  color: var(--text-muted, #4b5563);
+}

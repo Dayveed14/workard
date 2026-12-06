@@ -83,3 +83,9 @@
   background: #fffbeb;
   color: #92400e;
 }
+
+/* Business type filter next to search */
+.customers__type-filter {
+  width: auto;
+  min-width: 180px;
+}

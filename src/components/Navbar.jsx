@@ -3,6 +3,7 @@ import { Link, NavLink } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import Logo from './Logo.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
+import { useScrollLock } from '../hooks/useScrollLock.js';
 import './Navbar.css';
 
 const links = [
@@ -25,12 +26,8 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [open]);
+  // The page behind the open menu stays still (body overflow alone doesn't work on iPhone)
+  useScrollLock(open);
 
   return (
     <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>

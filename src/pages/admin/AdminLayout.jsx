@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useScrollLock } from '../../hooks/useScrollLock.js';
 import { Link, NavLink, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Activity,
@@ -43,6 +44,7 @@ export default function AdminLayout() {
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => setMenuOpen(false), [location.pathname]);
+  useScrollLock(menuOpen); // phones: the page behind the open menu stays still
 
   if (status === 'loading') return <div className="page-loader"><span className="page-loader__spinner" /></div>;
   if (status === 'out') return <Navigate to="/admin/login" replace />;

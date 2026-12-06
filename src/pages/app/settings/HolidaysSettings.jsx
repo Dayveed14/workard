@@ -6,22 +6,25 @@ import { useApi } from '../../../hooks/useApi.js';
 import { useToast } from '../../../context/ToastContext.jsx';
 import { formatDate } from '../../../utils/format.js';
 
-// Public holidays: nobody is marked absent on these days, and they don't count as working days
+// Public holidays: one day or several ("Christmas break", 24 Dec – 2 Jan).
+// Nobody is marked absent on them, they aren't taken from anyone's leave, everyone is told
+// when one is added, and again the day before it starts.
 export default function HolidaysSettings() {
   const toast = useToast();
   const thisYear = new Date().getFullYear();
   const [year, setYear] = useState(thisYear);
   const { data: holidays, setData } = useApi(`/api/organization/holidays?year=${year}`);
-  const [form, setForm] = useState({ date: '', name: '' });
+  const [form, setForm] = useState({ startDate: '', endDate: '', name: '' });
   const [busy, setBusy] = useState(false);
 
   const add = async (e) => {
     e.preventDefault();
     setBusy(true);
     try {
-      setData(await api('/api/organization/holidays', { method: 'POST', body: form }));
-      setForm({ date: '', name: '' });
-      toast.success('Holiday added');
+      const r = await api('/api/organization/holidays', { method: 'POST', body: form });
+      setData(r.holidays);
+      setForm({ startDate: '', endDate: '', name: '' });
+      toast.success('Holiday added. Everyone has been told');
     } catch (err) {
       toast.error(err.message);
     } finally {
@@ -70,7 +73,9 @@ export default function HolidaysSettings() {
               <li key={h.id}>
                 <span className="settings__list-text">
                   <strong>{h.name}</strong>
-                  <span>{formatDate(h.holiday_date)}</span>
+                  <span>
+                    {h.days > 1 ? `${formatDate(h.start_date)} – ${formatDate(h.end_date)} · ${h.days} days` : formatDate(h.start_date || h.holiday_date)}
+                  </span>
                 </span>
                 <button type="button" className="icon-btn" onClick={() => remove(h)} aria-label={`Remove ${h.name}`}><Trash2 size={16} /></button>
               </li>
@@ -81,24 +86,37 @@ export default function HolidaysSettings() {
 
       <section className="card card__body form form--flush">
         <h2 className="settings__title">Add holidays</h2>
-        <p className="muted">On these days nobody is marked absent, and the day isn’t counted in anyone’s monthly attendance.</p>
+        <p className="muted">On these days nobody is marked absent, they aren’t taken from anyone’s leave, and everyone gets a reminder the day before.</p>
         <button type="button" className="btn btn--outline" onClick={addNational} disabled={busy}>
           <Flag size={16} /> Add Nigeria’s fixed holidays for {year}
         </button>
         <p className="muted settings__hint">New Year, Workers’ Day, Democracy Day, Independence Day, Christmas and Boxing Day.</p>
         <form onSubmit={add} className="form form--flush">
+          <div className="field">
+            <label className="field__label" htmlFor="holidayName">Name</label>
+            <input id="holidayName" className="field__input" placeholder="e.g. Eid-el-Fitr, Christmas break" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} />
+          </div>
           <div className="form__row">
             <div className="field">
-              <label className="field__label" htmlFor="holidayDate">Date</label>
-              <input id="holidayDate" type="date" className="field__input" value={form.date} onChange={(e) => setForm((f) => ({ ...f, date: e.target.value }))} />
+              <label className="field__label" htmlFor="holidayFrom">From</label>
+              <input
+                id="holidayFrom"
+                type="date"
+                className="field__input"
+                value={form.startDate}
+                onChange={(e) => setForm((f) => ({ ...f, startDate: e.target.value, endDate: f.endDate && f.endDate >= e.target.value ? f.endDate : e.target.value }))}
+              />
             </div>
             <div className="field">
-              <label className="field__label" htmlFor="holidayName">Name</label>
-              <input id="holidayName" className="field__input" placeholder="e.g. Eid-el-Fitr" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} />
+              <label className="field__label" htmlFor="holidayTo">To <span className="field__optional">Same day for one day</span></label>
+              <input id="holidayTo" type="date" className="field__input" min={form.startDate || undefined} value={form.endDate} onChange={(e) => setForm((f) => ({ ...f, endDate: e.target.value }))} />
             </div>
           </div>
+          {form.startDate && form.endDate > form.startDate && (
+            <p className="muted settings__hint">{Math.round((new Date(form.endDate) - new Date(form.startDate)) / 86400000) + 1} days</p>
+          )}
           <div>
-            <button type="submit" className="btn btn--primary" disabled={busy || !form.date || form.name.trim().length < 2}>
+            <button type="submit" className="btn btn--primary" disabled={busy || !form.startDate || form.name.trim().length < 2}>
               <CalendarPlus size={16} /> Add holiday
             </button>
           </div>

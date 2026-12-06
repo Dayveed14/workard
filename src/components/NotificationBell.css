@@ -147,5 +147,6 @@
     width: auto;
     max-width: none;
     max-height: calc(100vh - 80px);
+    max-height: calc(100dvh - 80px); /* iPhone: the visible screen, not under the toolbars */
   }
 }
