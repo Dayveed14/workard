@@ -370,7 +370,7 @@
   margin: 0;
 }
 
-.adm-demos li {
+.adm-demos > li {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 280px;
   gap: 12px 20px;
@@ -378,7 +378,7 @@
   border-top: 1px solid var(--gray);
 }
 
-.adm-demos li:first-child {
+.adm-demos > li:first-child {
   border-top: 0;
 }
 
@@ -398,7 +398,7 @@
 }
 
 @media (max-width: 720px) {
-  .adm-demos li {
+  .adm-demos > li {
     grid-template-columns: 1fr;
   }
 }
@@ -410,4 +410,112 @@
 .blog-edit__delete {
   color: var(--danger);
   align-self: flex-start;
+}
+
+/* Demo requests: the video setting, replies and their history */
+.adm-video {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.adm-video__fields {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+.adm-video > .btn {
+  align-self: flex-start;
+}
+
+.adm-reply {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.adm-reply__check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+}
+
+.adm-watched {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--green-50);
+  color: var(--green-600);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.adm-history-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  font-size: 0.85rem;
+}
+
+.adm-history-toggle svg {
+  transition: transform 0.15s;
+}
+
+.adm-history-toggle svg.is-open {
+  transform: rotate(180deg);
+}
+
+.adm-history {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.adm-history li {
+  border: 1px solid var(--gray);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.adm-history__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.adm-history p {
+  margin: 6px 0;
+  font-size: 0.88rem;
+  white-space: pre-line;
+  color: var(--navy-800);
+}
+
+.adm-history__video {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.adm-history__video.is-watched {
+  color: var(--green-600);
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .adm-video__fields {
+    grid-template-columns: 1fr;
+  }
 }

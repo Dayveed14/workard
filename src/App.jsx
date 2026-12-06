@@ -30,6 +30,7 @@ import InvoiceForm from './pages/app/invoices/InvoiceForm.jsx';
 import InvoiceDetail from './pages/app/invoices/InvoiceDetail.jsx';
 import Finance from './pages/app/finance/Finance.jsx';
 import PublicInvoice from './pages/PublicInvoice.jsx';
+import DemoWatch from './pages/DemoWatch.jsx';
 import Payroll from './pages/app/payroll/Payroll.jsx';
 import PayrollRun from './pages/app/payroll/PayrollRun.jsx';
 import MyPayslips from './pages/app/payroll/MyPayslips.jsx';
@@ -82,6 +83,7 @@ export default function App() {
       <Route path="/admin/*" element={<Suspense fallback={<div className="page-loader"><span className="page-loader__spinner" /></div>}><AdminApp /></Suspense>} />
       <Route path="/invite/:token" element={<AcceptInvite />} />
       <Route path="/i/:token" element={<PublicInvoice />} />
+      <Route path="/demo/watch/:token" element={<DemoWatch />} />
       <Route element={<GuestRoute />}>
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Register />} />

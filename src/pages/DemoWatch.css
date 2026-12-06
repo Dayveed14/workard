@@ -1,0 +1,50 @@
+.demo-watch {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--surface);
+}
+
+.demo-watch__top {
+  padding: 18px 24px;
+  background: var(--navy);
+}
+
+.demo-watch__main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+}
+
+.demo-watch__main h1 {
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  margin: 0 0 20px;
+}
+
+.demo-watch__video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+}
+
+.demo-watch__video iframe,
+.demo-watch__video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.demo-watch__next {
+  margin-top: 20px;
+  color: var(--muted);
+}
+
+.demo-watch__gone {
+  max-width: 480px;
+  margin: 40px auto;
+  text-align: center;
+}
