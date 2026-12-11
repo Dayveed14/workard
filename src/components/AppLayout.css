@@ -342,3 +342,16 @@
   flex: 1;
   min-width: 200px;
 }
+
+/* Approvals waiting for me */
+.sidebar__badge {
+  margin-left: auto;
+  min-width: 20px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+}

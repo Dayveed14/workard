@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Plus, Trash2 } from 'lucide-react';
 import { api } from '../../../api/client.js';
 import { useApi } from '../../../hooks/useApi.js';
@@ -17,6 +18,7 @@ export default function ReviewSettings() {
       setForm({
         frequency: data.frequency,
         selfReview: data.selfReview,
+        kpiWeight: data.kpiWeight ?? 70,
         criteria: data.criteria.map((c) => ({ id: c.id, name: c.name, description: c.description || '', weight: c.weight })),
       });
     }
@@ -60,8 +62,24 @@ export default function ReviewSettings() {
         </label>
       </div>
 
-      <p className="form__section">What staff are rated on (1–5 each)</p>
-      <p className="muted">The weight is how much each part counts towards the overall score. Changing these doesn’t affect reviews already started.</p>
+      <p className="form__section">How the score is made up</p>
+      <div className="form__row">
+        <div className="field">
+          <label className="field__label" htmlFor="kpiWeight">Results against targets</label>
+          <div className="settings__weight">
+            <input id="kpiWeight" className="field__input" type="number" min="0" max="100" value={form.kpiWeight} onChange={(e) => setForm((f) => ({ ...f, kpiWeight: e.target.value }))} />
+            <span>%</span>
+          </div>
+          <span className="field__hint">The KPIs set in <Link to="/goals?tab=setup">Goals</Link>. Someone with no KPIs is scored on behaviours only.</span>
+        </div>
+        <div className="field">
+          <span className="field__label">Behaviours (below)</span>
+          <p className="settings__split">{Math.max(0, 100 - (Number(form.kpiWeight) || 0))}%</p>
+        </div>
+      </div>
+
+      <p className="form__section">Behaviours staff are rated on (1–5 each)</p>
+      <p className="muted">The weight is how much each behaviour counts within the behaviours part. Changing these doesn’t affect reviews already started.</p>
 
       {form.criteria.map((c, i) => (
         <div key={c.id || `new-${i}`} className="settings__criterion">

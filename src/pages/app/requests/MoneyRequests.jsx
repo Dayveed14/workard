@@ -90,6 +90,7 @@ function RequestRow({ r, showPerson, actions }) {
           {!showPerson && ` · asked ${formatDate(r.created_at)}`}
         </span>
         {r.reason && <span className="req-row__reason">“{r.reason}”</span>}
+        {r.endorsed_at && <span className="muted">Endorsed by {r.endorsed_by_name}{r.endorse_note ? `: ${r.endorse_note}` : ''}</span>}
         {r.decision_note && <span className="muted">{r.decided_by_name}: {r.decision_note}</span>}
         {['paid_out', 'repaid'].includes(r.status) && (
           <span className="req-row__progress" title={`${repaidPct}% repaid`}>
@@ -98,7 +99,7 @@ function RequestRow({ r, showPerson, actions }) {
           </span>
         )}
       </div>
-      <Badge status={STATUS_BADGE[r.status]}>{STATUS_LABELS[r.status]}</Badge>
+      <Badge status={STATUS_BADGE[r.status]}>{r.status === 'pending' ? (r.endorsed_at ? 'With Finance to approve' : 'With line manager to endorse') : STATUS_LABELS[r.status]}</Badge>
       {actions && <div className="row-actions">{actions}</div>}
     </li>
   );
@@ -170,7 +171,8 @@ export function MyMoneyRequests() {
   );
 }
 
-// Line managers approve or reject
+// Two steps: the line manager endorses (or turns it down), then Finance approves.
+// A Finance person's own request, or a company with nobody in Finance, goes to the owner.
 export function Approvals({ data, reload }) {
   const toast = useToast();
   const [deciding, setDeciding] = useState(null);
@@ -179,7 +181,8 @@ export function Approvals({ data, reload }) {
   const decide = async () => {
     try {
       await api(`/api/requests/${deciding.r.id}/decision`, { method: 'PATCH', body: { decision: deciding.decision, note } });
-      toast.success(deciding.decision === 'approved' ? 'Approved: the payroll team will pay it out' : 'Rejected');
+      const endorsing = deciding.r.stage === 'endorse';
+      toast.success(deciding.decision === 'approved' ? (endorsing ? 'Endorsed: sent on for approval' : 'Approved: the payroll team will pay it out') : endorsing ? 'Not endorsed' : 'Rejected');
       setDeciding(null);
       setNote('');
       reload();
@@ -190,9 +193,10 @@ export function Approvals({ data, reload }) {
 
   return (
     <section className="card">
-      <header className="card__header"><h2>From the people who report to you</h2></header>
+      <header className="card__header"><h2>Advances & loans to decide</h2></header>
+      <p className="req__intro">Line managers endorse requests from their people first; Finance then approves them.</p>
       {data.length === 0 ? (
-        <EmptyState icon={HandCoins} title="No requests" text="When someone who reports to you asks for an advance or a loan, you approve it here." />
+        <EmptyState icon={HandCoins} title="No requests" text="When someone who reports to you asks for an advance or a loan, you endorse it here. Finance then approves it." />
       ) : (
         <ul className="req-list">
           {data.map((r) => (
@@ -202,8 +206,8 @@ export function Approvals({ data, reload }) {
               showPerson
               actions={r.canDecide && (
                 <>
-                  <button type="button" className="btn btn--outline btn--sm" onClick={() => setDeciding({ r, decision: 'rejected' })}>Reject</button>
-                  <button type="button" className="btn btn--success btn--sm" onClick={() => setDeciding({ r, decision: 'approved' })}>Approve</button>
+                  <button type="button" className="btn btn--outline btn--sm" onClick={() => setDeciding({ r, decision: 'rejected' })}>{r.stage === 'endorse' ? 'Don’t endorse' : 'Reject'}</button>
+                  <button type="button" className="btn btn--success btn--sm" onClick={() => setDeciding({ r, decision: 'approved' })}>{r.stage === 'endorse' ? 'Endorse' : 'Approve'}</button>
                 </>
               )}
             />
@@ -212,18 +216,21 @@ export function Approvals({ data, reload }) {
       )}
       {deciding && (
         <Modal
-          title={deciding.decision === 'approved' ? 'Approve request' : 'Reject request'}
+          title={deciding.r.stage === 'endorse' ? (deciding.decision === 'approved' ? 'Endorse request' : 'Don’t endorse') : deciding.decision === 'approved' ? 'Approve request' : 'Reject request'}
           size="sm"
           onClose={() => setDeciding(null)}
           footer={
             <>
               <button type="button" className="btn btn--ghost" onClick={() => setDeciding(null)}>Cancel</button>
               <button type="button" className={`btn ${deciding.decision === 'approved' ? 'btn--success' : 'btn--danger'}`} onClick={decide}>
-                {deciding.decision === 'approved' ? 'Approve' : 'Reject'}
+                {deciding.r.stage === 'endorse' ? (deciding.decision === 'approved' ? 'Endorse' : 'Don’t endorse') : deciding.decision === 'approved' ? 'Approve' : 'Reject'}
               </button>
             </>
           }
         >
+          {deciding.r.stage === 'endorse' && deciding.decision === 'approved' && (
+            <p className="req__intro">You know {deciding.r.first_name}: endorse it only if the request makes sense to you. It then goes to Finance to approve.</p>
+          )}
           <p className="req__intro">
             {fullName(deciding.r)} · {TYPE_LABELS[deciding.r.type].toLowerCase()} of {naira(deciding.r.amount_kobo)}, repaid at {naira(deciding.r.monthly_deduction_kobo)} {deciding.r.months > 1 ? `a month for ${deciding.r.months} months` : 'from the next salary'}.
           </p>

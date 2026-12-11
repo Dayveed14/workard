@@ -82,7 +82,19 @@ function Overview({ e }) {
     ['Branch', e.branch_name],
     ['Department', e.department_name],
     ['Team', e.team_name],
-    ['Line manager', e.manager_name],
+    [
+      'Reports to',
+      e.reportsTo ? (
+        <>
+          <Link to={`/employees/${e.reportsTo.id}`}>{e.reportsTo.name}</Link>
+          {e.reportsTo.jobTitle && <span className="muted"> · {e.reportsTo.jobTitle}</span>}
+          {e.reportsToIsDefault && <span className="muted"> (from their team / department)</span>}
+        </>
+      ) : null,
+    ],
+    ...(e.directReports?.length
+      ? [['Direct reports', e.directReports.map((r, i) => <span key={r.id}>{i > 0 && ', '}<Link to={`/employees/${r.id}`}>{r.name}</Link></span>)]]
+      : []),
     ['Start date', e.start_date && formatDate(e.start_date)],
     ['Gender', e.gender && e.gender[0].toUpperCase() + e.gender.slice(1)],
     ['Date of birth', e.date_of_birth && formatDate(e.date_of_birth)],

@@ -92,6 +92,10 @@ export default function StructureSettings() {
     if (name && name.trim() !== d.name) run(() => api(`/api/organization/departments/${d.id}`, { method: 'PUT', body: { name: name.trim() } }), 'Department renamed');
   };
 
+  // Head of department: people in it with no other line manager report to them
+  const setHead = (d, headEmployeeId) =>
+    run(() => api(`/api/organization/departments/${d.id}`, { method: 'PUT', body: { name: d.name, headEmployeeId: headEmployeeId || null } }), 'Head of department saved');
+
   const deleteDept = (d) => {
     if (window.confirm(`Delete ${d.name}? Employees in it will have no department.`)) {
       run(() => api(`/api/organization/departments/${d.id}`, { method: 'DELETE' }), 'Department deleted');
@@ -107,7 +111,7 @@ export default function StructureSettings() {
       <section className="card">
         <header className="card__header"><h2>Departments</h2></header>
         {data.departments.length === 0 ? (
-          <EmptyState title="No departments yet" text="e.g. Sales, Operations, Finance" />
+          <EmptyState title="No departments yet" text="e.g. Sales, Operations, Finance. Everyone must be in one." />
         ) : (
           <ul className="settings__list">
             {data.departments.map((d) => (
@@ -116,6 +120,16 @@ export default function StructureSettings() {
                   <strong>{d.name}</strong>
                   <span>{d.employee_count} employee(s)</span>
                 </span>
+                <select
+                  className="field__input settings__head"
+                  value={d.head_employee_id || ''}
+                  onChange={(e) => setHead(d, e.target.value)}
+                  aria-label={`Head of ${d.name}`}
+                  title="Head of department"
+                >
+                  <option value="">No head</option>
+                  {(data.employees || []).map((e) => <option key={e.id} value={e.id}>Head: {e.first_name} {e.last_name}</option>)}
+                </select>
                 <button type="button" className="icon-btn" onClick={() => renameDept(d)} aria-label="Rename"><Pencil size={16} /></button>
                 <button type="button" className="icon-btn" onClick={() => deleteDept(d)} aria-label="Delete"><Trash2 size={16} /></button>
               </li>

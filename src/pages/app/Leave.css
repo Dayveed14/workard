@@ -5,3 +5,8 @@
 .toolbar select.field__input {
   min-width: 150px;
 }
+
+.leave__waiting {
+  font-size: 13px;
+  white-space: nowrap;
+}

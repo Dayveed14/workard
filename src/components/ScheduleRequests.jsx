@@ -70,14 +70,18 @@ export default function ScheduleRequests({ onReviewed }) {
               </div>
               {r.note && <p className="sreq__note">“{r.note}”</p>}
 
-              <div className="row-actions">
-                <button type="button" className="btn btn--outline btn--sm" onClick={() => setReview({ request: r, decision: 'rejected' })}>
-                  <X size={16} /> Reject
-                </button>
-                <button type="button" className="btn btn--success btn--sm" onClick={() => setReview({ request: r, decision: 'approved' })}>
-                  <Check size={16} /> Approve
-                </button>
-              </div>
+              {r.can_decide ? (
+                <div className="row-actions">
+                  <button type="button" className="btn btn--outline btn--sm" onClick={() => setReview({ request: r, decision: 'rejected' })}>
+                    <X size={16} /> Reject
+                  </button>
+                  <button type="button" className="btn btn--success btn--sm" onClick={() => setReview({ request: r, decision: 'approved' })}>
+                    <Check size={16} /> Approve
+                  </button>
+                </div>
+              ) : (
+                <p className="sreq__note">Their line manager decides this</p>
+              )}
             </li>
           ))}
         </ul>

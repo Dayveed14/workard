@@ -33,11 +33,15 @@ import {
   Eye,
   DoorOpen,
   Mail,
+  Inbox,
+  Network,
+  Target,
 } from 'lucide-react';
 import Logo from './Logo.jsx';
 import NotificationBell from './NotificationBell.jsx';
 import Avatar from './Avatar.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
+import { api } from '../api/client.js';
 import { useToast } from '../context/ToastContext.jsx';
 import './AppLayout.css';
 
@@ -45,6 +49,7 @@ import './AppLayout.css';
 // `feature` = the plan must include it; if not, the link shows a lock and opens the plans page.
 const NAV = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { to: '/approvals', label: 'Approvals', icon: Inbox, badge: true }, // waiting for my decision
   { to: '/announcements', label: 'Announcements', icon: Megaphone },
   { to: '/meetings', label: 'Meetings', icon: Video },
   { to: '/attendance', label: 'Attendance', icon: Clock },
@@ -58,12 +63,14 @@ const NAV = [
   { to: '/projects', label: 'Projects', icon: FolderKanban, feature: 'tasks' },
   { to: '/reports', label: 'Reports', icon: ClipboardList, feature: 'reports' },
   { to: '/resources', label: 'Team resources', icon: FolderOpen },
+  { to: '/goals', label: 'Goals', icon: Target, feature: 'reviews' }, // yearly targets (KPIs)
   { to: '/reviews', label: 'Reviews', icon: ClipboardCheck, feature: 'reviews' },
   { to: '/customers', label: 'Customers', icon: Contact, anyOf: ['customers.view'], feature: 'crm' },
   { to: '/phone', label: 'Phone', icon: Phone, feature: 'calls' },
 
   { section: 'Manage' },
   { to: '/employees', label: 'Employees', icon: Users, anyOf: ['employees.view'] },
+  { to: '/organogram', label: 'Organogram', icon: Network }, // who reports to whom
   { to: '/performance', label: 'Team performance', icon: BarChart3, anyOf: ['reviews.view'], feature: 'reviews' },
   { to: '/onboarding', label: 'Onboarding', icon: UserPlus, anyOf: ['onboarding.manage'] },
   { to: '/offboarding', label: 'Offboarding', icon: DoorOpen, anyOf: ['onboarding.manage'] },
@@ -84,6 +91,11 @@ export default function AppLayout() {
   const toast = useToast();
   const navigate = useNavigate();
   const location = useLocation();
+  // How many things are waiting for my decision (the Approvals badge), refreshed as I move around
+  const [waiting, setWaiting] = useState(0);
+  useEffect(() => {
+    api('/api/approvals/count').then((d) => setWaiting(d.count)).catch(() => {});
+  }, [location.pathname]);
   const [menuOpen, setMenuOpen] = useState(false);
   const [userMenu, setUserMenu] = useState(false);
   const userMenuRef = useRef(null);
@@ -143,12 +155,13 @@ export default function AppLayout() {
               .filter((item) => item.section || role?.isOwner || has(item.feature))
               // drop a section heading that has no links under it
               .filter((item, i, list) => !item.section || (list[i + 1] && !list[i + 1].section))
-              .map(({ to, label, icon: Icon, feature, section }) =>
+              .map(({ to, label, icon: Icon, feature, section, badge }) =>
                 section ? (
                   <p key={section} className="sidebar__section">{section}</p>
                 ) : has(feature) ? (
                   <NavLink key={to} to={to} className={({ isActive }) => `sidebar__link ${isActive ? 'is-active' : ''}`}>
                     <Icon size={18} /> {label}
+                    {badge && waiting > 0 && <span className="sidebar__badge">{waiting}</span>}
                   </NavLink>
                 ) : (
                   // Not on this plan: owners see it with a lock (staff don't see it at all)

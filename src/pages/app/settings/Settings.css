@@ -349,3 +349,23 @@
 .loan-note {
   font-size: 0.85rem;
 }
+
+/* Head of department picker on each department row */
+.settings__head {
+  width: auto;
+  max-width: 200px;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  .settings__head {
+    max-width: 140px;
+  }
+}
+
+.settings__split {
+  margin: 6px 0 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}

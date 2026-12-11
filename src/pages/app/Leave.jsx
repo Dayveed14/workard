@@ -133,11 +133,13 @@ function MyLeave() {
   );
 }
 
+// Leave register (leave.view sees everyone in scope; a line manager without it sees what's
+// waiting for them). Only the line manager (or whoever it moved up to) can decide; HR is told.
 function Approvals({ onChange }) {
-  const { can, employee } = useAuth();
+  const { can } = useAuth();
   const toast = useToast();
   const [status, setStatus] = useState('pending');
-  const { data, loading, reload } = useApi(`/api/leave${toQuery({ status })}`);
+  const { data, loading, reload } = useApi(can('leave.view') ? `/api/leave${toQuery({ status })}` : '/api/leave/awaiting');
   const [review, setReview] = useState(null);
 
   const submit = async ({ decision, note }) => {
@@ -154,14 +156,14 @@ function Approvals({ onChange }) {
 
   return (
     <>
-      <div className="toolbar">
+      {can('leave.view') && <div className="toolbar">
         <select className="field__input" value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Status">
           <option value="pending">Pending</option>
           <option value="approved">Approved</option>
           <option value="rejected">Rejected</option>
           <option value="">All</option>
         </select>
-      </div>
+      </div>}
       <div className="card">
         {loading && <div className="page-loader"><span className="page-loader__spinner" /></div>}
         {data?.length === 0 && <EmptyState title={status === 'pending' ? 'No requests waiting' : 'No leave requests'} />}
@@ -184,7 +186,8 @@ function Approvals({ onChange }) {
                     <td className="muted">{r.reason || '-'}</td>
                     <td><Badge status={r.status} /></td>
                     <td>
-                      {r.status === 'pending' && can('leave.approve') && r.employee_id !== employee?.id && (
+                      {r.status === 'pending' && !r.can_decide && r.waiting_for && <span className="muted leave__waiting">With {r.waiting_for}</span>}
+                      {r.status === 'pending' && r.can_decide && (
                         <div className="row-actions">
                           <button type="button" className="icon-btn" onClick={() => setReview({ request: r, decision: 'rejected' })} aria-label="Reject"><X size={18} /></button>
                           <button type="button" className="btn btn--success btn--sm" onClick={() => setReview({ request: r, decision: 'approved' })}><Check size={16} /> Approve</button>
@@ -214,11 +217,12 @@ function Approvals({ onChange }) {
 export default function Leave() {
   const { can, employee } = useAuth();
   const [params, setParams] = useSearchParams();
-  const { data: pending, reload } = useApi(can('leave.view') ? '/api/leave?status=pending' : null);
+  // Waiting for MY decision (I'm their line manager, or it moved up to me)
+  const { data: awaiting, reload } = useApi('/api/leave/awaiting');
 
   const tabs = [
     ...(employee ? [{ id: 'mine', label: 'My leave' }] : []),
-    ...(can('leave.view') ? [{ id: 'approvals', label: 'Team requests', count: pending?.filter((r) => r.employee_id !== employee?.id).length }] : []),
+    ...(can('leave.view') || awaiting?.length ? [{ id: 'approvals', label: 'Team requests', count: awaiting?.length }] : []),
   ];
   const tab = tabs.some((t) => t.id === params.get('tab')) ? params.get('tab') : tabs[0]?.id;
 

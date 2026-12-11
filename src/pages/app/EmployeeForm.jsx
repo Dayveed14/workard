@@ -92,10 +92,10 @@ export default function EmployeeForm() {
     </Field>
   );
 
-  const select = (name, label, options, optional = true) => (
-    <Field label={label} name={name} error={errors[name]} optional={optional}>
+  const select = (name, label, options, optional = true, hint, emptyLabel = 'None') => (
+    <Field label={label} name={name} error={errors[name]} optional={optional} hint={hint}>
       <select id={name} name={name} className="field__input" value={form[name]} onChange={onChange}>
-        <option value="">None</option>
+        <option value="">{optional ? emptyLabel : 'Choose…'}</option>
         {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
       </select>
     </Field>
@@ -152,16 +152,19 @@ export default function EmployeeForm() {
           </div>
           <div className="form__row form__row--3">
             {select('branchId', 'Branch', (structure?.branches || []).map((b) => ({ value: b.id, label: b.name })))}
-            {select('departmentId', 'Department', (structure?.departments || []).map((d) => ({ value: d.id, label: d.name })))}
+            {select('departmentId', 'Department', (structure?.departments || []).map((d) => ({ value: d.id, label: d.name })), false)}
             {select('teamId', 'Team', teams.map((t) => ({ value: t.id, label: t.name })))}
           </div>
           <div className="form__row">
             {select(
               'managerId',
-              'Line manager',
+              'Reports to (line manager)',
               (structure?.employees || [])
                 .filter((e) => String(e.id) !== String(id))
-                .map((e) => ({ value: e.id, label: `${e.first_name} ${e.last_name}` }))
+                .map((e) => ({ value: e.id, label: `${e.first_name} ${e.last_name}` })),
+              true,
+              'Approves their leave and schedule, endorses loans, rates their reviews',
+              'Their team supervisor / head of department'
             )}
             {input('startDate', 'Start date', { type: 'date' }, true)}
           </div>

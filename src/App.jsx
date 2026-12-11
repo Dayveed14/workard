@@ -22,6 +22,9 @@ import EmployeeForm from './pages/app/EmployeeForm.jsx';
 import EmployeeProfile from './pages/app/EmployeeProfile.jsx';
 import Attendance from './pages/app/Attendance.jsx';
 import Leave from './pages/app/Leave.jsx';
+import Approvals from './pages/app/approvals/Approvals.jsx';
+import Organogram from './pages/app/organogram/Organogram.jsx';
+import Goals from './pages/app/goals/Goals.jsx';
 import Settings from './pages/app/settings/Settings.jsx';
 import Customers from './pages/app/crm/Customers.jsx';
 import CustomerProfile from './pages/app/crm/CustomerProfile.jsx';
@@ -105,6 +108,8 @@ export default function App() {
           <Route path="/feedback/:token" element={<PrivateFeedback />} />
           <Route path="/attendance" element={<Attendance />} />
           <Route path="/leave" element={<Leave />} />
+          <Route path="/approvals" element={<Approvals />} />
+          <Route path="/organogram" element={<Organogram />} />
           <Route
             path="/employees"
             element={<RequirePermission anyOf={['employees.view']}><Employees /></RequirePermission>}
@@ -160,6 +165,7 @@ export default function App() {
           <Route path="/tasks/:id" element={<RequireFeature feature="tasks"><TaskDetail /></RequireFeature>} />
           <Route path="/projects" element={<RequireFeature feature="tasks"><Projects /></RequireFeature>} />
           <Route path="/projects/:id" element={<RequireFeature feature="tasks"><ProjectDetail /></RequireFeature>} />
+          <Route path="/goals" element={<RequireFeature feature="reviews"><Goals /></RequireFeature>} />
           <Route path="/reviews" element={<RequireFeature feature="reviews"><Reviews /></RequireFeature>} />
           <Route path="/performance" element={<RequirePermission anyOf={['reviews.view']}><RequireFeature feature="reviews"><Performance /></RequireFeature></RequirePermission>} />
           <Route path="/reviews/:id" element={<RequireFeature feature="reviews"><ReviewDetail /></RequireFeature>} />

@@ -270,7 +270,8 @@ function FlagRow({ r, onReview }) {
           </p>
         )}
       </div>
-      {ready && (
+      {ready && !r.can_decide && <p className="att__waiting">Their line manager decides this</p>}
+      {ready && r.can_decide && (
         <div className="row-actions">
           <button type="button" className="btn btn--outline btn--sm" onClick={() => onReview({ record: r, decision: 'rejected' })}>
             <X size={16} /> Reject
@@ -355,15 +356,18 @@ function Flagged({ onReviewed }) {
 export default function Attendance() {
   const { can, employee } = useAuth();
   const [params, setParams] = useSearchParams();
-  const { data: flagged, reload: reloadFlagged } = useApi(can('attendance.review') ? '/api/attendance/flagged' : null);
-  // Staff asking to change their working days / hours (supervisor, HR, owner approve)
-  const { data: scheduleRequests, reload: reloadScheduleRequests } = useApi(can('attendance.review') ? '/api/attendance/schedule-requests' : null);
+  // Flagged clock-ins and schedule changes: their line manager decides (HR is told). Everyone
+  // gets the ones waiting for them; attendance.view also sees the rest in their scope.
+  const { data: flagged, reload: reloadFlagged } = useApi('/api/attendance/flagged');
+  const { data: scheduleRequests, reload: reloadScheduleRequests } = useApi('/api/attendance/schedule-requests');
+  const showFlagged = can('attendance.view') || flagged?.length > 0;
+  const showSchedules = can('attendance.view') || scheduleRequests?.length > 0;
 
   const tabs = [
     ...(employee ? [{ id: 'mine', label: 'My attendance' }] : []),
     ...(can('attendance.view') ? [{ id: 'register', label: 'Daily register' }, { id: 'monthly', label: 'Monthly' }] : []),
-    ...(can('attendance.review') ? [{ id: 'flagged', label: 'Flagged', count: flagged?.filter((r) => r.stage === 'ready').length }] : []),
-    ...(can('attendance.review') ? [{ id: 'schedules', label: 'Schedule requests', count: scheduleRequests?.length }] : []),
+    ...(showFlagged ? [{ id: 'flagged', label: 'Flagged', count: flagged?.filter((r) => r.stage === 'ready' && r.can_decide).length }] : []),
+    ...(showSchedules ? [{ id: 'schedules', label: 'Schedule requests', count: scheduleRequests?.filter((r) => r.can_decide).length }] : []),
   ];
   const tab = tabs.some((t) => t.id === params.get('tab')) ? params.get('tab') : tabs[0]?.id;
 

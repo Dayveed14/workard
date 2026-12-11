@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { ClipboardCheck, Play, Settings } from 'lucide-react';
+import { ClipboardCheck, Play, Settings, Target } from 'lucide-react';
 import PageHeader from '../../../components/PageHeader.jsx';
 import Tabs from '../../../components/Tabs.jsx';
 import Badge from '../../../components/Badge.jsx';
@@ -152,7 +152,7 @@ function TeamReviews({ settings, canStart }) {
         </select>
         <div className="reviews__summary">
           <span><strong>{team?.length ?? '…'}</strong> reviews</span>
-          <span><strong>{(counts.self_review || 0) + (counts.manager_review || 0)}</strong> in progress</span>
+          <span><strong>{(counts.self_review || 0) + (counts.manager_review || 0) + (counts.hr_signoff || 0)}</strong> in progress</span>
           <span><strong>{counts.completed || 0}</strong> completed</span>
           {average && <span>Average <strong>{average.toFixed(1)}</strong> / 5</span>}
         </div>
@@ -184,7 +184,7 @@ export default function Reviews() {
   if (!settings) return <div className="page-loader"><span className="page-loader__spinner" /></div>;
 
   const canStart = (reviewables?.length || 0) > 0;
-  const showTeam = canStart || canAny('reviews.view', 'reviews.manage');
+  const showTeam = canStart || canAny('reviews.view', 'reviews.manage', 'people.hr');
   const tabs = [
     employee && { id: 'mine', label: 'My reviews', count: mine?.filter((r) => ['self_review', 'acknowledgement'].includes(r.status)).length || undefined },
     showTeam && { id: 'team', label: 'Team reviews' },
@@ -195,8 +195,13 @@ export default function Reviews() {
     <>
       <PageHeader
         title="Performance reviews"
-        subtitle={`${settings.frequency === 'quarterly' ? 'Quarterly' : 'Monthly'} reviews: rate, discuss and agree goals, with attendance and task numbers alongside.`}
-        actions={can('reviews.setup') && <Link to="/settings?tab=reviews" className="btn btn--outline"><Settings size={18} /> Review settings</Link>}
+        subtitle={`${settings.frequency === 'quarterly' ? 'Quarterly' : 'Monthly'} reviews: results against your targets (${settings.kpiWeight ?? 70}%) and behaviours (${100 - (settings.kpiWeight ?? 70)}%). Your line manager rates, HR signs off.`}
+        actions={
+          <>
+            <Link to="/goals" className="btn btn--outline"><Target size={18} /> Goals</Link>
+            {can('reviews.setup') && <Link to="/settings?tab=reviews" className="btn btn--outline"><Settings size={18} /> Review settings</Link>}
+          </>
+        }
       />
       {tabs.length > 1 && <Tabs tabs={tabs} active={tab} onChange={(id) => setParams({ tab: id })} />}
       {tab === 'mine' && (

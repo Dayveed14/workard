@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { AlertCircle, ArrowLeft, Ban, CheckCircle2, FastForward, Save, Send, Trash2 } from 'lucide-react';
+import { AlertCircle, ArrowLeft, Ban, CheckCircle2, FastForward, Save, Send, Trash2, Undo2 } from 'lucide-react';
 import Badge from '../../../components/Badge.jsx';
 import Modal from '../../../components/Modal.jsx';
 import EmptyState from '../../../components/EmptyState.jsx';
@@ -8,13 +8,15 @@ import { api } from '../../../api/client.js';
 import { useApi } from '../../../hooks/useApi.js';
 import { useToast } from '../../../context/ToastContext.jsx';
 import { REVIEW_STATUS_LABELS, formatDate, formatHours, periodLabel, scoreLabel } from '../../../utils/format.js';
+import { achievementFor, scoreFor, formatGoal } from '../goals/goalBits.js';
 import './ReviewDetail.css';
 
 const RATING_WORDS = { 1: 'Unsatisfactory', 2: 'Needs improvement', 3: 'Meets expectations', 4: 'Exceeds expectations', 5: 'Outstanding' };
 
 const STEPS = [
   { id: 'self_review', label: 'Self-assessment' },
-  { id: 'manager_review', label: 'Manager review' },
+  { id: 'manager_review', label: 'Line manager rates' },
+  { id: 'hr_signoff', label: 'HR signs off' },
   { id: 'acknowledgement', label: 'Employee confirms' },
   { id: 'completed', label: 'Done' },
 ];
@@ -48,6 +50,65 @@ function liveScore(rows, field) {
   const rated = rows.filter((r) => r[field]);
   const w = rated.reduce((s, r) => s + r.weight, 0);
   return w ? rated.reduce((s, r) => s + r[field] * r.weight, 0) / w : null;
+}
+
+// Results against each KPI's target for the period. The employee enters what they achieved;
+// the line manager confirms it. % of target → a 1–5 score (same rules as the server).
+function KpiResults({ kpis, mode, onChange, weight }) {
+  const totalWeight = kpis.reduce((s, k) => s + k.weight, 0) || 1;
+  const live = (k) => {
+    const actual = mode === 'manager' ? k.actual : null;
+    if (mode !== 'manager' || actual === '' || actual === null) return { achievement: k.achievement, score: k.score };
+    const achievement = achievementFor({ direction: k.direction, target: k.target, actual });
+    return { achievement, score: scoreFor(achievement) };
+  };
+  return (
+    <section className="card">
+      <header className="card__header">
+        <h2>Results against targets</h2>
+        <span className="muted">{weight}% of the score</span>
+      </header>
+      <div className="table-wrap">
+        <table className="table review__table review__kpis">
+          <thead>
+            <tr><th>Target this period</th><th>Weight</th><th>Self</th><th>Achieved</th><th>% of target</th><th>Score</th></tr>
+          </thead>
+          <tbody>
+            {kpis.map((k) => {
+              const { achievement, score } = live(k);
+              return (
+                <tr key={k.id}>
+                  <td>
+                    <strong>{k.name}</strong>
+                    <span className="review__target">{k.direction === 'down' ? 'At most ' : ''}{formatGoal(k.target, k.unit)}</span>
+                    {mode === 'manager' ? (
+                      <input className="field__input review__comment" placeholder="Comment (optional)" value={k.comment} onChange={(e) => onChange(k.id, 'comment', e.target.value)} aria-label={`Comment on ${k.name}`} />
+                    ) : (
+                      k.comment && <p className="review__row-comment">{k.comment}</p>
+                    )}
+                  </td>
+                  <td className="muted">{Math.round((k.weight / totalWeight) * 100)}%</td>
+                  <td>
+                    {mode === 'self' ? (
+                      <input type="number" min="0" step="any" className="field__input review__actual" value={k.self_actual} onChange={(e) => onChange(k.id, 'self_actual', e.target.value)} aria-label={`What you achieved for ${k.name}`} />
+                    ) : k.self_actual === null || k.self_actual === '' ? <span className="muted">-</span> : formatGoal(k.self_actual, k.unit)}
+                  </td>
+                  <td>
+                    {mode === 'manager' ? (
+                      <input type="number" min="0" step="any" className="field__input review__actual" value={k.actual} onChange={(e) => onChange(k.id, 'actual', e.target.value)} aria-label={`Achieved for ${k.name}`} />
+                    ) : k.actual === null || k.actual === '' ? <span className="muted">-</span> : formatGoal(k.actual, k.unit)}
+                  </td>
+                  <td>{achievement === null || achievement === undefined ? <span className="muted">-</span> : `${Number(achievement)}%`}</td>
+                  <td>{score ? <span className="rating rating--static">{Number(score)}</span> : <span className="muted">-</span>}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p className="muted review__bands">Under 50% of target → 1 · 50–74% → 2 · 75–89% → 3 · 90–109% → 4 · 110% and over → 5. For “at most” targets, lower is better.</p>
+    </section>
+  );
 }
 
 function Facts({ facts }) {
@@ -150,6 +211,8 @@ export default function ReviewDetail() {
   const toast = useToast();
   const { data: review, loading, error, setData } = useApi(`/api/reviews/${id}`);
   const [rows, setRows] = useState([]);
+  const [kpis, setKpis] = useState([]);
+  const [signoffNote, setSignoffNote] = useState('');
   const [text, setText] = useState({ selfSummary: '', managerSummary: '', goals: '', comment: '' });
   const [busy, setBusy] = useState(false);
   const [formError, setFormError] = useState('');
@@ -158,6 +221,8 @@ export default function ReviewDetail() {
   useEffect(() => {
     if (!review) return;
     setRows(review.scores.map((s) => ({ ...s, comment: s.comment || '' })));
+    const blank = (v) => (v === null || v === undefined ? '' : v);
+    setKpis((review.kpis || []).map((k) => ({ ...k, comment: k.comment || '', self_actual: blank(k.self_actual), actual: blank(review.canManagerReview && k.actual === null ? k.self_actual : k.actual) })));
     setText({
       selfSummary: review.self_summary || '',
       managerSummary: review.manager_summary || '',
@@ -171,6 +236,7 @@ export default function ReviewDetail() {
 
   const mode = review.canSelfReview ? 'self' : review.canManagerReview ? 'manager' : review.canAcknowledge ? 'acknowledge' : 'read';
   const setRow = (scoreId, field, value) => setRows((list) => list.map((r) => (r.id === scoreId ? { ...r, [field]: value } : r)));
+  const setKpi = (kpiId, field, value) => setKpis((list) => list.map((k) => (k.id === kpiId ? { ...k, [field]: value } : k)));
   const onText = (e) => setText((t) => ({ ...t, [e.target.name]: e.target.value }));
 
   const call = async (path, method, body, message) => {
@@ -188,21 +254,54 @@ export default function ReviewDetail() {
   };
 
   const saveSelf = (submit) =>
-    call('self', 'PUT', { scores: rows.map((r) => ({ id: r.id, rating: r.self_rating })), summary: text.selfSummary, submit }, submit ? 'Self-assessment handed in' : 'Draft saved');
+    call(
+      'self',
+      'PUT',
+      { scores: rows.map((r) => ({ id: r.id, rating: r.self_rating })), kpis: kpis.map((k) => ({ id: k.id, actual: k.self_actual })), summary: text.selfSummary, submit },
+      submit ? 'Self-assessment handed in' : 'Draft saved'
+    );
 
   const saveManager = (submit) => {
-    if (submit && !window.confirm('Submit this review? The employee will see it and can no longer change it.')) return;
+    if (submit && !window.confirm('Submit this review? HR signs it off, then the employee sees it.')) return;
     call(
       'manager',
       'PUT',
-      { scores: rows.map((r) => ({ id: r.id, rating: r.manager_rating, comment: r.comment })), summary: text.managerSummary, goals: text.goals, submit },
-      submit ? 'Review submitted: the employee has been emailed' : 'Draft saved'
+      {
+        scores: rows.map((r) => ({ id: r.id, rating: r.manager_rating, comment: r.comment })),
+        kpis: kpis.map((k) => ({ id: k.id, actual: k.actual, comment: k.comment })),
+        summary: text.managerSummary,
+        goals: text.goals,
+        submit,
+      },
+      submit ? 'Review submitted: HR will sign it off' : 'Draft saved'
     );
   };
 
+  const signOff = (decision) => {
+    if (decision === 'rejected' && !signoffNote.trim()) {
+      toast.error('Say what needs changing');
+      return;
+    }
+    call('signoff', 'POST', { decision, note: signoffNote }, decision === 'approved' ? 'Signed off: the employee has been emailed' : 'Sent back to the line manager');
+  };
+
   const stepIndex = STEPS.findIndex((s) => s.id === review.status);
-  const score = mode === 'manager' ? liveScore(rows, 'manager_rating') : review.overall_score ? Number(review.overall_score) : null;
+  const kpiWeight = review.kpi_weight ?? 70;
+  // While the line manager rates: the score from what's on screen (matches the server's sum)
+  const liveKpi = (() => {
+    const scored = kpis
+      .map((k) => ({ weight: k.weight, score: k.actual === '' ? null : scoreFor(achievementFor({ direction: k.direction, target: k.target, actual: k.actual })) }))
+      .filter((k) => k.score);
+    const w = scored.reduce((s, k) => s + k.weight, 0);
+    return w ? scored.reduce((s, k) => s + k.score * k.weight, 0) / w : null;
+  })();
+  const liveBehaviour = liveScore(rows, 'manager_rating');
+  const combine = (a, b) => (a === null ? b : b === null ? a : (a * kpiWeight + b * (100 - kpiWeight)) / 100);
+  const results = mode === 'manager' ? liveKpi : review.kpi_score ? Number(review.kpi_score) : null;
+  const behaviours = mode === 'manager' ? liveBehaviour : review.behaviour_score ? Number(review.behaviour_score) : null;
+  const score = mode === 'manager' ? combine(liveKpi, liveBehaviour) : review.overall_score ? Number(review.overall_score) : null;
   const totalWeight = rows.reduce((s, r) => s + r.weight, 0);
+  const hasKpis = kpis.length > 0;
 
   return (
     <div className="review">
@@ -228,9 +327,22 @@ export default function ReviewDetail() {
         </ol>
       )}
 
-      {mode === 'self' && <div className="review__notice">Rate yourself honestly on each item (1–5) and add a few words about the period. Your manager sees this once you hand it in.</div>}
-      {mode === 'manager' && review.self_submitted_at === null && <div className="review__notice">There is no self-assessment for this review.</div>}
-      {mode === 'acknowledge' && <div className="review__notice review__notice--amber">Your manager has finished your review. Read it, add a comment if you like, and confirm.</div>}
+      {mode === 'self' && <div className="review__notice">{hasKpis ? 'Enter what you achieved against each target, rate' : 'Rate'} yourself honestly on each behaviour (1–5) and add a few words about the period. Your line manager sees this once you hand it in.</div>}
+      {mode === 'manager' && review.signoff_note && <div className="review__notice review__notice--amber"><Undo2 size={16} /> HR sent this back: “{review.signoff_note}”</div>}
+      {mode === 'manager' && review.self_submitted_at === null && !review.signoff_note && <div className="review__notice">There is no self-assessment for this review.</div>}
+      {mode === 'acknowledge' && <div className="review__notice review__notice--amber">Your line manager rated your review and HR has signed it off. Read it, add a comment if you like, and confirm.</div>}
+      {review.waitingFor && mode === 'read' && review.status !== 'self_review' && <div className="review__notice">Waiting for {review.waitingFor} to {review.status === 'hr_signoff' ? 'sign it off' : 'rate it'}.</div>}
+      {review.canSignOff && (
+        <section className="card card__body review__signoff">
+          <h3>Sign off this review</h3>
+          <p className="muted">Check the results and ratings are fair and backed up. Signing off sends it to {review.first_name} to read. Or send it back to the line manager with what needs changing.</p>
+          <textarea rows={2} className="field__input" value={signoffNote} onChange={(e) => setSignoffNote(e.target.value)} placeholder="Note (needed if you send it back)" maxLength={500} />
+          <div className="review__buttons">
+            <button type="button" className="btn btn--outline" disabled={busy} onClick={() => signOff('rejected')}><Undo2 size={16} /> Send back</button>
+            <button type="button" className="btn btn--success" disabled={busy} onClick={() => signOff('approved')}><CheckCircle2 size={16} /> Sign off</button>
+          </div>
+        </section>
+      )}
       {review.status === 'self_review' && review.isManager && (
         <div className="review__notice">
           Waiting for {review.first_name} to rate themselves.
@@ -243,8 +355,9 @@ export default function ReviewDetail() {
 
       <div className="review__layout">
         <div className="review__main">
+          {hasKpis && <KpiResults kpis={kpis} mode={mode} onChange={setKpi} weight={kpiWeight} />}
           <section className="card">
-            <header className="card__header"><h2>Ratings</h2><span className="muted">1 = unsatisfactory · 5 = outstanding</span></header>
+            <header className="card__header"><h2>{hasKpis ? 'Behaviours' : 'Ratings'}</h2><span className="muted">{hasKpis ? `${100 - kpiWeight}% of the score · ` : ''}1 = unsatisfactory · 5 = outstanding</span></header>
             <div className="table-wrap">
               <table className="table review__table">
                 <thead>
@@ -317,7 +430,7 @@ export default function ReviewDetail() {
               {mode === 'manager' && (
                 <>
                   <button type="button" className="btn btn--outline" disabled={busy} onClick={() => saveManager(false)}><Save size={16} /> Save draft</button>
-                  <button type="button" className="btn btn--primary" disabled={busy} onClick={() => saveManager(true)}><Send size={16} /> Submit review</button>
+                  <button type="button" className="btn btn--primary" disabled={busy} onClick={() => saveManager(true)}><Send size={16} /> Submit to HR</button>
                 </>
               )}
               {mode === 'acknowledge' && (
@@ -343,7 +456,13 @@ export default function ReviewDetail() {
           <section className="card card__body review__overall">
             <span className="muted">Overall score</span>
             <strong>{score ? score.toFixed(2) : '-'}</strong>
-            <span>{score ? scoreLabel(score) : review.isEmployee && !['acknowledgement', 'completed'].includes(review.status) ? 'Shown when your manager submits' : 'Not rated yet'}</span>
+            <span>{score ? scoreLabel(score) : review.isEmployee && !['acknowledgement', 'completed'].includes(review.status) ? 'Shown once HR signs it off' : 'Not rated yet'}</span>
+            {hasKpis && (score || results || behaviours) && (
+              <dl className="review__split">
+                <div><dt>Results ({kpiWeight}%)</dt><dd>{results ? results.toFixed(2) : '-'}</dd></div>
+                <div><dt>Behaviours ({100 - kpiWeight}%)</dt><dd>{behaviours ? behaviours.toFixed(2) : '-'}</dd></div>
+              </dl>
+            )}
             {review.selfScore && <small className="muted">Self-assessment: {Number(review.selfScore).toFixed(2)}</small>}
             {review.reviewer_name && <small className="muted">Reviewed by {review.reviewer_name}</small>}
           </section>

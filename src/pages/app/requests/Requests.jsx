@@ -15,13 +15,13 @@ export default function Requests() {
   const withHr = subscription?.features.includes('hr');
   const [params, setParams] = useSearchParams();
   const withPayroll = subscription?.features.includes('payroll');
-  // Line managers see "Approvals" when someone who reports to them has asked for something
+  // "Approvals": line managers endorse requests from their people; Finance (loans.approve) approves
   const { data: approvals, reload: reloadApprovals } = useApi(withPayroll && employee ? '/api/requests?view=approvals' : null);
 
   const tabs = [
     withPayroll && employee && { id: 'money', label: 'Advances & loans' },
     { id: 'feedback', label: 'Feedback' },
-    withPayroll && (can('requests.approve') || approvals?.length > 0) && { id: 'approvals', label: 'Approvals', count: approvals?.filter((r) => r.canDecide).length },
+    withPayroll && (can('loans.approve') || approvals?.length > 0) && { id: 'approvals', label: 'Approvals', count: approvals?.filter((r) => r.canDecide).length },
     withPayroll && can('payroll.manage') && { id: 'payouts', label: 'Pay outs' },
     can('feedback.manage') && { id: 'feedback-inbox', label: 'Staff feedback' },
     withHr && employee && !role?.isOwner && { id: 'resignation', label: 'Resignation' },

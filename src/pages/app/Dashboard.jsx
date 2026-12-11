@@ -52,7 +52,9 @@ function TeamOverview() {
   const { headcount, today, needsAttention, byDepartment, recentClockIns, upcomingLeave, scope, money, customers, tasks, reviews } = data;
   const maxDept = Math.max(1, ...byDepartment.map((d) => d.total));
   const teamOverdue = tasks?.team ? tasks.team.overdue - tasks.mine.overdue : 0; // other people's overdue tasks
-  const attention = needsAttention.pendingLeave + needsAttention.flaggedClockIns + Math.max(0, teamOverdue) + (reviews?.toWrite || 0);
+  // Approvals other than leave / clock-ins (schedule changes, loans, resignations…)
+  const otherApprovals = Math.max(0, (needsAttention.approvals || 0) - needsAttention.pendingLeave - needsAttention.flaggedClockIns);
+  const attention = needsAttention.pendingLeave + needsAttention.flaggedClockIns + otherApprovals + Math.max(0, teamOverdue) + (reviews?.toWrite || 0);
 
   return (
     <>
@@ -82,6 +84,7 @@ function TeamOverview() {
               {needsAttention.flaggedClockIns > 0 && (
                 <Link to="/attendance?tab=flagged">{needsAttention.flaggedClockIns} flagged clock-in(s) to review</Link>
               )}
+              {otherApprovals > 0 && <Link to="/approvals">{otherApprovals} other approval(s) waiting for you</Link>}
               {teamOverdue > 0 && <Link to="/tasks?tab=team">{teamOverdue} overdue task(s) in your team</Link>}
               {reviews?.toWrite > 0 && <Link to="/reviews?tab=team">{reviews.toWrite} performance review(s) to write</Link>}
             </span>

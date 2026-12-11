@@ -191,7 +191,8 @@ export function dueLabel(date, status) {
 
 export const REVIEW_STATUS_LABELS = {
   self_review: 'Self-assessment',
-  manager_review: 'Manager review',
+  manager_review: 'Line manager rating',
+  hr_signoff: 'HR sign-off',
   acknowledgement: 'Waiting for confirmation',
   completed: 'Completed',
   cancelled: 'Cancelled',

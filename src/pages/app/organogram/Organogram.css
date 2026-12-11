@@ -1,0 +1,193 @@
+/* A simple top-down tree: each level is a row of cards joined by lines.
+   The tree is as wide as it needs to be; the card scrolls sideways when it's wider than the screen. */
+.org__tree {
+  width: max-content;
+  min-width: 100%;
+}
+
+.org__chart {
+  overflow-x: auto;
+  padding: 24px 16px;
+}
+
+.org__tree,
+.org__tree ul {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.org__tree ul {
+  position: relative;
+  padding-top: 24px;
+}
+
+.org__tree li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 8px 0;
+}
+
+.org__tree > li {
+  padding-top: 0;
+}
+
+/* Lines: up from each card, across between brothers and sisters, down from the parent */
+.org__tree li::before,
+.org__tree li::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 24px;
+  border-top: 2px solid #cbd5e1;
+}
+
+.org__tree li::before {
+  right: 50%;
+}
+
+.org__tree li::after {
+  left: 50%;
+  border-left: 2px solid #cbd5e1;
+}
+
+.org__tree li:only-child::before,
+.org__tree li:only-child::after {
+  border-top: 0;
+}
+
+.org__tree li:first-child::before,
+.org__tree li:last-child::after {
+  border-top: 0;
+}
+
+.org__tree li:last-child::before {
+  border-right: 2px solid #cbd5e1;
+}
+
+.org__tree > li::before,
+.org__tree > li::after {
+  display: none;
+}
+
+.org__tree ul::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 24px;
+  border-left: 2px solid #cbd5e1;
+}
+
+.org__card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 210px;
+  padding: 10px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.org__card:hover {
+  border-color: #93c5fd;
+}
+
+.org__card--top {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.org__card--hit {
+  outline: 3px solid #f59e0b;
+}
+
+.org__who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.org__who strong {
+  font-size: 0.9rem;
+  color: #0f172a;
+}
+
+.org__who strong,
+.org__who span,
+.org__who em {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.org__who em {
+  font-style: normal;
+  color: #2563eb;
+}
+
+.org__search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 280px;
+  width: 100%;
+}
+
+.org__search svg {
+  position: absolute;
+  left: 12px;
+  color: #94a3b8;
+}
+
+.org__search input {
+  padding-left: 36px;
+}
+
+.org__fix {
+  margin-bottom: 16px;
+  border-color: #fcd34d;
+}
+
+.org__fix h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #b45309;
+}
+
+.org__fix-text {
+  margin: 0;
+  padding: 0 20px 8px;
+  color: #475569;
+}
+
+.org__fix ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 20px 16px;
+}
+
+.org__fix li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid #f1f5f9;
+  font-size: 0.9rem;
+}
+
+.org__fix li span {
+  color: #b45309;
+}

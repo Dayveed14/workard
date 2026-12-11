@@ -260,10 +260,74 @@
 
 @media (max-width: 900px) {
   .review__layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .review__steps {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+/* Results against targets */
+.review__target {
+  display: block;
+  font-size: 0.82rem;
+  color: #2563eb;
+  margin-top: 2px;
+}
+
+.review__actual {
+  width: 120px;
+  padding: 6px 8px;
+}
+
+.review__bands {
+  margin: 0;
+  padding: 10px 20px 16px;
+  font-size: 0.8rem;
+}
+
+.review__split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+  margin: 8px 0 0;
+}
+
+.review__split div {
+  padding: 8px;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.review__split dt {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.review__split dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* HR sign-off */
+.review__signoff {
+  margin-bottom: 16px;
+  border-color: #93c5fd;
+}
+
+.review__signoff h3 {
+  margin: 0 0 4px;
+}
+
+.review__signoff textarea {
+  margin: 8px 0;
+}
+
+/* Wide tables scroll inside their card instead of stretching the page on phones */
+.review__main,
+.review__side {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
 }
