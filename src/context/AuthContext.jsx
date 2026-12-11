@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '../api/client.js';
 
 // Holds the logged-in session:
@@ -10,11 +10,30 @@ export function AuthProvider({ children }) {
   const [status, setStatus] = useState('loading'); // loading | authenticated | guest | suspended
   const [suspendedMessage, setSuspendedMessage] = useState('');
 
+  const loadedAt = useRef(0);
   const signIn = useCallback((s) => {
+    loadedAt.current = Date.now();
     setSession(s);
     setStatus('authenticated');
     return s;
   }, []);
+
+  // Coming back to the tab after a while: fetch the company's details again, so a plan
+  // change, new feature or new permission reaches people without logging out
+  useEffect(() => {
+    if (status !== 'authenticated') return undefined;
+    const refresh = () => {
+      if (document.visibilityState !== 'visible' || Date.now() - loadedAt.current < 5 * 60 * 1000) return;
+      loadedAt.current = Date.now();
+      api('/api/auth/me').then(signIn).catch(() => {});
+    };
+    document.addEventListener('visibilitychange', refresh);
+    window.addEventListener('focus', refresh);
+    return () => {
+      document.removeEventListener('visibilitychange', refresh);
+      window.removeEventListener('focus', refresh);
+    };
+  }, [status, signIn]);
 
   useEffect(() => {
     let active = true;

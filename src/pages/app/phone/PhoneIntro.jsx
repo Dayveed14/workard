@@ -11,7 +11,7 @@ const naira = (kobo) => formatMoney(kobo, { decimals: false });
 
 // Business Phone isn't on yet: what it does, what it costs, and (owners) how to start
 export default function PhoneIntro({ phone, onChange }) {
-  const p = phone.pricing;
+  const p = phone.pricing; // owners only (null for everyone else)
   const settings = phone.settings || {};
   const hasDetails = Boolean(settings.businessName && settings.cacNumber && settings.businessAddress);
 
@@ -28,6 +28,8 @@ export default function PhoneIntro({ phone, onChange }) {
         </ul>
       </section>
 
+      {phone.isOwner && (
+        <>
       <section className="phone-intro__prices">
         <div className="card card__body">
           <h3>Business Phone</h3>
@@ -51,6 +53,8 @@ export default function PhoneIntro({ phone, onChange }) {
         </div>
       </section>
       <p className="muted phone-intro__vat">Card payments include {p.vatPercent}% VAT. Prepaid credit isn’t refundable.</p>
+        </>
+      )}
 
       {!phone.providerConnected && (
         <div className="card card__body phone-intro__soon">Business Phone is being connected to the phone network. You can fill in your details now; switching on opens shortly.</div>

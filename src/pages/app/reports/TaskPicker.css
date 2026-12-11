@@ -1,0 +1,74 @@
+.task-picker {
+  border: 1px solid var(--gray);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.task-picker__search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--gray);
+  color: var(--muted);
+}
+
+.task-picker__search input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  font: inherit;
+  background: none;
+}
+
+.task-picker ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.task-picker li + li {
+  border-top: 1px solid var(--gray);
+}
+
+.task-picker label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+.task-picker label.is-on {
+  background: var(--blue-50);
+}
+
+.task-picker__title {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.task-picker__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+.task-picker__count {
+  margin: 0;
+  padding: 8px 12px;
+  border-top: 1px solid var(--gray);
+  font-size: 0.85rem;
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.task-picker__none {
+  padding: 10px 12px;
+  margin: 0;
+}

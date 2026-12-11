@@ -29,3 +29,24 @@
   align-items: center;
   gap: 4px;
 }
+
+.report-view__tasks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.report-view__tasks li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  white-space: normal;
+}
+
+.report-view__tasks svg {
+  color: var(--blue);
+}

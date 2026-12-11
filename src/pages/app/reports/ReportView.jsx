@@ -1,11 +1,11 @@
 import { Link, useParams } from 'react-router-dom';
-import { Paperclip, Pencil } from 'lucide-react';
+import { CheckSquare, Paperclip, Pencil } from 'lucide-react';
 import PageHeader from '../../../components/PageHeader.jsx';
 import BackLink from '../../../components/BackLink.jsx';
 import Badge from '../../../components/Badge.jsx';
 import { useApi } from '../../../hooks/useApi.js';
 import { formatDate, formatDateTime } from '../../../utils/format.js';
-import { answerText } from './reportFields.js';
+import { TASK_STATUS, answerText } from './reportFields.js';
 import LinkedText from '../../../components/LinkedText.jsx';
 import './ReportView.css';
 
@@ -40,6 +40,17 @@ export default function ReportView() {
                 <dd>
                   {value === undefined ? <span className="muted">No answer</span>
                     : f.type === 'file' ? <a href={value.url} target="_blank" rel="noreferrer"><Paperclip size={14} /> {value.name}</a>
+                    : f.type === 'tasks' ? (
+                      <ul className="report-view__tasks">
+                        {value.map((t) => (
+                          <li key={t.id}>
+                            <CheckSquare size={15} />
+                            <Link to={`/tasks/${t.id}`}>{t.title}</Link>
+                            <Badge tone={t.status === 'done' ? 'green' : t.status === 'in_progress' ? 'blue' : 'gray'}>{TASK_STATUS[t.status] || t.status}</Badge>
+                          </li>
+                        ))}
+                      </ul>
+                    )
                     : ['short', 'long'].includes(f.type) ? <LinkedText text={value} /> : answerText(f, value)}
                 </dd>
               </div>

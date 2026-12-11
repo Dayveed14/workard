@@ -28,12 +28,12 @@ function StaffView({ sub }) {
   const { organization } = useAuth();
   return (
     <div className="billing">
-      <PageHeader title="Plan & billing" subtitle={organization?.name} />
+      <PageHeader title="Billing" subtitle={organization?.name} />
       <div className={`billing__notice ${sub.usable ? '' : 'billing__notice--red'}`}>
         <Lock size={18} />
         {sub.usable
-          ? `Only the owner of ${organization?.name} manages the plan and payments.`
-          : `${organization?.name}’s Workard plan needs attention. Please ask the owner to sort it out, then refresh this page.`}
+          ? `Only the owners of ${organization?.name} handle Workard billing.`
+          : `Workard is paused for ${organization?.name}. The owner has been told and can switch it back on.`}
       </div>
     </div>
   );

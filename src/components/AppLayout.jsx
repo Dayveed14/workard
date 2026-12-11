@@ -136,9 +136,11 @@ export default function AppLayout() {
 
         <nav className="sidebar__nav">
           {locked ? (
-            <NavLink to="/billing" className="sidebar__link is-active"><CreditCard size={18} /> Plan & billing</NavLink>
+            role?.isOwner && <NavLink to="/billing" className="sidebar__link is-active"><CreditCard size={18} /> Plan & billing</NavLink>
           ) : (
             NAV.filter((item) => item.section || (item.employeeOnly ? employee : !item.anyOf || canAny(...item.anyOf)))
+              // staff only see what the company has (owners also see the rest, locked)
+              .filter((item) => item.section || role?.isOwner || has(item.feature))
               // drop a section heading that has no links under it
               .filter((item, i, list) => !item.section || (list[i + 1] && !list[i + 1].section))
               .map(({ to, label, icon: Icon, feature, section }) =>
@@ -149,7 +151,7 @@ export default function AppLayout() {
                     <Icon size={18} /> {label}
                   </NavLink>
                 ) : (
-                  // Not on this plan: shown with a lock so people know it exists
+                  // Not on this plan: owners see it with a lock (staff don't see it at all)
                   <NavLink key={to} to={to} className={({ isActive }) => `sidebar__link sidebar__link--locked ${isActive ? 'is-active' : ''}`} title="Not on your plan">
                     <Icon size={18} /> {label} <Lock size={13} className="sidebar__lock" />
                   </NavLink>

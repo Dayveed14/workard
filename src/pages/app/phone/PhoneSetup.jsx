@@ -53,7 +53,7 @@ function Lines({ data, reload, recordingMode }) {
       </header>
       {data && (
         <p className="phone-setup__count">
-          {active} of {data.included} included lines in use{active > data.included ? ` · ${active - data.included} extra at ${formatMoney(data.extraLineFee, { decimals: false })}/month each` : ''}
+          {active} of {data.included} included lines in use{active > data.included ? ` · ${active - data.included} extra` : ''}{active > data.included && data.extraLineFee ? ` at ${formatMoney(data.extraLineFee, { decimals: false })}/month each` : ''}
         </p>
       )}
       {data?.lines.length === 0 && <EmptyState icon={Users} title="No one has a line yet" text="Give staff a line so they can make and take calls. Each gets a short extension." />}
@@ -87,7 +87,7 @@ function Lines({ data, reload, recordingMode }) {
           line={modal.line}
           available={data.available}
           recordingMode={recordingMode}
-          extraLine={!modal.line && active >= data.included ? data.extraLineFee : null}
+          extraLine={!modal.line && active >= data.included && data.extraLineFee ? data.extraLineFee : null}
           onClose={() => setModal(null)}
           onSaved={() => { setModal(null); reload(); }}
         />

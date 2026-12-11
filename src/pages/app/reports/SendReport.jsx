@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Paperclip } from 'lucide-react';
+import TaskPicker from './TaskPicker.jsx';
 import PageHeader from '../../../components/PageHeader.jsx';
 import BackLink from '../../../components/BackLink.jsx';
 import Field from '../../../components/Field.jsx';
@@ -63,6 +64,7 @@ function Answer({ field, value, onChange, error }) {
         {value?.name && <span>{value.name}</span>}
       </div>
     );
+  else if (field.type === 'tasks') input = <TaskPicker value={value} onChange={onChange} />;
   else input = <input id={id} className="field__input" value={value ?? ''} onChange={(e) => onChange(e.target.value)} />;
 
   return (

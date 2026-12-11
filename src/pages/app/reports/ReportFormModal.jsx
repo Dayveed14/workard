@@ -15,6 +15,7 @@ const blankQuestion = () => ({ id: newId(), label: '', type: 'short', required: 
 // A ready-made start, so the owner doesn't face an empty form
 const STARTER = [
   { id: 'done', label: 'What did you work on today?', type: 'long', required: true, options: [] },
+  { id: 'tasks', label: 'Tasks you worked on', type: 'tasks', required: false, options: [] },
   { id: 'results', label: 'Results (sales, customers, jobs done…)', type: 'long', required: false, options: [] },
   { id: 'problems', label: 'Any problems or help needed?', type: 'long', required: false, options: [] },
   { id: 'tomorrow', label: 'Plan for tomorrow', type: 'short', required: false, options: [] },

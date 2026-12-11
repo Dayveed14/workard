@@ -217,7 +217,7 @@ function Entries({ month }) {
       method: e.method,
       amountKobo: e.amount_kobo,
       receiptUrl: e.receipt_url,
-      editable: !e.request_id?.startsWith('payroll-'), // payroll costs are managed from Payroll
+      editable: !['payroll-', 'staffreq-'].some((p) => e.request_id?.startsWith(p)), // recorded by Payroll / staff loans: managed there
     })),
     ...(type === 'expense' ? [] : payments || []).map((p) => ({
       key: `p${p.id}`,
