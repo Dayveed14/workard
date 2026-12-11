@@ -66,6 +66,8 @@ const APP_TITLES = {
   '/performance': 'Team performance',
   '/feedback': 'Feedback', // the private follow-up link for anonymous feedback
   '/admin': 'Workard admin',
+  '/calls': 'Business calls',
+  '/reports': 'Reports',
 };
 
 export const notFound = {
