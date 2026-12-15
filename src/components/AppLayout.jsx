@@ -36,12 +36,14 @@ import {
   Inbox,
   Network,
   Target,
+  MessagesSquare,
 } from 'lucide-react';
 import Logo from './Logo.jsx';
 import NotificationBell from './NotificationBell.jsx';
 import Avatar from './Avatar.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { api } from '../api/client.js';
+import { ChatProvider, useChat } from '../context/ChatContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import './AppLayout.css';
 
@@ -49,7 +51,8 @@ import './AppLayout.css';
 // `feature` = the plan must include it; if not, the link shows a lock and opens the plans page.
 const NAV = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { to: '/approvals', label: 'Approvals', icon: Inbox, badge: true }, // waiting for my decision
+  { to: '/chat', label: 'Chat', icon: MessagesSquare, feature: 'chat', badge: 'chat' }, // team chat: DMs & channels
+  { to: '/approvals', label: 'Approvals', icon: Inbox, badge: 'approvals' }, // waiting for my decision
   { to: '/announcements', label: 'Announcements', icon: Megaphone },
   { to: '/meetings', label: 'Meetings', icon: Video },
   { to: '/attendance', label: 'Attendance', icon: Clock },
@@ -81,7 +84,16 @@ const NAV = [
 ];
 
 
+// The chat connection lives around the whole app (menu badge, notifications on any page)
 export default function AppLayout() {
+  return (
+    <ChatProvider>
+      <Layout />
+    </ChatProvider>
+  );
+}
+
+function Layout() {
   const { user, organization, organizations, employee, role, canAny, logout, switchOrganization, subscription, support } = useAuth();
   const has = (feature) => !feature || subscription?.features.includes(feature);
   const locked = subscription && !subscription.usable; // unpaid / expired: only billing works
@@ -91,6 +103,7 @@ export default function AppLayout() {
   const toast = useToast();
   const navigate = useNavigate();
   const location = useLocation();
+  const chat = useChat();
   // How many things are waiting for my decision (the Approvals badge), refreshed as I move around
   const [waiting, setWaiting] = useState(0);
   useEffect(() => {
@@ -161,7 +174,10 @@ export default function AppLayout() {
                 ) : has(feature) ? (
                   <NavLink key={to} to={to} className={({ isActive }) => `sidebar__link ${isActive ? 'is-active' : ''}`}>
                     <Icon size={18} /> {label}
-                    {badge && waiting > 0 && <span className="sidebar__badge">{waiting}</span>}
+                    {badge === 'approvals' && waiting > 0 && <span className="sidebar__badge">{waiting}</span>}
+                    {badge === 'chat' && chat.unread.conversations > 0 && (
+                      <span className={`sidebar__badge ${chat.unread.mentions ? '' : 'sidebar__badge--quiet'}`}>{chat.unread.conversations}</span>
+                    )}
                   </NavLink>
                 ) : (
                   // Not on this plan: owners see it with a lock (staff don't see it at all)

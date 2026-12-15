@@ -25,6 +25,7 @@ import Leave from './pages/app/Leave.jsx';
 import Approvals from './pages/app/approvals/Approvals.jsx';
 import Organogram from './pages/app/organogram/Organogram.jsx';
 import Goals from './pages/app/goals/Goals.jsx';
+import Chat from './pages/app/chat/Chat.jsx';
 import Settings from './pages/app/settings/Settings.jsx';
 import Customers from './pages/app/crm/Customers.jsx';
 import CustomerProfile from './pages/app/crm/CustomerProfile.jsx';
@@ -108,6 +109,8 @@ export default function App() {
           <Route path="/feedback/:token" element={<PrivateFeedback />} />
           <Route path="/attendance" element={<Attendance />} />
           <Route path="/leave" element={<Leave />} />
+          <Route path="/chat" element={<RequireFeature feature="chat"><Chat /></RequireFeature>} />
+          <Route path="/chat/:id" element={<RequireFeature feature="chat"><Chat /></RequireFeature>} />
           <Route path="/approvals" element={<Approvals />} />
           <Route path="/organogram" element={<Organogram />} />
           <Route

@@ -8,7 +8,7 @@ export const PLANS = [
     name: 'Starter',
     prices: { monthly: 1_500_000, yearly: 15_598_800 }, // ₦15,000/month or ₦12,999/month yearly
     tagline: 'Get your team organised.',
-    items: ['Up to 10 employees', 'Verified clock-in & attendance', 'Leave requests & approvals', 'Staff documents', 'Onboarding checklists'],
+    items: ['Up to 10 employees', 'Verified clock-in & attendance', 'Leave requests & approvals', 'Staff documents', 'Onboarding checklists', 'Team chat: direct messages (kept 12 months)'],
   },
   {
     id: 'business',
@@ -25,6 +25,7 @@ export const PLANS = [
       'Customers (CRM) & invoicing',
       'Income, expenses & profit reports',
       'Send email from your Gmail or Outlook',
+      'Team chat with channels, search & huddles (kept 18 months)',
     ],
     featured: true,
   },
@@ -33,7 +34,7 @@ export const PLANS = [
     name: 'Enterprise',
     prices: { monthly: 5_500_000, yearly: 64_798_800 }, // ₦55,000/month or ₦53,999/month yearly
     tagline: 'For larger organisations with many branches.',
-    items: ['Everything in Business', 'Unlimited branches', 'Custom roles & scopes', 'Business Phone add-on available', 'Priority support'],
+    items: ['Everything in Business', 'Unlimited branches', 'Custom roles & scopes', 'Chat history kept 24 months', 'Business Phone add-on available', 'Priority support'],
   },
 ];
 
@@ -56,6 +57,7 @@ export const FEATURE_PLAN = {
   mail: 'business',
   reports: 'business',
   calls: 'business',
+  channels: 'business',
 };
 
 export const FEATURE_NAMES = {
@@ -69,4 +71,6 @@ export const FEATURE_NAMES = {
   mail: 'Email',
   reports: 'Daily reports',
   calls: 'Business Phone',
+  chat: 'Team chat: direct messages',
+  channels: 'Team chat: channels, search & huddles',
 };

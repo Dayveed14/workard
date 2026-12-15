@@ -19,7 +19,7 @@ export default defineConfig({
     port: 5173,
     // In dev, /api goes to the Express server so cookies stay same-origin
     proxy: {
-      '/api': 'http://localhost:5000',
+      '/api': { target: 'http://localhost:5000', ws: true }, // ws: the live chat connection too
     },
   },
 });

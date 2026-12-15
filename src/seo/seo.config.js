@@ -68,6 +68,7 @@ const APP_TITLES = {
   '/admin': 'Workard admin',
   '/phone': 'Cloud Calls',
   '/reports': 'Reports',
+  '/approvals': 'Approvals',
 };
 
 export const notFound = {

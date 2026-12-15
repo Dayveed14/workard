@@ -355,3 +355,8 @@
   font-weight: 700;
   text-align: center;
 }
+
+/* Unread chat with no @mention for you: a calmer badge */
+.sidebar__badge--quiet {
+  background: #475569;
+}
