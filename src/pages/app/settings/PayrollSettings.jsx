@@ -27,6 +27,7 @@ export default function PayrollSettings() {
         pensionEmployerRate: settings.pensionEmployerRate,
         nhfEnabled: settings.nhfEnabled,
         nhfRate: settings.nhfRate,
+        deductAbsences: settings.deductAbsences,
       });
     }
   }, [settings]);
@@ -120,6 +121,14 @@ export default function PayrollSettings() {
           <span>National Housing Fund: only for staff who opt in on their Pay tab</span>
         </label>
         {form.nhfEnabled && rate('nhfRate', 'NHF rate (% of basic)')}
+
+        <label className="form__check">
+          <input type="checkbox" name="deductAbsences" checked={form.deductAbsences} onChange={onChange} disabled={!canManage} />
+          <span>
+            Take absences off pay: a day that wasn’t explained within 24 hours, or that the line manager didn’t accept, is unpaid (like unpaid leave).
+            Off: absences only show on attendance reports.
+          </span>
+        </label>
 
         <p className="muted">Pension is worked out on basic + housing + transport. Minimum-wage earners pay no PAYE.</p>
         {canManage && (

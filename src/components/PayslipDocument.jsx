@@ -49,10 +49,11 @@ export default function PayslipDocument({ p }) {
         </dl>
       </header>
 
-      {(n(p.proration_kobo) > 0 || p.unpaid_leave_days > 0) && (
+      {(n(p.proration_kobo) > 0 || p.unpaid_leave_days > 0 || p.absent_days > 0) && (
         <p className="payslip__note">
           Paid for {p.days_payable} of {p.days_in_period} working days
           {p.unpaid_leave_days > 0 && ` (${p.unpaid_leave_days} day(s) unpaid leave)`}
+          {p.absent_days > 0 && ` (${p.absent_days} unpaid absence${p.absent_days === 1 ? '' : 's'})`}
           {' '} · {formatMoney(p.proration_kobo)} less than a full month.
         </p>
       )}

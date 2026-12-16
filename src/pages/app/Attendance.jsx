@@ -6,6 +6,7 @@ import Tabs from '../../components/Tabs.jsx';
 import ClockCard from '../../components/ClockCard.jsx';
 import AttendanceSchedule from '../../components/AttendanceSchedule.jsx';
 import ScheduleRequests from '../../components/ScheduleRequests.jsx';
+import { QueryBanner, QueriesTab, ConcernsTab } from '../../components/AttendanceQueries.jsx';
 import MonthAttendance from '../../components/MonthAttendance.jsx';
 import Avatar from '../../components/Avatar.jsx';
 import Badge from '../../components/Badge.jsx';
@@ -131,6 +132,9 @@ const REGISTER_FILTERS = [
   { id: 'flagged', label: 'flagged', tone: 'red', match: (r) => r.status === 'flagged' },
 ];
 
+// The day's absence was queried: where that's at
+const QUERY_LABEL = { waiting: 'Asked why', explained: 'Explained', unexplained: 'Unexplained', approved: 'Excused', rejected: 'Not excused' };
+
 function Register() {
   const [date, setDate] = useState(todayString());
   const [show, setShow] = useState(null); // one of REGISTER_FILTERS, or everyone
@@ -229,6 +233,7 @@ function Register() {
                     </td>
                     <td>
                       <Badge status={r.status}>{r.status === 'on_leave' ? r.leave_type : r.status === 'off_day' ? 'Non-working day' : undefined}</Badge>
+                      {r.query_status && <span className={`att__query att__query--${r.query_status}`}>{QUERY_LABEL[r.query_status]}</span>}
                     </td>
                   </tr>
                 ))}
@@ -354,7 +359,7 @@ function Flagged({ onReviewed }) {
 }
 
 export default function Attendance() {
-  const { can, employee } = useAuth();
+  const { can, employee, role } = useAuth();
   const [params, setParams] = useSearchParams();
   // Flagged clock-ins and schedule changes: their line manager decides (HR is told). Everyone
   // gets the ones waiting for them; attendance.view also sees the rest in their scope.
@@ -362,12 +367,20 @@ export default function Attendance() {
   const { data: scheduleRequests, reload: reloadScheduleRequests } = useApi('/api/attendance/schedule-requests');
   const showFlagged = can('attendance.view') || flagged?.length > 0;
   const showSchedules = can('attendance.view') || scheduleRequests?.length > 0;
+  // Missed clock-ins / clock-outs: mine, and (managers, HR) the team's
+  const { data: teamQueries, reload: reloadQueries } = useApi('/api/attendance/queries?status=open');
+  const { data: myQueries } = useApi(employee ? '/api/attendance/queries/mine' : null);
+  const isHr = can('people.hr') || role?.isOwner;
+  const showTeamQueries = isHr || can('attendance.view') || teamQueries?.length > 0;
+  const queryCount = (teamQueries || []).filter((q) => q.canDecide && q.status === 'explained').length + (myQueries || []).filter((q) => q.status === 'waiting').length;
 
   const tabs = [
     ...(employee ? [{ id: 'mine', label: 'My attendance' }] : []),
     ...(can('attendance.view') ? [{ id: 'register', label: 'Daily register' }, { id: 'monthly', label: 'Monthly' }] : []),
     ...(showFlagged ? [{ id: 'flagged', label: 'Flagged', count: flagged?.filter((r) => r.stage === 'ready' && r.can_decide).length }] : []),
     ...(showSchedules ? [{ id: 'schedules', label: 'Schedule requests', count: scheduleRequests?.filter((r) => r.can_decide).length }] : []),
+    ...(employee || showTeamQueries ? [{ id: 'queries', label: 'Queries', count: queryCount }] : []),
+    ...(isHr || can('attendance.view') === 'all' ? [{ id: 'concerns', label: 'Concerns' }] : []),
   ];
   const tab = tabs.some((t) => t.id === params.get('tab')) ? params.get('tab') : tabs[0]?.id;
 
@@ -379,19 +392,20 @@ export default function Attendance() {
 
       {tab === 'mine' && (
         <>
-         
+          <QueryBanner />
           
           <h2 className="att__subheading">This month</h2>
           <MonthAttendance basePath="/api/me/attendance" />
           <br />
-
-           <AttendanceSchedule personal />
+          <AttendanceSchedule personal />
         </>
       )}
       {tab === 'register' && <Register />}
       {tab === 'monthly' && <Monthly />}
       {tab === 'flagged' && <Flagged onReviewed={reloadFlagged} />}
       {tab === 'schedules' && <ScheduleRequests onReviewed={reloadScheduleRequests} />}
+      {tab === 'queries' && <QueriesTab showTeam={showTeamQueries} onChanged={reloadQueries} />}
+      {tab === 'concerns' && <ConcernsTab />}
       {!tabs.length && <EmptyState title="Your account isn’t linked to an employee profile" />}
     </>
   );

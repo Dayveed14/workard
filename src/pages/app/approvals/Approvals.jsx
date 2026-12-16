@@ -12,7 +12,7 @@ import { formatDateTime } from '../../../utils/format.js';
 import './Approvals.css';
 
 // These can be approved or declined right here; the rest open their own page
-const QUICK = ['leave', 'schedule', 'clock_in', 'loan_endorse', 'loan_approve', 'target'];
+const QUICK = ['leave', 'schedule', 'clock_in', 'loan_endorse', 'loan_approve', 'target', 'absence'];
 const APPROVE_LABEL = { loan_endorse: 'Endorse' };
 const DECLINE_LABEL = { loan_endorse: 'Don’t endorse' };
 

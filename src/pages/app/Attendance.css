@@ -311,3 +311,21 @@
   width: auto;
   height: 42px;
 }
+
+/* An absence that was queried (no clock-in) */
+.att__query {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.att__query--unexplained,
+.att__query--rejected {
+  color: #b91c1c;
+}
+
+.att__query--approved {
+  color: #15803d;
+}
