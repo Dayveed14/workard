@@ -379,10 +379,13 @@ export default function Attendance() {
 
       {tab === 'mine' && (
         <>
-          <AttendanceSchedule personal />
+         
           
           <h2 className="att__subheading">This month</h2>
           <MonthAttendance basePath="/api/me/attendance" />
+          <br />
+
+           <AttendanceSchedule personal />
         </>
       )}
       {tab === 'register' && <Register />}

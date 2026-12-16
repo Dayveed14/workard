@@ -69,6 +69,7 @@ const APP_TITLES = {
   '/phone': 'Cloud Calls',
   '/reports': 'Reports',
   '/approvals': 'Approvals',
+  '/chat': 'Chat',
 };
 
 export const notFound = {
