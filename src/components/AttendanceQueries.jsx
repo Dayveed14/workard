@@ -21,6 +21,7 @@ export const REASONS = {
   forgot: 'I was at work but forgot to clock in',
   away: 'I was working away from the office',
   sick: 'I was sick / had an emergency',
+  others: 'Something else',
 };
 const STATUS = {
   waiting: ['amber', 'Waiting for an answer'],
@@ -51,7 +52,7 @@ function ExplainModal({ q, onClose, onDone }) {
       setBusy(false);
     }
   };
-  const ready = q.kind === 'no_clock_in' ? Boolean(reason) : Boolean(leftAt);
+  const ready = q.kind === 'no_clock_in' ? Boolean(reason) && (reason !== 'others' || explanation.trim().length >= 5) : Boolean(leftAt);
   return (
     <Modal
       title={what(q)}
@@ -74,7 +75,12 @@ function ExplainModal({ q, onClose, onDone }) {
             <input id="leftAt" type="time" className="field__input" value={leftAt} onChange={(e) => setLeftAt(e.target.value)} />
           </Field>
         )}
-        <Field label="Anything to add" name="explanation" optional hint={reason === 'sick' ? 'Your line manager can record it as sick leave' : undefined}>
+        <Field
+          label={reason === 'others' ? 'What happened' : 'Anything to add'}
+          name="explanation"
+          optional={reason !== 'others'}
+          hint={reason === 'sick' ? 'Your line manager can record it as sick leave' : reason === 'others' ? 'Your line manager reads this to decide' : undefined}
+        >
           <textarea id="explanation" rows={3} className="field__input" maxLength={1000} value={explanation} onChange={(e) => setExplanation(e.target.value)} />
         </Field>
         <p className="muted">Answer by {formatDateTime(q.explainBy)}. After that it counts as an unexplained absence.</p>
