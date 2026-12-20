@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Check, Clock, Inbox, Route, X } from 'lucide-react';
+import { ArrowUpRight, Check, Clock, Inbox, Route, Users, X } from 'lucide-react';
 import PageHeader from '../../../components/PageHeader.jsx';
 import Avatar from '../../../components/Avatar.jsx';
 import EmptyState from '../../../components/EmptyState.jsx';
 import ReviewModal from '../../../components/ReviewModal.jsx';
+import TeamSchedule from '../../../components/TeamSchedule.jsx';
 import { api } from '../../../api/client.js';
 import { useApi } from '../../../hooks/useApi.js';
 import { useToast } from '../../../context/ToastContext.jsx';
@@ -25,7 +26,7 @@ function waited(since) {
   return `${days} day${days === 1 ? '' : 's'}`;
 }
 
-function ApprovalCard({ a, onDecide }) {
+function ApprovalCard({ a, onDecide, onSeeTeam }) {
   const hours = (Date.now() - new Date(String(a.assignedAt).replace(' ', 'T')).getTime()) / 3600000;
   return (
     <li className="apv__item">
@@ -42,6 +43,11 @@ function ApprovalCard({ a, onDecide }) {
       <div className="apv__actions">
         {a.canAct && QUICK.includes(a.kind) ? (
           <>
+            {a.kind === 'schedule' && (
+              <button type="button" className="btn btn--ghost btn--sm" onClick={() => onSeeTeam(a)}>
+                <Users size={16} /> See team
+              </button>
+            )}
             <button type="button" className="btn btn--outline btn--sm" onClick={() => onDecide(a, 'rejected')}>
               <X size={16} /> {DECLINE_LABEL[a.kind] || 'Decline'}
             </button>
@@ -93,6 +99,7 @@ export default function Approvals() {
   const toast = useToast();
   const { data, loading, reload } = useApi('/api/approvals');
   const [deciding, setDeciding] = useState(null);
+  const [teamFor, setTeamFor] = useState(null); // schedule change: everyone's schedule beside it
 
   const submit = async ({ decision, note }) => {
     try {
@@ -117,12 +124,23 @@ export default function Approvals() {
           {data && mine.length === 0 && <EmptyState icon={Check} title="You’re all caught up" text="Leave, schedule changes, loans and other requests that need you appear here." />}
           {mine.length > 0 && (
             <ul className="apv__list">
-              {mine.map((a) => <ApprovalCard key={a.id} a={a} onDecide={(x, decision) => setDeciding({ a: x, decision })} />)}
+              {mine.map((a) => <ApprovalCard key={a.id} a={a} onDecide={(x, decision) => setDeciding({ a: x, decision })} onSeeTeam={setTeamFor} />)}
             </ul>
           )}
         </section>
         <MyMap />
       </div>
+
+      {teamFor && (
+        <TeamSchedule
+          approval={teamFor}
+          onClose={() => setTeamFor(null)}
+          onDecide={(x, decision) => {
+            setTeamFor(null);
+            setDeciding({ a: x, decision });
+          }}
+        />
+      )}
 
       {deciding && (
         <ReviewModal

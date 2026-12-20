@@ -1,0 +1,216 @@
+/* Approvals → "See team" */
+.tsch__intro {
+  margin: 0 0 14px;
+  line-height: 1.55;
+  color: var(--navy-800);
+}
+
+.tsch__intro em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.tsch__who {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.tsch__error {
+  color: var(--danger);
+}
+
+/* The grid scrolls sideways on phones; the names column stays put */
+.tsch__scroll {
+  overflow-x: auto;
+  border: 1px solid var(--gray);
+  border-radius: var(--radius);
+}
+
+.tsch__table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.tsch__table th,
+.tsch__table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid #eef2f6;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.tsch__table thead th {
+  background: var(--surface);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.tsch__table thead th:first-child,
+.tsch__table .tsch__person,
+.tsch__table tfoot th {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  text-align: left;
+  background: #fff;
+}
+
+.tsch__table thead th:first-child {
+  background: var(--surface);
+}
+
+.tsch__table .tsch__person {
+  min-width: 180px;
+  font-weight: 400;
+}
+
+.tsch__pcell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tsch__pcell span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tsch__pcell strong {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tsch__pcell small {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.tsch__table .tsch__person--sub {
+  padding-left: 42px;
+  font-weight: 600;
+}
+
+/* Days */
+.tsch__day {
+  color: #cbd5e1;
+}
+
+.tsch__day--on {
+  color: var(--navy-800);
+  font-variant-numeric: tabular-nums;
+}
+
+.tsch__day--on b,
+.tsch__day--on span {
+  display: block;
+  line-height: 1.25;
+}
+
+.tsch__day--on b {
+  font-weight: 600;
+}
+
+.tsch__day--on span {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.tsch__day--changed {
+  background: #fef3c7;
+  font-weight: 600;
+}
+
+/* The person asking: two rows, "Now" and "Asks for" */
+.tsch__asker td,
+.tsch__table .tsch__asker th {
+  background: var(--blue-50);
+}
+
+.tsch__asker td.tsch__day--changed {
+  background: #fde68a;
+}
+
+.tsch__asker--new td,
+.tsch__table .tsch__asker--new th {
+  border-bottom: 2px solid #bfdbfe;
+}
+
+.tsch__dept td {
+  padding: 10px 12px 6px;
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  background: var(--surface);
+}
+
+/* Head counts */
+.tsch__table tfoot th,
+.tsch__table tfoot td {
+  font-weight: 700;
+  background: var(--surface);
+  border-bottom: 0;
+}
+
+.tsch__table tfoot tr:first-child th,
+.tsch__table tfoot tr:first-child td {
+  border-top: 2px solid var(--gray);
+}
+
+.tsch__table tfoot th {
+  padding-left: 12px;
+  font-size: 0.8rem;
+}
+
+.tsch__count--down {
+  color: var(--danger);
+}
+
+.tsch__count--none {
+  color: #fff;
+  background: var(--danger) !important;
+}
+
+.tsch__count--up {
+  color: var(--green-600);
+}
+
+.tsch__key {
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* Phones: a narrower names column so more days fit */
+@media (max-width: 600px) {
+  .tsch__table .tsch__person {
+    min-width: 112px;
+    max-width: 112px;
+    padding-left: 10px;
+  }
+
+  .tsch__pcell .avatar {
+    display: none;
+  }
+
+  .tsch__pcell strong {
+    white-space: normal;
+    line-height: 1.25;
+  }
+
+  .tsch__table .tsch__person--sub {
+    padding-left: 10px;
+  }
+}
