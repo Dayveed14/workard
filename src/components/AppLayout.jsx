@@ -37,6 +37,11 @@ import {
   Network,
   Target,
   MessagesSquare,
+  Briefcase,
+  UsersRound,
+  Landmark,
+  MessageCircle,
+  Stamp,
 } from 'lucide-react';
 import Logo from './Logo.jsx';
 import NotificationBell from './NotificationBell.jsx';
@@ -47,41 +52,71 @@ import { ChatProvider, useChat } from '../context/ChatContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import './AppLayout.css';
 
-// Sidebar links, in sections. `anyOf` = only shown to people with one of these permissions.
-// `feature` = the plan must include it; if not, the link shows a lock and opens the plans page.
+// The sidebar: a few headings that open to show their pages (one heading open at a time).
+// A heading without `items` is a plain link. `anyOf` = only shown to people with one of these permissions.
+// `feature` = the plan must include it; if not, owners see it with a lock (it opens the plans page).
 const NAV = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { to: '/chat', label: 'Chat', icon: MessagesSquare, feature: 'chat', badge: 'chat' }, // team chat: DMs & channels
-  { to: '/approvals', label: 'Approvals', icon: Inbox, badge: 'approvals' }, // waiting for my decision
-  { to: '/announcements', label: 'Announcements', icon: Megaphone },
-  { to: '/meetings', label: 'Meetings', icon: Video },
-  { to: '/attendance', label: 'Attendance', icon: Clock },
-  { to: '/leave', label: 'Leave', icon: CalendarDays },
-  { to: '/requests', label: 'Requests', icon: HandCoins },
-  { to: '/payslips', label: 'My payslips', icon: Receipt, employeeOnly: true, feature: 'payroll' },
-
-  { section: 'Work' },
-  { to: '/mail', label: 'Mail', icon: Mail, feature: 'mail' },
-  { to: '/tasks', label: 'Tasks', icon: ListChecks, feature: 'tasks' },
-  { to: '/projects', label: 'Projects', icon: FolderKanban, feature: 'tasks' },
-  { to: '/reports', label: 'Reports', icon: ClipboardList, feature: 'reports' },
-  { to: '/resources', label: 'Team resources', icon: FolderOpen },
-  { to: '/goals', label: 'Goals', icon: Target, feature: 'reviews' }, // yearly targets (KPIs)
-  { to: '/reviews', label: 'Reviews', icon: ClipboardCheck, feature: 'reviews' },
+  {
+    group: 'Work',
+    icon: Briefcase,
+    items: [
+      { to: '/tasks', label: 'Tasks', icon: ListChecks, feature: 'tasks' },
+      { to: '/projects', label: 'Projects', icon: FolderKanban, feature: 'tasks' },
+      { to: '/meetings', label: 'Meetings', icon: Video },
+      { to: '/goals', label: 'Goals', icon: Target, feature: 'reviews' }, // yearly targets (KPIs)
+      { to: '/reviews', label: 'Reviews', icon: ClipboardCheck, feature: 'reviews' },
+      { to: '/reports', label: 'Reports', icon: ClipboardList, feature: 'reports' },
+      { to: '/resources', label: 'Team resources', icon: FolderOpen },
+    ],
+  },
+  {
+    group: 'People',
+    icon: UsersRound,
+    items: [
+      { to: '/attendance', label: 'Attendance', icon: Clock },
+      { to: '/leave', label: 'Leave', icon: CalendarDays },
+      { to: '/employees', label: 'Employees', icon: Users, anyOf: ['employees.view'] },
+      { to: '/organogram', label: 'Organogram', icon: Network }, // who reports to whom
+      { to: '/onboarding', label: 'Onboarding', icon: UserPlus, anyOf: ['onboarding.manage'] },
+      { to: '/offboarding', label: 'Offboarding', icon: DoorOpen, anyOf: ['onboarding.manage'] },
+      { to: '/performance', label: 'Team performance', icon: BarChart3, anyOf: ['reviews.view'], feature: 'reviews' },
+    ],
+  },
+  {
+    group: 'Finance',
+    icon: Landmark,
+    items: [
+      { to: '/invoices', label: 'Invoices', icon: FileText, anyOf: ['invoices.view'], feature: 'invoices' },
+      { to: '/finance', label: 'Finance', icon: Wallet, anyOf: ['finance.view'], feature: 'finance' },
+      { to: '/payroll', label: 'Payroll', icon: Banknote, anyOf: ['payroll.view'], feature: 'payroll' },
+      { to: '/payslips', label: 'My payslips', icon: Receipt, employeeOnly: true, feature: 'payroll' },
+    ],
+  },
   { to: '/customers', label: 'Customers', icon: Contact, anyOf: ['customers.view'], feature: 'crm' },
-  { to: '/phone', label: 'Phone', icon: Phone, feature: 'calls' },
-
-  { section: 'Manage' },
-  { to: '/employees', label: 'Employees', icon: Users, anyOf: ['employees.view'] },
-  { to: '/organogram', label: 'Organogram', icon: Network }, // who reports to whom
-  { to: '/performance', label: 'Team performance', icon: BarChart3, anyOf: ['reviews.view'], feature: 'reviews' },
-  { to: '/onboarding', label: 'Onboarding', icon: UserPlus, anyOf: ['onboarding.manage'] },
-  { to: '/offboarding', label: 'Offboarding', icon: DoorOpen, anyOf: ['onboarding.manage'] },
-  { to: '/invoices', label: 'Invoices', icon: FileText, anyOf: ['invoices.view'], feature: 'invoices' },
-  { to: '/finance', label: 'Finance', icon: Wallet, anyOf: ['finance.view'], feature: 'finance' },
-  { to: '/payroll', label: 'Payroll', icon: Banknote, anyOf: ['payroll.view'], feature: 'payroll' },
+  {
+    group: 'Communication',
+    icon: MessageCircle,
+    items: [
+      { to: '/mail', label: 'Mail', icon: Mail, feature: 'mail' },
+      { to: '/chat', label: 'Chat', icon: MessagesSquare, feature: 'chat', badge: 'chat' }, // team chat: DMs & channels
+      { to: '/announcements', label: 'Announcements', icon: Megaphone },
+      { to: '/phone', label: 'Phone', icon: Phone, feature: 'calls' },
+    ],
+  },
+  {
+    group: 'Requests & Approvals',
+    icon: Stamp,
+    items: [
+      { to: '/requests', label: 'Requests', icon: HandCoins },
+      { to: '/approvals', label: 'Approvals', icon: Inbox, badge: 'approvals' }, // waiting for my decision
+    ],
+  },
   { to: '/settings', label: 'Settings', icon: Settings, anyOf: ['organization.manage', 'roles.manage', 'audit.view', 'finance.manage', 'payroll.manage', 'payroll.approve', 'reviews.setup'] },
 ];
+
+// Is this page (or one of its sub-pages, e.g. /employees/12) the one being viewed?
+const isHere = (pathname, to) => pathname === to || pathname.startsWith(`${to}/`);
 
 
 // The chat connection lives around the whole app (menu badge, notifications on any page)
@@ -144,6 +179,52 @@ function Layout() {
     }
   };
 
+  // Only what this person may use; staff only see what the company has (owners also see the rest, locked)
+  const allowed = (item) =>
+    (item.employeeOnly ? employee : !item.anyOf || canAny(...item.anyOf)) && (role?.isOwner || has(item.feature));
+  const menu = NAV.map((entry) => (entry.items ? { ...entry, items: entry.items.filter(allowed) } : entry))
+    .filter((entry) => (entry.items ? entry.items.length > 0 : allowed(entry)));
+
+  // One heading open at a time: the one holding the page you're on, until you open another
+  const currentGroup = menu.find((e) => e.items?.some((i) => isHere(location.pathname, i.to)))?.group || null;
+  const [openGroup, setOpenGroup] = useState(currentGroup);
+  useEffect(() => {
+    if (currentGroup) setOpenGroup(currentGroup);
+  }, [currentGroup]);
+
+  const badgeCount = (badge) =>
+    badge === 'approvals' ? waiting : badge === 'chat' && has('chat') ? chat.unread.conversations : 0;
+  const badgeFor = (badge) => {
+    const n = badgeCount(badge);
+    if (!n) return null;
+    const quiet = badge === 'chat' && !chat.unread.mentions;
+    return <span className={`sidebar__badge ${quiet ? 'sidebar__badge--quiet' : ''}`}>{n}</span>;
+  };
+  // A closed heading shows its pages' counts added up, so nothing waiting gets hidden
+  const groupBadge = (entry) => {
+    const n = entry.items.reduce((sum, i) => sum + badgeCount(i.badge), 0);
+    if (!n) return null;
+    const loud = entry.items.some((i) => (i.badge === 'approvals' && waiting) || (i.badge === 'chat' && chat.unread.mentions));
+    return <span className={`sidebar__badge ${loud ? '' : 'sidebar__badge--quiet'}`}>{n}</span>;
+  };
+
+  // One page in the menu (plan-locked pages show a lock and open the plans page)
+  const menuLink = (item, sub = false) => {
+    const Icon = item.icon;
+    const lockedOut = !has(item.feature);
+    return (
+      <NavLink
+        key={item.to}
+        to={item.to}
+        className={({ isActive }) => `sidebar__link ${sub ? 'sidebar__link--sub' : ''} ${lockedOut ? 'sidebar__link--locked' : ''} ${isActive ? 'is-active' : ''}`}
+        title={lockedOut ? 'Not on your plan' : undefined}
+      >
+        <Icon size={sub ? 16 : 18} /> {item.label}
+        {lockedOut ? <Lock size={13} className="sidebar__lock" /> : badgeFor(item.badge)}
+      </NavLink>
+    );
+  };
+
   const otherUnread = (organizations || []).filter((o) => o.id !== organization?.id).reduce((sum, o) => sum + (o.unread || 0), 0);
   const displayName = employee ? `${employee.firstName} ${employee.lastName}` : user?.fullName;
 
@@ -163,31 +244,29 @@ function Layout() {
           {locked ? (
             role?.isOwner && <NavLink to="/billing" className="sidebar__link is-active"><CreditCard size={18} /> Plan & billing</NavLink>
           ) : (
-            NAV.filter((item) => item.section || (item.employeeOnly ? employee : !item.anyOf || canAny(...item.anyOf)))
-              // staff only see what the company has (owners also see the rest, locked)
-              .filter((item) => item.section || role?.isOwner || has(item.feature))
-              // drop a section heading that has no links under it
-              .filter((item, i, list) => !item.section || (list[i + 1] && !list[i + 1].section))
-              .map(({ to, label, icon: Icon, feature, section, badge }) =>
-                section ? (
-                  <p key={section} className="sidebar__section">{section}</p>
-                ) : has(feature) ? (
-                  <NavLink key={to} to={to} className={({ isActive }) => `sidebar__link ${isActive ? 'is-active' : ''}`}>
-                    <Icon size={18} /> {label}
-                    {badge === 'approvals' && waiting > 0 && <span className="sidebar__badge">{waiting}</span>}
-                    {badge === 'chat' && chat.unread.conversations > 0 && (
-                      <span className={`sidebar__badge ${chat.unread.mentions ? '' : 'sidebar__badge--quiet'}`}>{chat.unread.conversations}</span>
-                    )}
-                  </NavLink>
-                ) : (
-                  // Not on this plan: owners see it with a lock (staff don't see it at all)
-                  <NavLink key={to} to={to} className={({ isActive }) => `sidebar__link sidebar__link--locked ${isActive ? 'is-active' : ''}`} title="Not on your plan">
-                    <Icon size={18} /> {label} <Lock size={13} className="sidebar__lock" />
-                  </NavLink>
-                )
+            menu.map((entry) =>
+              entry.items ? (
+                <div key={entry.group} className={`sidebar__group ${openGroup === entry.group ? 'is-open' : ''}`}>
+                  <button
+                    type="button"
+                    className={`sidebar__link sidebar__group-head ${entry.items.some((i) => isHere(location.pathname, i.to)) ? 'is-current' : ''}`}
+                    aria-expanded={openGroup === entry.group}
+                    onClick={() => setOpenGroup(openGroup === entry.group ? null : entry.group)}
+                  >
+                    <entry.icon size={18} />
+                    <span className="sidebar__label">{entry.group}</span>
+                    {/* closed with something waiting: the count takes the arrow's place */}
+                    {(openGroup !== entry.group && groupBadge(entry)) || <ChevronDown size={16} className="sidebar__chevron" />}
+                  </button>
+                  <div className="sidebar__group-items">
+                    <div>{entry.items.map((item) => menuLink(item, true))}</div>
+                  </div>
+                </div>
+              ) : (
+                menuLink(entry)
               )
+            )
           )}
-
         </nav>
 
         <div className="sidebar__org">
