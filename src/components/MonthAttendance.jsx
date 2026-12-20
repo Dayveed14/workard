@@ -4,6 +4,7 @@ import ExplainModal from './ExplainModal.jsx';
 import Badge from './Badge.jsx';
 import EmptyState from './EmptyState.jsx';
 import AdherenceDonut from './AdherenceDonut.jsx';
+import AttendanceCalendar from './AttendanceCalendar.jsx';
 import { useApi } from '../hooks/useApi.js';
 import { EXPLANATION_LABELS, explainDeadline, formatDate, formatHours, formatTime, timeLeft, todayString } from '../utils/format.js';
 import './MonthAttendance.css';
@@ -42,11 +43,12 @@ export default function MonthAttendance({ basePath }) {
       </div>
 
       {data?.adherence && <AdherenceDonut data={data.adherence} previous={data.previousAdherence} />}
+      {data?.calendar && <AttendanceCalendar days={data.calendar} />}
 
       <div className="card">
         {loading && <div className="page-loader"><span className="page-loader__spinner" /></div>}
         {error && <p className="card__body">{error}</p>}
-        {data && data.records.length === 0 && <EmptyState icon={Clock} title="No attendance this month" />}
+        {data && data.records.length === 0 && <EmptyState icon={Clock} title="No clock-ins this month" />}
         {data && data.records.length > 0 && (
           <div className="table-wrap">
             <table className="table">

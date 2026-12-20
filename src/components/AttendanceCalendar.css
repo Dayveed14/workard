@@ -1,0 +1,119 @@
+/* One person's month as a calendar (employee profile → Attendance, My attendance) */
+.attcal {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 14px 28px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.attcal__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.attcal__head {
+  padding-bottom: 2px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.attcal__day {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The colours match the donut */
+.attcal__day--on_time { background: #d1fae5; color: #065f46; }
+.attcal__day--late { background: #fef3c7; color: #92400e; }
+.attcal__day--absent { background: var(--att-absent); color: #fff; }
+.attcal__day--on_leave { background: #dbeafe; color: #1e40af; }
+.attcal__day--holiday { background: #ede9fe; color: #5b21b6; }
+.attcal__day--day_off { background: #f1f5f9; color: #94a3b8; }
+.attcal__day--not_started,
+.attcal__day--future { background: transparent; color: #cbd5e1; border: 1px dashed #e2e8f0; }
+
+.attcal__key {
+  grid-column: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.attcal__key li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.attcal__dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+/* The absent days, listed */
+.attcal__absent {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.attcal__absent h4 {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+  color: var(--navy);
+}
+
+.attcal__absent ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.attcal__absent li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--att-absent);
+  border-radius: 6px;
+  background: #fef2f2;
+  font-size: 0.86rem;
+}
+
+.attcal__absent strong {
+  min-width: 96px;
+  color: var(--navy-800);
+}
+
+@media (max-width: 720px) {
+  .attcal {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+
+  .attcal__key,
+  .attcal__absent {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}

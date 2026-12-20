@@ -23,14 +23,14 @@ export const REASONS = {
   sick: 'I was sick / had an emergency',
   others: 'Something else',
 };
-const STATUS = {
+export const QUERY_STATUS = {
   waiting: ['amber', 'Waiting for an answer'],
   explained: ['blue', 'With the line manager'],
   unexplained: ['red', 'Unexplained'],
   approved: ['green', 'Accepted'],
   rejected: ['red', 'Not accepted'],
 };
-const OUTCOME = { present: 'Counted as present', leave: 'Recorded as leave', absent: 'Counted as absent' };
+export const QUERY_OUTCOME = { present: 'Counted as present', leave: 'Recorded as leave', absent: 'Counted as absent' };
 const what = (q) => (q.kind === 'no_clock_out' ? `No clock-out on ${formatDate(q.workDate)}` : `No clock-in on ${formatDate(q.workDate)}`);
 
 // The employee's answer
@@ -170,7 +170,7 @@ function DecideModal({ q, onClose, onDone }) {
 }
 
 function QueryRow({ q, showPerson, onExplain, onDecide }) {
-  const [tone, label] = STATUS[q.status] || ['gray', q.status];
+  const [tone, label] = QUERY_STATUS[q.status] || ['gray', q.status];
   return (
     <li className="attq__row">
       {showPerson && <Avatar name={q.name} src={q.photoUrl} size={36} />}
@@ -184,7 +184,7 @@ function QueryRow({ q, showPerson, onExplain, onDecide }) {
             {q.explanation && ` · ${q.explanation}`}
           </span>
         )}
-        {q.outcome && q.status !== 'unexplained' && <span className="muted">{OUTCOME[q.outcome]}{q.decidedBy ? ` · ${q.decidedBy}` : ''}{q.decisionNote ? `: ${q.decisionNote}` : ''}</span>}
+        {q.outcome && q.status !== 'unexplained' && <span className="muted">{QUERY_OUTCOME[q.outcome]}{q.decidedBy ? ` · ${q.decidedBy}` : ''}{q.decisionNote ? `: ${q.decisionNote}` : ''}</span>}
         {q.status === 'waiting' && <span className="muted">Answer by {formatDateTime(q.explainBy)}</span>}
       </div>
       <Badge tone={tone}>{label}</Badge>
