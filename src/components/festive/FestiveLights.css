@@ -1,0 +1,73 @@
+/* Lights along the bottom of the header (the header must be position: sticky/relative) */
+.lights {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -14px;
+  height: 22px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* The wire: droops between bulbs. Each bulb sits in a 34px slot and hangs from the lowest point. */
+.lights__string {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='10'%3E%3Cpath d='M0 1 Q17 9 34 1' fill='none' stroke='%2394a3b8' stroke-opacity='.6' stroke-width='1.2'/%3E%3C/svg%3E") repeat-x;
+  background-size: 34px 10px;
+}
+
+.lights__bulb {
+  position: relative;
+  flex: 0 0 auto;
+  width: 9px;
+  height: 14px;
+  margin: 5px 12.5px 0; /* 9 + 25 = one 34px slot */
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  animation-name: twinkle;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+
+/* The little cap that holds each bulb on the wire */
+.lights__bulb::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 2px;
+  width: 5px;
+  height: 4px;
+  border-radius: 1px;
+  background: #475569;
+}
+
+.lights__bulb--red { background: #f87171; --glow: rgba(248, 113, 113, 0.85); }
+.lights__bulb--gold { background: #fcd34d; --glow: rgba(252, 211, 77, 0.85); }
+.lights__bulb--green { background: #34d399; --glow: rgba(52, 211, 153, 0.85); }
+.lights__bulb--blue { background: #60a5fa; --glow: rgba(96, 165, 250, 0.85); }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; box-shadow: 0 2px 10px 2px var(--glow); }
+  50% { opacity: 0.35; box-shadow: none; }
+}
+
+/* Less motion asked for: lights stay lit, no blinking */
+@media (prefers-reduced-motion: reduce) {
+  .lights__bulb {
+    animation: none;
+    box-shadow: 0 2px 8px 1px var(--glow);
+  }
+}
+
+/* Phones: bulbs a little closer (28px slots) */
+@media (max-width: 600px) {
+  .lights__string {
+    background-size: 28px 10px;
+  }
+
+  .lights__bulb {
+    margin: 5px 9.5px 0;
+  }
+}
