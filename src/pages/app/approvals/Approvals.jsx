@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Check, Clock, Inbox, Route, Users, X } from 'lucide-react';
+import { ArrowUpRight, Check, Clock, FileSearch, Inbox, Route, Users, X } from 'lucide-react';
 import PageHeader from '../../../components/PageHeader.jsx';
 import Avatar from '../../../components/Avatar.jsx';
 import EmptyState from '../../../components/EmptyState.jsx';
 import ReviewModal from '../../../components/ReviewModal.jsx';
 import TeamSchedule from '../../../components/TeamSchedule.jsx';
+import TaxReliefProof from '../../../components/TaxReliefProof.jsx';
 import { api } from '../../../api/client.js';
 import { useApi } from '../../../hooks/useApi.js';
 import { useToast } from '../../../context/ToastContext.jsx';
@@ -13,7 +14,7 @@ import { formatDateTime } from '../../../utils/format.js';
 import './Approvals.css';
 
 // These can be approved or declined right here; the rest open their own page
-const QUICK = ['leave', 'schedule', 'clock_in', 'loan_endorse', 'loan_approve', 'target', 'absence'];
+const QUICK = ['leave', 'schedule', 'clock_in', 'loan_endorse', 'loan_approve', 'target', 'absence', 'tax_relief'];
 const APPROVE_LABEL = { loan_endorse: 'Endorse' };
 const DECLINE_LABEL = { loan_endorse: 'Don’t endorse' };
 
@@ -26,7 +27,7 @@ function waited(since) {
   return `${days} day${days === 1 ? '' : 's'}`;
 }
 
-function ApprovalCard({ a, onDecide, onSeeTeam }) {
+function ApprovalCard({ a, onDecide, onSeeTeam, onSeeProof }) {
   const hours = (Date.now() - new Date(String(a.assignedAt).replace(' ', 'T')).getTime()) / 3600000;
   return (
     <li className="apv__item">
@@ -46,6 +47,11 @@ function ApprovalCard({ a, onDecide, onSeeTeam }) {
             {a.kind === 'schedule' && (
               <button type="button" className="btn btn--ghost btn--sm" onClick={() => onSeeTeam(a)}>
                 <Users size={16} /> See team
+              </button>
+            )}
+            {a.kind === 'tax_relief' && (
+              <button type="button" className="btn btn--ghost btn--sm" onClick={() => onSeeProof(a)}>
+                <FileSearch size={16} /> See proof
               </button>
             )}
             <button type="button" className="btn btn--outline btn--sm" onClick={() => onDecide(a, 'rejected')}>
@@ -100,6 +106,7 @@ export default function Approvals() {
   const { data, loading, reload } = useApi('/api/approvals');
   const [deciding, setDeciding] = useState(null);
   const [teamFor, setTeamFor] = useState(null); // schedule change: everyone's schedule beside it
+  const [proofFor, setProofFor] = useState(null); // tax relief claim: the document
 
   const submit = async ({ decision, note }) => {
     try {
@@ -124,7 +131,7 @@ export default function Approvals() {
           {data && mine.length === 0 && <EmptyState icon={Check} title="You’re all caught up" text="Leave, schedule changes, loans and other requests that need you appear here." />}
           {mine.length > 0 && (
             <ul className="apv__list">
-              {mine.map((a) => <ApprovalCard key={a.id} a={a} onDecide={(x, decision) => setDeciding({ a: x, decision })} onSeeTeam={setTeamFor} />)}
+              {mine.map((a) => <ApprovalCard key={a.id} a={a} onDecide={(x, decision) => setDeciding({ a: x, decision })} onSeeTeam={setTeamFor} onSeeProof={setProofFor} />)}
             </ul>
           )}
         </section>
@@ -137,6 +144,17 @@ export default function Approvals() {
           onClose={() => setTeamFor(null)}
           onDecide={(x, decision) => {
             setTeamFor(null);
+            setDeciding({ a: x, decision });
+          }}
+        />
+      )}
+
+      {proofFor && (
+        <TaxReliefProof
+          approval={proofFor}
+          onClose={() => setProofFor(null)}
+          onDecide={(x, decision) => {
+            setProofFor(null);
             setDeciding({ a: x, decision });
           }}
         />

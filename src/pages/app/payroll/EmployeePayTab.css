@@ -5,6 +5,15 @@
   align-items: start;
 }
 
+/* Tax reliefs: full width under the form and the preview */
+.emp-pay__reliefs {
+  grid-column: 1 / -1;
+}
+
+.emp-pay__reliefs .reliefs {
+  margin-top: 0;
+}
+
 .emp-pay__item {
   display: grid;
   grid-template-columns: 160px 1fr 150px auto;

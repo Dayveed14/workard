@@ -23,6 +23,7 @@ export default function PayslipDocument({ p }) {
     ['PAYE tax', p.paye_kobo],
     ['Pension (employee)', p.pension_employee_kobo],
     ['National Housing Fund', p.nhf_kobo],
+    ['Health insurance (NHIS)', p.nhis_kobo],
     ...repayments.map((l) => [l.label, l.amountKobo]),
     ['Other deductions', n(p.other_deductions_kobo) - repaid],
     ['One-off deduction', p.one_off_deduction_kobo],
@@ -46,6 +47,7 @@ export default function PayslipDocument({ p }) {
           {p.department_name && (<><dt>Department</dt><dd>{p.department_name}</dd></>)}
           {p.pension_pin && (<><dt>Pension PIN</dt><dd>{p.pension_pin}</dd></>)}
           {p.tax_id && (<><dt>Tax ID</dt><dd>{p.tax_id}</dd></>)}
+          {p.tax_state && (<><dt>Tax state</dt><dd>{p.tax_state}</dd></>)}
         </dl>
       </header>
 

@@ -4,6 +4,7 @@ import { FileText } from 'lucide-react';
 import PageHeader from '../../../components/PageHeader.jsx';
 import Badge from '../../../components/Badge.jsx';
 import EmptyState from '../../../components/EmptyState.jsx';
+import TaxReliefs from '../../../components/TaxReliefs.jsx';
 import { Pager, SearchBox, SortTh, useTable } from '../../../components/DataTable.jsx';
 import { useApi } from '../../../hooks/useApi.js';
 import { formatMoney, monthLabel } from '../../../utils/format.js';
@@ -91,6 +92,7 @@ export default function MyPayslips() {
           </div>
         </>
       )}
+      <TaxReliefs mine />
     </>
   );
 }

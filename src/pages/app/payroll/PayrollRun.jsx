@@ -134,8 +134,13 @@ function Remittances({ runId, period }) {
   if (!data) return <div className="page-loader"><span className="page-loader__spinner" /></div>;
   const pensionTotal = data.pension.reduce((s, p) => s + p.employeeKobo + p.employerKobo, 0);
 
-  const exportPaye = () =>
-    downloadCsv(`paye-${period}.csv`, ['Employee', 'Tax ID', 'Gross pay (NGN)', 'PAYE (NGN)'], data.paye.map((p) => [p.name, p.taxId, p.grossKobo / 100, p.payeKobo / 100]));
+  // One schedule per state: each state's revenue service gets its own residents' PAYE
+  const exportPaye = (group) =>
+    downloadCsv(
+      `paye-${period}-${(group.state || 'no-state').toLowerCase().replace(/\s+/g, '-')}.csv`,
+      ['Employee', 'Tax ID', 'State of residence', 'Gross pay (NGN)', 'PAYE (NGN)'],
+      group.staff.map((p) => [p.name, p.taxId, group.state || '', p.grossKobo / 100, p.payeKobo / 100])
+    );
   const exportPension = () =>
     downloadCsv(
       `pension-${period}.csv`,
@@ -147,12 +152,25 @@ function Remittances({ runId, period }) {
     <div className="run-remit">
       <section className="card">
         <header className="card__header">
-          <h2>PAYE to the state tax office</h2>
-          <button type="button" className="link-btn" onClick={exportPaye}><Download size={14} /> CSV</button>
+          <h2>PAYE, by state of residence</h2>
         </header>
         <div className="card__body">
           <div className="run-remit__total">{formatMoney(data.payeKobo)}</div>
-          <p className="muted run-remit__note">Usually due by the 10th of the next month. Check with your state Internal Revenue Service.</p>
+          <ul className="run-remit__list">
+            {data.payeByState.map((g) => (
+              <li key={g.state || 'none'} className={g.state ? '' : 'run-remit__missing'}>
+                <span>
+                  {g.state || 'State not set'} <small>({g.staff.length} staff)</small>
+                  <button type="button" className="link-btn" onClick={() => exportPaye(g)}><Download size={13} /> CSV</button>
+                </span>
+                <strong>{formatMoney(g.payeKobo)}</strong>
+              </li>
+            ))}
+          </ul>
+          {data.payeByState.some((g) => !g.state) && (
+            <p className="run-remit__warn">Set the state of residence on these people’s Pay tab: PAYE goes to the state they live in.</p>
+          )}
+          <p className="muted run-remit__note">Usually due by the 10th of the next month, to each state’s Internal Revenue Service.</p>
         </div>
       </section>
       <section className="card">
@@ -172,6 +190,12 @@ function Remittances({ runId, period }) {
           </ul>
         </div>
       </section>
+      {data.nhisKobo > 0 && (
+        <section className="card">
+          <header className="card__header"><h2>Health insurance (NHIS)</h2></header>
+          <div className="card__body run-remit__total">{formatMoney(data.nhisKobo)}</div>
+        </section>
+      )}
       {data.nhfKobo > 0 && (
         <section className="card">
           <header className="card__header"><h2>National Housing Fund</h2></header>
@@ -222,7 +246,7 @@ export default function PayrollRun() {
 
   const isDraft = run.status === 'draft';
   const canPay = can('payroll.approve') && ['approved', 'processing'].includes(run.status);
-  const deductions = Number(run.paye_kobo) + Number(run.pension_employee_kobo) + Number(run.nhf_kobo) + Number(run.other_deductions_kobo);
+  const deductions = Number(run.paye_kobo) + Number(run.pension_employee_kobo) + Number(run.nhf_kobo) + Number(run.nhis_kobo || 0) + Number(run.other_deductions_kobo);
   const missingBank = run.items.filter((i) => !i.account_number);
 
   return (
@@ -337,7 +361,7 @@ export default function PayrollRun() {
                   <td>{formatMoney(i.gross_kobo)}</td>
                   <td>{formatMoney(i.paye_kobo)}</td>
                   <td>{formatMoney(i.pension_employee_kobo)}</td>
-                  <td>{formatMoney(Number(i.nhf_kobo) + Number(i.other_deductions_kobo) + Number(i.one_off_deduction_kobo))}</td>
+                  <td>{formatMoney(Number(i.nhf_kobo) + Number(i.nhis_kobo || 0) + Number(i.other_deductions_kobo) + Number(i.one_off_deduction_kobo))}</td>
                   <td><strong>{formatMoney(i.net_kobo)}</strong></td>
                   <td>
                     <div className="row-actions run__row-actions">

@@ -1,0 +1,121 @@
+/* Tax reliefs (My payslips, and an employee's Pay tab) */
+.reliefs {
+  margin-top: 20px;
+}
+
+.reliefs__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.reliefs__head h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reliefs__intro {
+  margin: 0;
+  padding: 0 20px 12px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.reliefs__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reliefs__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--gray);
+}
+
+.reliefs__what {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.reliefs__what .muted {
+  font-size: 0.86rem;
+}
+
+.reliefs__file {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.85rem;
+  word-break: break-all;
+}
+
+.reliefs__note {
+  font-size: 0.85rem;
+  color: var(--danger);
+}
+
+.reliefs__status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  font-size: 0.8rem;
+}
+
+/* The "choose file" button in the claim form */
+.reliefs__pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 9px 14px;
+  border: 1px dashed #cbd5e1;
+  border-radius: var(--radius);
+  color: var(--navy-800);
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reliefs__pick:hover {
+  border-color: var(--muted);
+}
+
+/* The claim, as Finance sees it in Approvals */
+.relief-proof dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 16px;
+  margin: 0 0 16px;
+}
+
+.relief-proof dt {
+  color: var(--muted);
+}
+
+.relief-proof dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.relief-proof__open {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 600px) {
+  .reliefs__status {
+    align-items: flex-start;
+  }
+}

@@ -24,6 +24,21 @@ function getLocation() {
   });
 }
 
+// A random id this browser keeps, sent with each clock-in, so the server can spot two
+// people clocking in on the same phone. Not personal data, and nothing else uses it.
+function deviceId() {
+  try {
+    let id = localStorage.getItem('workard:device');
+    if (!id) {
+      id = crypto.randomUUID ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+      localStorage.setItem('workard:device', id);
+    }
+    return id;
+  } catch {
+    return undefined; // storage blocked: the check is simply skipped
+  }
+}
+
 export default function ClockCard({ onChange }) {
   const toast = useToast();
   const { data, loading, error, reload } = useApi('/api/me/attendance/today');
@@ -61,7 +76,7 @@ export default function ClockCard({ onChange }) {
       if (branch?.needsLocation && !coords) {
         toast.error('Location was not shared: your clock-in will be flagged for review.');
       }
-      const res = await api('/api/me/attendance/clock-in', { method: 'POST', body: coords || {} });
+      const res = await api('/api/me/attendance/clock-in', { method: 'POST', body: { ...(coords || {}), deviceId: deviceId() } });
       res.record.is_flagged ? toast.error(res.message) : toast.success(res.message);
       await reload();
       onChange?.();

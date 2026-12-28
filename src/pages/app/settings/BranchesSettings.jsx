@@ -10,7 +10,7 @@ import { CLOCK_IN_POLICIES, shortTime } from '../../../utils/format.js';
 
 const EMPTY = {
   name: '', address: '', latitude: '', longitude: '', radiusM: 150, officeIps: '',
-  clockInPolicy: 'either', workStart: '08:00', workEnd: '17:00', graceMinutes: 15,
+  clockInPolicy: 'both', workStart: '08:00', workEnd: '17:00', graceMinutes: 15,
 };
 
 function BranchModal({ branch, onClose, onSaved }) {
@@ -110,7 +110,11 @@ function BranchModal({ branch, onClose, onSaved }) {
         </div>
 
         <p className="form__section">Clock-in verification</p>
-        <Field label="Rule" name="clockInPolicy" hint="Clock-ins that fail are still recorded, but flagged for a manager to review.">
+        <Field
+          label="Rule"
+          name="clockInPolicy"
+          hint="Clock-ins that fail are still recorded, but flagged for the line manager to review. Office Wi-Fi on its own (or “either”) can be matched from outside the office, e.g. over a VPN, so use both where you can."
+        >
           <select id="clockInPolicy" name="clockInPolicy" className="field__input" value={form.clockInPolicy} onChange={onChange}>
             {Object.entries(CLOCK_IN_POLICIES).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </select>

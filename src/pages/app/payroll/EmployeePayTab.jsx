@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AlertCircle, BadgeCheck, Plus, Trash2 } from 'lucide-react';
 import Field from '../../../components/Field.jsx';
+import TaxReliefs from '../../../components/TaxReliefs.jsx';
 import { api } from '../../../api/client.js';
 import { useApi } from '../../../hooks/useApi.js';
 import { useAuth } from '../../../context/AuthContext.jsx';
 import { useToast } from '../../../context/ToastContext.jsx';
 import { formatMoney } from '../../../utils/format.js';
+import { NIGERIAN_STATES } from '../../../utils/payroll.js';
 import './EmployeePayTab.css';
 
 const toNaira = (kobo) => (kobo ? Number(kobo) / 100 : '');
@@ -34,8 +36,9 @@ export default function EmployeePayTab({ employeeId }) {
       basic: toNaira(p.basic_kobo),
       housing: toNaira(p.housing_kobo),
       transport: toNaira(p.transport_kobo),
-      annualRent: toNaira(p.annual_rent_kobo),
       nhfOptIn: !!p.nhf_opt_in,
+      nhis: toNaira(p.nhis_kobo),
+      taxState: p.tax_state || '',
       bankName: p.bank_name || '',
       bankCode: p.bank_code || '',
       accountNumber: p.account_number || '',
@@ -139,8 +142,16 @@ export default function EmployeePayTab({ employeeId }) {
 
         <p className="form__section">Tax & pension</p>
         <div className="form__row form__row--3">
-          {money('annualRent', 'Rent paid per year', { optional: true })}
+          <Field label="State of residence" name="taxState" error={errors.taxState} hint="PAYE is paid to this state.">
+            <select id="taxState" name="taxState" className="field__input" value={form.taxState} onChange={onChange} disabled={!canEdit}>
+              <option value="">Choose state</option>
+              {NIGERIAN_STATES.map((st) => <option key={st} value={st}>{st}</option>)}
+            </select>
+          </Field>
           {text('taxId', 'Tax ID (TIN)')}
+          {money('nhis', 'NHIS per month', { optional: true })}
+        </div>
+        <div className="form__row form__row--3">
           {text('pfaName', 'Pension fund (PFA)', { placeholder: 'e.g. Stanbic IBTC Pensions' })}
         </div>
         <div className="form__row">
@@ -150,7 +161,7 @@ export default function EmployeePayTab({ employeeId }) {
             <span>Contributes to the National Housing Fund{settings && !settings.nhfEnabled && ' (NHF is off in payroll settings)'}</span>
           </label>
         </div>
-        <p className="muted emp-pay__hint">Rent gives tax relief of 20% of the rent, up to ₦500,000 a year. Keep the receipt or lease on file.</p>
+        <p className="muted emp-pay__hint">NHIS (health insurance) is taken from pay and lowers PAYE. Rent, life insurance and mortgage interest reliefs need proof: claim them under Tax reliefs below.</p>
 
         <p className="form__section">Salary account</p>
         <div className="form__row form__row--3">
@@ -196,6 +207,7 @@ export default function EmployeePayTab({ employeeId }) {
             <dt>PAYE tax</dt><dd>−{formatMoney(pv.paye)}</dd>
             <dt>Pension ({settings?.pensionEmployeeRate ?? 8}%)</dt><dd>−{formatMoney(pv.pensionEmployee)}</dd>
             {pv.nhf > 0 && (<><dt>NHF</dt><dd>−{formatMoney(pv.nhf)}</dd></>)}
+            {pv.nhis > 0 && (<><dt>NHIS</dt><dd>−{formatMoney(pv.nhis)}</dd></>)}
             {pv.otherDeductions > 0 && (<><dt>Other deductions</dt><dd>−{formatMoney(pv.otherDeductions)}</dd></>)}
             <dt className="emp-pay__net">Take-home</dt><dd className="emp-pay__net">{formatMoney(pv.net)}</dd>
             <dt className="muted">Employer pension</dt><dd className="muted">{formatMoney(pv.pensionEmployer)}</dd>
@@ -204,8 +216,12 @@ export default function EmployeePayTab({ employeeId }) {
         ) : (
           <p className="card__body muted">Save a salary to see the take-home pay.</p>
         )}
-        <p className="emp-pay__rules">Nigeria Tax Act 2025 rates (from Jan 2026). Rates are set in the server’s payroll rules file.</p>
+        {pv?.reliefsYearly > 0 && <p className="emp-pay__rules">Includes approved reliefs of {formatMoney(pv.reliefsYearly)} for the year.</p>}
+        <p className="emp-pay__rules">Nigeria Tax Act 2025 rates (from Jan 2026). On the actual payslips PAYE is worked out on the year so far, so a bonus or a short month is taxed correctly.</p>
       </aside>
+      <div className="emp-pay__reliefs">
+        <TaxReliefs employeeId={employeeId} canClaim={canEdit} />
+      </div>
     </div>
   );
 }

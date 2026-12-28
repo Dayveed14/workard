@@ -64,7 +64,7 @@ export const CLOCK_IN_POLICIES = {
   location: 'Location only',
   wifi: 'Office Wi-Fi only',
   either: 'Location OR office Wi-Fi',
-  both: 'Location AND office Wi-Fi',
+  both: 'Location AND office Wi-Fi (recommended)',
 };
 
 export const SCOPE_LABELS = {
